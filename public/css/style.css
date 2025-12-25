@@ -1033,6 +1033,24 @@
     }
 }
 
+@layer{
+    .not-found{
+        height: 100vh;
+        background-color: hsl(0, 0%, 10%);
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+    
+        h2{
+            color: white;
+            margin-inline: auto;
+            margin-block: auto;
+            font-size: 3em;
+            border: 2px solid;
+            padding: 10px 20px;
+        }
+    }
+}
+
 @Layer Footer{
     .footer-container{
         background-color: darkcyan;
