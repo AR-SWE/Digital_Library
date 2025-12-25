@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="./img/favicon.ico" type="ico">
+
+    <script src="script.js" defer></script>
+    <title>Gamified Learning</title>
+    </head>
+<body>
+
+    <nav>
+        <section class="nav-container learning-nav">
+            <img src="./img/Library-logo.png" alt="" class="logo-placeholder">
+
+            <h1>Digital Library</h1>
+
+            <img src="./img/test-pfp.jpg" alt="" class="pfp-placeholder">
+        </section>
+    </nav>
+
+    <main>
+        <section class="Wrapper greeting">
+            <div class="intro-container">
+                <h2>Welcome Back User</h2>
+                <h3>Ready to dive into learning!</h3>
+            </div>
+        </section>
+        <section class="Wrapper stats">
+            <div class="stats-container">
+                <div class="status">
+                    <h4>👑15</h4>
+                    <p>Current Level</p>
+                </div>
+                <div class="status">
+                    <h4>🎽8,000</h4>
+                    <p>Total XP</p>
+                </div>
+                <div class="status">
+                    <h4>🔥12</h4>
+                    <p>Study Streak</p>
+                </div>
+                <div class="status">
+                    <h4>🏆24</h4>
+                    <p>Achievements</p>
+                </div>
+            </div>
+            <div class="tips-container">
+                <div class="learning-tip advice">
+                    <h4>Pomo-doro 📖</h4>
+                    <p>Try reading for 30mins then take a breake</p>
+                </div>
+                <div class="daily-challenge advice">
+                    <h4>The reader 🎯</h4>
+                    <p>Finish Learning 1 chapter of a book today</p>
+                </div>
+            </div>
+        </section>
+        <section class="Wrapper paths">
+            <div class="paths-container">
+                <h2 id="pick-plan">Pick a Learning Plan</h2>
+                <div class="learning-plans">
+                    <div class="learning-card programming">
+                        <h3>💻Programming</h3>
+                        <p class="progress-level">Level: 9</p>
+                        <p class="intro-text">Master coding basics via engaging slides and quizzes. Level up in this fun, gamified adventure.</p>
+                        <a href="#programming-gamified">Continue Learning</a>
+                    </div>
+                    <div class="learning-card math">
+                        <h3>🔢Math</h3>
+                        <p class="progress-level">Level: 4</p>
+                        <p class="intro-text">Unlock math skills through interactive slides and quiz battles. Master the fundamentals in this exciting quest.</p>
+                        <a href="#math-gamified">Continue Learning</a>
+                    </div>
+                    <div class="learning-card science">
+                        <h3>🔬Science</h3>
+                        <p class="progress-level">Level: 6</p>
+                        <p class="intro-text">Explore science basics with interactive slides and quiz missions. Turn curiosity into mastery in this adventure.</p>
+                        <a href="#science-gamified">Continue Learning</a>
+                    </div>
+                    <div class="learning-card business">
+                        <h3>🏢Business</h3>
+                        <p class="progress-level">Level: 8</p>
+                        <p class="intro-text">Learn business basics through visual slides and test your understanding with interactive quizzes.</p>
+                        <a href="#business-gamified">Continue Learning</a>
+                    </div>
+                </div>
+            </div>
+            <div class="games-container">
+                <h2>Gamified Plans</h2>
+                <div class="gamified-plans">
+                    <div class="game-card" id="programming-gamified">
+                        <h3>💻Programming</h3>
+                        <p>Pick your current level to start learning💫</p>
+                        <a href="quest.html?subject=programming&level=5">Level 5</a>
+                        <a href="quest.html?subject=programming&level=4">Level 4</a>
+                        <a href="quest.html?subject=programming&level=3">Level 3</a>
+                        <a href="quest.html?subject=programming&level=2">Level 2</a>
+                        <a href="quest.html?subject=programming&level=1">Level 1</a>
+                        <a href="quest.html?subject=programming&level=1" class="main-options">Introduction</a>
+                        <p>each level takes you a step further🥅</p>
+                        <div class="choices">
+                            <a href="quest.html?subject=programming&level=1" class="main-options">Start from level 1</a>
+                            <a href="#pick-plan" class="main-options">Choose another plan</a>
+                        </div>
+                    </div>
+                    <div class="game-card" id="math-gamified">
+                        <h3>🔢Math</h3>
+                        <p>Pick your current level to start learning💫</p>
+                        <a href="quest.html?subject=math&level=5">Level 5</a>
+                        <a href="quest.html?subject=math&level=4">Level 4</a>
+                        <a href="quest.html?subject=math&level=3">Level 3</a>
+                        <a href="quest.html?subject=math&level=2">Level 2</a>
+                        <a href="quest.html?subject=math&level=1">Level 1</a>
+                        <a href="quest.html?subject=math&level=1" class="main-options">Introduction</a>
+                        <p>Learn by understanding the concepts of mathematics🥅</p>
+                        <div class="choices">
+                            <a href="quest.html?subject=math&level=1" class="main-options">Start from level 1</a>
+                            <a href="#pick-plan" class="main-options">Choose another plan</a>
+                        </div>
+                    </div>
+                    <div class="game-card" id="science-gamified">
+                        <h3>🔬Science</h3>
+                        <p>Pick your current level to start learning💫</p>
+                        <a href="quest.html?subject=science&level=5">Level 5</a>
+                        <a href="quest.html?subject=science&level=4">Level 4</a>
+                        <a href="quest.html?subject=science&level=3">Level 3</a>
+                        <a href="quest.html?subject=science&level=2">Level 2</a>
+                        <a href="quest.html?subject=science&level=1">Level 1</a>
+                        <a href="quest.html?subject=science&level=1" class="main-options">Introduction</a>
+                        <p>Explore by dving in the adventures of science🥅</p>
+                        <div class="choices">
+                            <a href="quest.html?subject=science&level=1" class="main-options">Start from level 1</a>
+                            <a href="#pick-plan" class="main-options">Choose another plan</a>
+                        </div>
+                    </div>
+                    <div class="game-card" id="business-gamified">
+                        <h3>🏢Business</h3>
+                        <p>Pick your current level to start learning💫</p>
+                        <a href="quest.html?subject=business&level=5">Level 5</a>
+                        <a href="quest.html?subject=business&level=4">Level 4</a>
+                        <a href="quest.html?subject=business&level=3">Level 3</a>
+                        <a href="quest.html?subject=business&level=2">Level 2</a>
+                        <a href="quest.html?subject=business&level=1">Level 1</a>
+                        <a href="quest.html?subject=business&level=1" class="main-options">Introduction</a>
+                        <p>Learn the basics of business in a gamified way🥅</p>
+                        <div class="choices">
+                            <a href="quest.html?subject=business&level=1" class="main-options">Start from level 1</a>
+                            <a href="#pick-plan" class="main-options">Choose another plan</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <section class="footer-container">
+            <a href="index.html">Home</a>
+            <a href="learning.html">Gamified</a>
+            <a href="ai.html">AI Questions</a>
+            <a href="profile.html">Profile</a>
+        </section>
+    </footer>
+    
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="./img/favicon.ico" type="ico">
+    
+    <title>Gamified Learning</title>
+    </head>
+<body>
+
+    <nav>
+        <section class="nav-container learning-nav">
+            <img src="./img/Library-logo.png" alt="" class="logo-placeholder">
+
+            <h1>Digital Library</h1>
+
+            <img src="./img/test-pfp.jpg" alt="" class="pfp-placeholder">
+        </section>
+    </nav>
+
+    <main>
+        <section class="Wrapper user-profile">
+            <div class="profile-container">
+                <img src="./img/test-pfp.jpg" alt="" class="user-pfp pfp-placeholder">
+                <p id="user-name">User</p>
+                <div class="user-achivements">
+                    <div class="achievemnts-card">
+                        <p>🔥 Level<br><span id="user-level">12</span></p>
+                    </div>
+                    <div class="achievemnts-card">
+                        <p>🏆 XP<br><span id="user-xp">60</span></p>
+                    </div>
+                    <div class="achievemnts-card">
+                        <p>🎯 Subjects<br><span id="user-subjects">4</span></p>
+                    </div>
+                </div>
+                <div class="user-details">
+                    <a href="#" onclick="openSettings('content-username')">Change Username</a>
+                    <a href="#" onclick="openSettings('content-password')">Change Password</a>
+                    <a href="#" onclick="openSettings('content-email')">Update Email</a>
+                    <a href="#" onclick="openSettings('content-pfp')">Change Profile Picture</a>
+                    <a href="#" onclick="openSettings('content-reset')">Reset Progress</a>
+                    <a href="#" onclick="openSettings('content-login')">Log in</a>
+                </div>
+            </div>
+        </section>
+        <section class="Wrapper user-settings">
+            <div id="popup-overlay" class="popup-overlay" onclick="closePopup()"></div>
+
+            <div id="universal-popup" class="popup-window">
+                
+                <span class="close-icon" onclick="closePopup()">✖</span>
+
+                <div id="content-username" class="popup-content">
+                    <h3>Change Your Username</h3>
+                    <p>Enter your new username</p>
+                    <input type="text" placeholder="New Username">
+                    <button>Save Name</button>
+                </div>
+
+                <div id="content-password" class="popup-content">
+                    <h3>Security Clearance</h3>
+                    <input type="password" placeholder="Current Password">
+                    <input type="password" placeholder="New Password">
+                    <input type="password" placeholder="Confirm New Password">
+                    <button>Update Password</button>
+                </div>
+
+                <div id="content-email" class="popup-content">
+                    <h3>Update Email</h3>
+                    <input type="email" placeholder="New Email Address">
+                    <button>Verify Email</button>
+                </div>
+
+                <div id="content-pfp" class="popup-content">
+                    <h3>Select Identity</h3>
+                    <p>Choose your agent avatar:</p>
+                    <div class="pfp-grid">
+                        <img src="./img/test-pfp.jpg" onclick="selectAvatar(this)" class="pfp-option">
+                        <img src="./img/Profile Pictures/user-pfp-3.png" onclick="selectAvatar(this)" class="pfp-option">
+                        <img src="./img/Profile Pictures/user-pfp-5.png" onclick="selectAvatar(this)" class="pfp-option">
+                        <img src="./img/Profile Pictures/user-pfp-6.png" onclick="selectAvatar(this)" class="pfp-option">
+                        <img src="./img/Profile Pictures/user-pfp-7.png" onclick="selectAvatar(this)" class="pfp-option">
+                        <img src="./img/Profile Pictures/user-pfp-8.png" onclick="selectAvatar(this)" class="pfp-option">
+                    </div>
+                    <p id="avatar-error">You must pick an avatar first</p>
+                    <button onclick="saveAvatar()">Confirm Selection</button>
+                </div>
+
+                <div id="content-reset" class="popup-content">
+                    <h3>Danger Zone</h3>
+                    <p>Are you sure?</p>
+                    <p><strong>This will wipe all XP and level progress</strong></p>
+                    <button>Confirm Reset</button>
+                </div>
+
+                <div id="content-login" class="popup-content">
+                    <h3>User Login</h3>
+                    <input type="text" placeholder="Username or Email">
+                    <input type="password" placeholder="Password">
+                    <button>Log In</button>
+                    <p>
+                        No account? 
+                        <a href="#" onclick="openSettings('content-register')">Register</a>
+                    </p>
+                </div>
+
+                <div id="content-register" class="popup-content">
+                    <h3>New User</h3>
+                    <input type="text" placeholder="Username">
+                    <input type="text" placeholder="Email">
+                    <input type="password" placeholder="Password">
+                    <button>Register</button>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <section class="footer-container">
+            <a href="index.html">Home</a>
+            <a href="learning.html">Gamified</a>
+            <a href="ai.html">AI Questions</a>
+            <a href="profile.html">Profile</a>
+        </section>
+    </footer>
+
+    <script src="js/profile.js" defer></script>
+    
+</body>
+</html>

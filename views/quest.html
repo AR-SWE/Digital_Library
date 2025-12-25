@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="./img/favicon.ico" type="ico">
+
+    <script src="js/quiz-data.js" defer></script>
+    <script src="js/quiz-logic.js" defer></script>
+    <title>Gamified Learning</title>
+    </head>
+<body class="page">
+
+    <nav>
+        <section class="nav-container learning-nav">
+            <img src="./img/Library-logo.png" alt="" class="logo-placeholder">
+
+            <h1>Digital Library</h1>
+
+            <img src="./img/test-pfp.jpg" alt="" class="pfp-placeholder">
+        </section>
+    </nav>
+
+    <main>
+       <section id="intro-scene" class="Wrapper Game-Intro">
+            <div class="explanation-container">
+                <h2 id="intro-title">Loading Mission...</h2>
+                <p class="subject-text">CLASSIFIED INTEL</p>
+                <p id="intro-text" class="explanation-text">Accessing database...</p>
+                <div class="intro-choices">
+                    <a href="learning.html">Go Back</a>
+                    <button id="start-btn">Start Playing</button>
+                </div>
+            </div>
+       </section>
+       <section id="game-scene" class="Wrapper Game-quiz">
+            <div class="quiz-container">
+               <p id="level-indicator" class="quiz-info">lvl: 1</p>
+               <h2 id="question-text">Loading Target...</h2>
+               <h3>Question <span id="q-number">1</span>/5</h3>
+               <div id="options-container" class="question-choices">
+                    
+               </div>
+               <div class="action-links">
+                   <a href="learning.html">Go Home</a>
+                   <button id="next-btn" style="display: none;">Next Step</button>
+               </div>
+            </div>
+       </section>
+       <section id="result-scene" class="Wrapper Game-result">
+            <div id="result-card" class="result-container">
+                <h2 id="final-result">You Passed The Exam!🎉</h2>
+                <h3>You Scored <span id="final-score">3</span>/5</h3>
+                <p id="result-message">On To The Next challenge! 🏆</p>
+                <div class="final-choices">
+                    <button onclick="location.reload()">Retry Level</button>
+                    <a href="learning.html">Go Home</a>
+                </div>
+            </div>
+       </section>
+    </main>
+    
+</body>
+</html>
