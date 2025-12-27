@@ -16,24 +16,24 @@
 
             <h1>Digital Library</h1>
 
-            <img src="./img/test-pfp.jpg" alt="" class="pfp-placeholder">
+            <img src="./img/default-avatar.png" alt="" class="pfp-placeholder">
         </section>
     </nav>
 
     <main>
         <section class="Wrapper user-profile">
             <div class="profile-container">
-                <img src="./img/test-pfp.jpg" alt="" class="user-pfp pfp-placeholder">
-                <p id="user-name">User</p>
+                <img src="./img/default-avatar.png" alt="" class="user-pfp pfp-placeholder">
+                <p id="user-name">Loading...</p>
                 <div class="user-achivements">
                     <div class="achievemnts-card">
-                        <p>🔥 Level<br><span id="user-level">12</span></p>
+                        <p>🔥 Level<br><span id="user-level">-</span></p>
                     </div>
                     <div class="achievemnts-card">
-                        <p>🏆 XP<br><span id="user-xp">60</span></p>
+                        <p>🏆 XP<br><span id="user-xp">-</span></p>
                     </div>
                     <div class="achievemnts-card">
-                        <p>🎯 Subjects<br><span id="user-subjects">4</span></p>
+                        <p>🎯 Subjects<br><span id="user-subjects">-</span></p>
                     </div>
                 </div>
                 <div class="user-details">
@@ -56,44 +56,53 @@
                 <div id="content-username" class="popup-content">
                     <h3>Change Your Username</h3>
                     <p>Enter your new username</p>
-                    <input type="text" placeholder="New Username">
-                    <button>Save Name</button>
+                    <input type="text" id="new-username-input" placeholder="New Username">
+                    <p style="color: red; font-weight: bold; display: none;" id="username-msg"></p>
+                    <button onclick="saveUsername()">Save Name</button>
                 </div>
 
                 <div id="content-password" class="popup-content">
-                    <h3>Security Clearance</h3>
-                    <input type="password" placeholder="Current Password">
-                    <input type="password" placeholder="New Password">
-                    <input type="password" placeholder="Confirm New Password">
-                    <button>Update Password</button>
+                    <h3>Change Password</h3>
+                    <input type="password" id="current-pass-input" placeholder="Current Password">
+                    <input type="password" id="new-pass-input" placeholder="New Password">
+                    <input type="password" id="confirm-pass-input" placeholder="Confirm New Password">
+                    <p id="password-msg"  style="color: red; font-weight: bold; display: none;"></p>
+                    <button onclick="savePassword()">Update Password</button>
                 </div>
 
                 <div id="content-email" class="popup-content">
                     <h3>Update Email</h3>
-                    <input type="email" placeholder="New Email Address">
-                    <button>Verify Email</button>
+                    <input type="email" id="current-email-input" placeholder="Current Email Address"> 
+                    <input type="email" id="new-email-input" placeholder="New Email Address">
+                    <p id="email-msg" style="color: red; font-weight: bold; display: none;"></p>
+                    <button type="button" onclick="saveEmail()">Update Email</button>
                 </div>
 
                 <div id="content-pfp" class="popup-content">
                     <h3>Select Identity</h3>
-                    <p>Choose your agent avatar:</p>
+                    <p>Choose your avatar:</p>
                     <div class="pfp-grid">
-                        <img src="./img/test-pfp.jpg" onclick="selectAvatar(this)" class="pfp-option">
+                        <img src="./img/Profile Pictures/user-pfp-1.jpg" onclick="selectAvatar(this)" class="pfp-option">
                         <img src="./img/Profile Pictures/user-pfp-3.png" onclick="selectAvatar(this)" class="pfp-option">
                         <img src="./img/Profile Pictures/user-pfp-5.png" onclick="selectAvatar(this)" class="pfp-option">
                         <img src="./img/Profile Pictures/user-pfp-6.png" onclick="selectAvatar(this)" class="pfp-option">
                         <img src="./img/Profile Pictures/user-pfp-7.png" onclick="selectAvatar(this)" class="pfp-option">
                         <img src="./img/Profile Pictures/user-pfp-8.png" onclick="selectAvatar(this)" class="pfp-option">
                     </div>
-                    <p id="avatar-error">You must pick an avatar first</p>
-                    <button onclick="saveAvatar()">Confirm Selection</button>
+                    <p id="avatar-msg">Avatar Message</p>
+                    <button id="save-avatar-btn" onclick="saveAvatar()">Confirm Selection</button>
                 </div>
 
                 <div id="content-reset" class="popup-content">
                     <h3>Danger Zone</h3>
                     <p>Are you sure?</p>
-                    <p><strong>This will wipe all XP and level progress</strong></p>
-                    <button>Confirm Reset</button>
+                    <p><strong>This will wipe all XP, Levels, and Badges forever.</strong></p>
+                    
+                    <input type="password" id="resetPassword" placeholder="Enter your password to confirm" style="margin-bottom: 15px; padding: 8px; width: 80%;">
+                    
+                    <button id="confirmResetBtn" onclick="handleResetProgress()">Confirm Reset</button>
+                    
+                    <p id="reset-msg"></p>
                 </div>
 
                 <div id="content-login" class="popup-content">
@@ -128,7 +137,7 @@
         </section>
     </footer>
 
-    <script src="js/profile-actions.js" defer></script>
+    <script src="js/profileActions.js" defer></script>
     
 </body>
 </html>

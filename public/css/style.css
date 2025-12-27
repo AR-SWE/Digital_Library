@@ -987,7 +987,7 @@
             }
         }
 
-        #avatar-error{
+        #avatar-msg{
             color: hsl(0, 100%, 71%);
             visibility: hidden;
         }
@@ -1006,6 +1006,13 @@
             
             button:hover{
                 background-color: hsl(0, 100%, 65%);
+            }
+
+            #reset-msg{
+                color: red; 
+                display: none; 
+                margin-block-start: 10px;
+                font-weight: bold;
             }
         }
 
@@ -1033,7 +1040,7 @@
     }
 }
 
-@layer{
+@layer Not-Found{
     .not-found{
         height: 100vh;
         background-color: hsl(0, 0%, 10%);

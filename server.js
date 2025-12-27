@@ -5,6 +5,7 @@ const path = require('path');
 const cors = require('cors');
 const mongoose = require('mongoose');
 const connectDB = require('./config/dbConn');
+const autoLogin = require('./middleware/autoLogin');
 const PORT = process.env.PORT || 3500;
 
 connectDB();
@@ -20,6 +21,9 @@ app.use(express.json());
 
 // Serve static files
 app.use('/', express.static(path.join(__dirname, '/public'))) 
+
+// Auto-Login Middleware
+app.use(autoLogin);
 
 // Routes
 app.use('/learning', require('./routes/learning')); 
@@ -44,5 +48,5 @@ app.all(/\/*/, (req, res) => {
 // The Connection Object emits the word "open" once the connection between the server and db is established
 mongoose.connection.once('open', () => { 
     console.log('connected to MongoDB');
-    app.listen(PORT, () => console.log(`Server running on port http://localhost:${PORT}`))
+    app.listen(PORT, () => console.log(`Server is running on port http://localhost:${PORT}`))
 });
