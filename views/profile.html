@@ -38,11 +38,13 @@
                 </div>
                 <div class="user-details">
                     <a href="#" onclick="openSettings('content-username')">Change Username</a>
-                    <a href="#" onclick="openSettings('content-password')">Change Password</a>
-                    <a href="#" onclick="openSettings('content-email')">Update Email</a>
+                    <a href="#" onclick="openSettings('content-password')" id="change-password-option">Change Password</a>
+                    <a href="#" onclick="openSettings('content-email')" id="update-email-option">Update Email</a>
                     <a href="#" onclick="openSettings('content-pfp')">Change Profile Picture</a>
-                    <a href="#" onclick="openSettings('content-reset')">Reset Progress</a>
-                    <a href="#" onclick="openSettings('content-login')">Log in</a>
+                    <a href="#" onclick="openSettings('content-reset')" id="reset-option">Reset Progress</a>
+                    <a href="#" onclick="openSettings('content-login')" id="login-option">Log in</a>
+                    <a href="#" onclick="openSettings('content-logout')" id="logout-option" style="display: none;">Log out</a>
+                    <a href="#" onclick="openSettings('content-delete')" id="delete-account-option">Delete Account</a>
                 </div>
             </div>
         </section>
@@ -57,7 +59,7 @@
                     <h3>Change Your Username</h3>
                     <p>Enter your new username</p>
                     <input type="text" id="new-username-input" placeholder="New Username">
-                    <p style="color: red; font-weight: bold; display: none;" id="username-msg"></p>
+                    <p id="username-msg" class="popup-msg"></p>
                     <button onclick="saveUsername()">Save Name</button>
                 </div>
 
@@ -66,7 +68,7 @@
                     <input type="password" id="current-pass-input" placeholder="Current Password">
                     <input type="password" id="new-pass-input" placeholder="New Password">
                     <input type="password" id="confirm-pass-input" placeholder="Confirm New Password">
-                    <p id="password-msg"  style="color: red; font-weight: bold; display: none;"></p>
+                    <p id="password-msg"  class="popup-msg"></p>
                     <button onclick="savePassword()">Update Password</button>
                 </div>
 
@@ -74,7 +76,7 @@
                     <h3>Update Email</h3>
                     <input type="email" id="current-email-input" placeholder="Current Email Address"> 
                     <input type="email" id="new-email-input" placeholder="New Email Address">
-                    <p id="email-msg" style="color: red; font-weight: bold; display: none;"></p>
+                    <p id="email-msg" class="popup-msg"></p>
                     <button type="button" onclick="saveEmail()">Update Email</button>
                 </div>
 
@@ -102,26 +104,41 @@
                     
                     <button id="confirmResetBtn" onclick="handleResetProgress()">Confirm Reset</button>
                     
-                    <p id="reset-msg"></p>
+                    <p id="reset-msg" class="popup-msg"></p>
                 </div>
 
                 <div id="content-login" class="popup-content">
                     <h3>User Login</h3>
-                    <input type="text" placeholder="Username or Email">
-                    <input type="password" placeholder="Password">
-                    <button>Log In</button>
-                    <p>
-                        No account? 
-                        <a href="#" onclick="openSettings('content-register')">Register</a>
-                    </p>
+                    <input type="text" id="login-input" placeholder="Username or Email">
+                    <input type="password" id="login-pass" placeholder="Password">
+                    <button onclick="handleLogin()">Log In</button>
+                    <p id="login-msg" class="popup-msg"></p>
+                    <p>No account? <a href="#" onclick="openSettings('content-register')">Register</a></p>
                 </div>
 
                 <div id="content-register" class="popup-content">
                     <h3>New User</h3>
-                    <input type="text" placeholder="Username">
-                    <input type="text" placeholder="Email">
-                    <input type="password" placeholder="Password">
-                    <button>Register</button>
+                    <input type="text" id="reg-user" placeholder="Username">
+                    <input type="text" id="reg-email" placeholder="Email">
+                    <input type="password" id="reg-pass" placeholder="Password">
+                    <button onclick="handleRegister()">Register</button>
+                    <p id="register-msg" class="popup-msg"></p>
+                </div>
+
+                <div id="content-logout" class="popup-content">
+                    <h3>Log out</h3>
+                    <p>Do you want to log out?</p>
+                    <button onclick="handleLogout()">Log out</button>
+                    <p id="logout-msg" class="popup-msg"></p>
+                </div>
+
+                <div id="content-delete" class="popup-content">
+                    <h3>⚠️ Delete Account</h3>
+                    <p>This action is permanent. Enter your password to confirm.</p>
+                    
+                    <input type="password" id="delete-password" placeholder="Confirm Password">
+                    <button onclick="deleteAccount()">Delete</button>
+                    <p id="delete-account-msg" class="popup-msg"></p>
                 </div>
 
             </div>

@@ -851,36 +851,52 @@
                 row-gap: 10px;
                 width: 100%;
                 align-items: center;
-            }
 
-            a{
-                color: black;
-                background-color: white;
-                padding: 20px 20px;
-                font-size: 20px;
-                border-radius: 10px;
-                box-shadow: 3px 1px 3px 3px rgba(0, 0, 0, 0.2);
-                width: 80%;
-            }
+                a{
+                    color: black;
+                    background-color: white;
+                    padding: 20px 20px;
+                    font-size: 20px;
+                    border-radius: 10px;
+                    box-shadow: 3px 1px 3px 3px rgba(0, 0, 0, 0.2);
+                    width: 80%;
+                }
+    
+                #reset-option{
+                    background-color: hsl(39, 100%, 70%);
+                }
+                
+                #login-option{
+                    background-color: hsl(120, 100%, 90%);
+                }
+    
+                #logout-option{
+                    background-color: hsl(9, 100%, 70%);
+                }
 
-            a:last-child{
-                background-color: hsl(120, 100%, 90%);
-            }
+                #delete-account-option{
+                    background-color: hsl(0 100 50 / .7);
+                }
+                
+                a:hover{
+                    background-color: hsl(0, 0%, 92%);
+                }
+                
+                #reset-option:hover{
+                    background-color: hsl(39, 100%, 55%);
+                }
+    
+                #login-option:hover{
+                    background-color: hsl(120, 100%, 80%);
+                }
+    
+                #logout-option:hover{
+                    background-color: hsl(9, 100%, 60%);
+                }
 
-            a:nth-last-child(2){
-                background-color: hsl(39, 100%, 70%);
-            }
-            
-            a:hover{
-                background-color: hsl(0, 0%, 92%);
-            }
-            
-            a:last-child:hover{
-                background-color: hsl(120, 100%, 80%);
-            }
-
-            a:nth-last-child(2):hover{
-                background-color: hsl(39, 100%, 55%);
+                #delete-account-option:hover{
+                    background-color: hsl(0 100 40 / 1);
+                }
             }
         }
     }
@@ -910,7 +926,7 @@
             border: 2px solid tomato;
             border-radius: 10px;
             z-index: 101;
-            width: 70%;
+            width: min(70%, 700px);
             height: 80%;
             text-align: center;
             /* box-shadow: 0 0 20px hsla(120, 100%, 50%, 0.2); */
@@ -963,6 +979,12 @@
             button:hover{
                 background-color: hsl(0, 0%, 85%);
             }
+
+            .popup-msg{
+                color: red; 
+                font-weight: bold; 
+                display: none;
+            }
         }
 
         .pfp-grid{
@@ -1008,12 +1030,6 @@
                 background-color: hsl(0, 100%, 65%);
             }
 
-            #reset-msg{
-                color: red; 
-                display: none; 
-                margin-block-start: 10px;
-                font-weight: bold;
-            }
         }
 
         #content-login{

@@ -44,12 +44,11 @@ function closePopup() {
 
     document.querySelectorAll('input').forEach(input => input.value = "");
 
-    ['reset-msg', 'username-msg', 'email-msg', 'password-msg'].forEach(id => {
-        const msgElement = document.getElementById(id);
-        if (msgElement) {
-            msgElement.style.display = 'none';
-            msgElement.style.color = 'red';
-        }
+    const allMessages = document.querySelectorAll('.popup-msg');
+    
+    allMessages.forEach(msg => {
+        msg.style.display = 'none'; 
+        msg.textContent = '';
     });
 
     const avatarMsg = document.getElementById('avatar-msg');
@@ -283,5 +282,182 @@ async function handleResetProgress() {
         console.error(err);
         msg.textContent = "Server connection failed.";
         msg.style.display = "block";
+    }
+}
+
+async function updateAuthUI() {
+    try {
+        const loginLink = document.getElementById('login-option');
+        const logoutLink = document.getElementById('logout-option');
+        const emailLink = document.getElementById('update-email-option');
+        const passwordLink = document.getElementById('change-password-option');
+        const deleteAccount = document.getElementById('delete-account-option');
+
+        const res = await fetch('/auth/status');
+        const data = await res.json();
+
+        if (data.isLoggedIn) {
+            if (emailLink) {
+                emailLink.style.color = 'black';
+                emailLink.style.pointerEvents = 'auto';
+                emailLink.style.cursor = 'pointer';
+            }
+            if (passwordLink) {
+                passwordLink.style.color = 'black'; 
+                passwordLink.style.pointerEvents = 'auto';
+                passwordLink.style.cursor = 'pointer';
+            }
+            
+            if (loginLink) loginLink.style.display = 'none';   
+            if (logoutLink) logoutLink.style.display = 'block';
+            if (deleteAccount) deleteAccount.style.display = 'block';
+        } 
+        else {
+            if (emailLink) {
+                emailLink.style.color = 'gray'; 
+                emailLink.style.pointerEvents = 'none';
+                emailLink.style.cursor = 'default';
+            }
+            if (passwordLink) {
+                passwordLink.style.color = 'gray';
+                passwordLink.style.pointerEvents = 'none';
+                passwordLink.style.cursor = 'default';
+            }
+            
+            if (loginLink) loginLink.style.display = 'block';
+            if (logoutLink) logoutLink.style.display = 'none';
+            if (deleteAccount) deleteAccount.style.display = 'none';
+        }
+    } catch (err) {
+        console.error("Failed to check auth status", err);
+    }
+}
+
+updateAuthUI();
+
+async function handleLogin() {
+    const input = document.getElementById('login-input').value;
+    const password = document.getElementById('login-pass').value;
+    const msg = document.getElementById('login-msg');
+
+    msg.style.display = 'none';
+
+    if (!input || !password) {
+        msg.innerText = "Please fill in all fields.";
+        msg.style.display = 'block';
+        return;
+    }
+
+    try {
+        const res = await fetch('/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ identifier: input, password }) 
+        });
+        
+        const data = await res.json();
+        
+        if (res.ok) {
+            window.location.reload(); 
+        } else {
+            msg.innerText = data.message || "Login failed";
+            msg.style.display = 'block';
+        }
+    } catch (err) {
+        console.error(err);
+        msg.innerText = "Server connection failed.";
+        msg.style.display = 'block';
+    }
+}
+
+async function handleRegister() {
+    const username = document.getElementById('reg-user').value;
+    const email = document.getElementById('reg-email').value;
+    const password = document.getElementById('reg-pass').value;
+    const msg = document.getElementById('register-msg');
+
+    msg.style.display = 'none';
+
+    if (!username || !email || !password) {
+        msg.textContent = "All fields are required.";
+        msg.style.display = 'block';
+        return;
+    }
+
+    try {
+        const res = await fetch('/auth/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, email, password })
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+            msg.style.color = 'green';
+            msg.textContent = 'Account created! Logging you in...';
+            msg.style.display = 'block';
+            window.location.reload(); 
+        } else {
+            msg.textContent = data.message || "Registration failed";
+            msg.style.display = 'block';
+        }
+    } catch (err) {
+        console.error(err);
+        msg.textContent = "Server connection failed.";
+        msg.style.display = 'block';
+    }
+}
+
+async function handleLogout() {
+    const msg = document.getElementById("logout-msg");
+
+    try {
+        const res = await fetch('/auth/logout'); 
+        
+        if (res.ok || res.redirected) {
+            window.location.reload(); 
+        }
+    } catch (err) {
+        console.error("Logout failed", err);
+
+        msg.textContent = "Logout failed" + err;
+        msg.style.display = 'block';
+    }
+}
+
+async function deleteAccount() {
+    const passwordInput = document.getElementById('delete-password');
+    const msg = document.getElementById('delete-account-msg');
+    const password = passwordInput.value;
+
+    msg.style.display = 'none';
+    msg.textContent = '';
+
+    if (!password) {
+        msg.textContent = "Please enter your password.";
+        msg.style.display = 'block';
+        return;
+    }
+
+    try {
+        const res = await fetch('/auth/delete', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password })
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+            window.location.href = '/profile'; 
+        } else {
+            msg.textContent = data.message; 
+            msg.style.display = 'block';
+        }
+    } catch (err) {
+        console.error(err);
+        msg.textContent = "An error occurred. Try again.";
+        msg.style.display = 'block';
     }
 }
