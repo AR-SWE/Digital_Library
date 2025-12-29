@@ -119,10 +119,19 @@ const deleteAccount = async (req, res) => {
     }
 };
 
+const getUserPicture = (req, res) => {
+    if (req.user && req.user.picture) {
+        res.json({ picture: req.user.picture });
+    } else {
+        res.json({ picture: '/img/default-avatar.png' });
+    }
+};
+
 module.exports = {
     register,
     login,
     logout,
     checkStatus,
-    deleteAccount
+    deleteAccount,
+    getUserPicture
 }

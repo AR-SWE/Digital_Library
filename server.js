@@ -6,7 +6,7 @@ const cors = require('cors');
 const mongoose = require('mongoose');
 const connectDB = require('./config/dbConn');
 const autoLogin = require('./middleware/autoLogin');
-const authRoutes = require('./routes/api/auth');
+// const authRoutes = require('./routes/api/auth');
 const sessionConfig = require('./config/session');
 const PORT = process.env.PORT || 3500;
 
@@ -31,7 +31,7 @@ app.use('/ai', require('./routes/ai'));
 app.use('/profile', require('./routes/profile')); 
 app.use('/quest', require('./routes/quest')); 
 
-app.use('/auth', authRoutes);
+app.use('/auth', require('./routes/api/auth'));
 
 app.use('/', require('./routes/root')); 
 
