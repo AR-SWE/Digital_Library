@@ -455,6 +455,15 @@
 
                     }
 
+                    .locked {
+                        background-color: hsl(0, 0%, 88%) !important; 
+                        color: hsl(0, 0%, 53%) !important;
+                        border: 1px solid hsl(0, 0%, 73%) !important;
+                        cursor: not-allowed;
+                        pointer-events: none;
+                        box-shadow: none;
+                    }
+
                     .choices{
                         margin-block: 25px;
                         display: flex;

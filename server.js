@@ -6,7 +6,6 @@ const cors = require('cors');
 const mongoose = require('mongoose');
 const connectDB = require('./config/dbConn');
 const autoLogin = require('./middleware/autoLogin');
-// const authRoutes = require('./routes/api/auth');
 const sessionConfig = require('./config/session');
 const PORT = process.env.PORT || 3500;
 

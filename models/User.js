@@ -10,8 +10,10 @@ const userSchema = new Schema({
     level: { type: Number, default: 0 },
     xp:    { type: Number, default: 0 },
     subjects: { type: Number, default: 0 },
-
     bonusXP: { type: Number, default: 0 },
+
+    streak:         { type: Number, default: 0 },
+    lastStreakDate: { type: Date, default: null },
 
     subjectLevel: {
         programming: { type: Number, default: 0 },
@@ -51,5 +53,33 @@ userSchema.pre('save', async function() {
         }
     });
 });
+
+userSchema.methods.updateStreak = async function() {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()); 
+    
+    if (this.lastStreakDate) {
+        const last = new Date(this.lastStreakDate);
+        const lastDate = new Date(last.getFullYear(), last.getMonth(), last.getDate());
+
+        const diffTime = Math.abs(today - lastDate);
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+        if (diffDays === 0) {
+            return; 
+        } 
+        
+        if (diffDays === 1) {
+            this.streak += 1;
+        } else {
+            this.streak = 1;
+        }
+    } else {
+        this.streak = 1;
+    }
+
+    this.lastStreakDate = now;
+    await this.save();
+};
 
 module.exports = mongoose.model('User', userSchema);
