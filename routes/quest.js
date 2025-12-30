@@ -1,9 +1,11 @@
 const express = require('express');
 const router = express.Router();
-const path = require('path');
+const questController = require('../controllers/questController');
 
-router.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, '..', 'views', 'quest.html'));
-});
+router.get('/', questController.getQuest);
+
+router.get('/data', questController.getLevelData);
+
+router.post('/complete', questController.completeLevel);
 
 module.exports = router;

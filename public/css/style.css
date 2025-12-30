@@ -598,6 +598,7 @@
                 width: 80%;
                 font-size: 20px;
                 line-height: 37px;
+                white-space: pre-line;
             }
     
             .subject-text{
@@ -743,6 +744,7 @@
 
             p{
                 font-size: 18px;
+                white-space: pre-line;
             }
 
             a{

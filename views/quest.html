@@ -6,19 +6,19 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" href="./img/favicon.ico" type="ico">
 
-    <script src="js/quiz-data.js" defer></script>
-    <script src="js/quiz-logic.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/quizLogic.js" defer></script>
     <title>Gamified Learning</title>
     </head>
 <body class="page">
 
     <nav>
         <section class="nav-container learning-nav">
-            <img src="./img/Library-logo.png" alt="" class="logo-placeholder">
+            <img src="./img/Library-logo.png" alt="Logo Image" class="logo-placeholder">
 
             <h1>Digital Library</h1>
 
-            <img src="./img/default-avatar.png" alt="" class="pfp-placeholder">
+            <img src="./img/default-avatar.png" alt="Profile Picture" class="pfp-placeholder" id="nav-pfp">
         </section>
     </nav>
 
@@ -50,9 +50,9 @@
        </section>
        <section id="result-scene" class="Wrapper Game-result">
             <div id="result-card" class="result-container">
-                <h2 id="final-result">You Passed The Exam!🎉</h2>
-                <h3>You Scored <span id="final-score">3</span>/5</h3>
-                <p id="result-message">On To The Next challenge! 🏆</p>
+                <h2 id="final-result">Loading...</h2>
+                <h3>You Scored <span id="final-score"></span></h3>
+                <p id="result-message"></p>
                 <div class="final-choices">
                     <button onclick="location.reload()">Retry Level</button>
                     <a href="/learning">Go Home</a>

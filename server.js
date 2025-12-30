@@ -26,9 +26,9 @@ app.use(autoLogin);
 
 // Routes
 app.use('/learning', require('./routes/learning')); 
+app.use('/quest', require('./routes/quest')); 
 app.use('/ai', require('./routes/ai')); 
 app.use('/profile', require('./routes/profile')); 
-app.use('/quest', require('./routes/quest')); 
 
 app.use('/auth', require('./routes/api/auth'));
 
