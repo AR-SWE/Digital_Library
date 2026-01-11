@@ -1,0 +1,71 @@
+const User = require('../models/User'); 
+const voiceData = require('../data/voiceData'); 
+const crypto = require('crypto');
+
+const questionBank = [];
+Object.keys(voiceData).forEach(category => {
+    voiceData[category].forEach((questionText, index) => {
+        const uniqueId = crypto.createHash('md5').update(questionText).digest('hex').substring(0, 8);
+
+        questionBank.push({
+            id: uniqueId, 
+            text: questionText,
+            answer: category
+        });
+    });
+});
+
+const getQuestions = (req, res) => {
+    const categories = ["Programming", "Math", "Science", "Business"];
+    let selected = [];
+
+    categories.forEach(cat => {
+        const pool = questionBank.filter(q => q.answer === cat);
+        const randomQ = pool[Math.floor(Math.random() * pool.length)];
+        selected.push(randomQ);
+    });
+
+    selected.sort(() => 0.5 - Math.random());
+
+    const sanitized = selected.map(q => ({
+        id: q.id,
+        text: q.text
+    }));
+
+    res.json(sanitized);
+};
+
+const gradeQuiz = async (req, res) => {
+    try {
+        const { answers } = req.body; 
+        
+        let score = 0;
+        if (answers && Array.isArray(answers)) {
+            answers.forEach(submission => {
+                const originalQuestion = questionBank.find(q => q.id === submission.id);
+                if (originalQuestion && originalQuestion.answer === submission.userSaid) {
+                    score++;
+                }
+            });
+        }
+
+        const passed = score >= 3;
+        const bonusEarned = passed ? 5 : 0;
+
+        if (req.user && passed) {
+            const currentUser = await User.findById(req.user._id);
+            if (currentUser) {
+                currentUser.bonusXP = (currentUser.bonusXP || 0) + 5;
+                await currentUser.save();
+            }
+        }
+
+        res.json({ score, passed, xp: bonusEarned });
+
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: "Validation Failed" });
+    }
+};
+
+module.exports = { getQuestions, gradeQuiz };

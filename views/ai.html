@@ -6,10 +6,14 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" href="./img/favicon.ico" type="ico">
 
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.2.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/speech-commands@0.4.0"></script>
+
     <script src="js/main.js" defer></script>
+    <script src="js/aiActions.js" defer></script>
     <title>Gamified Learning</title>
     </head>
-<body>
+<body class="ai-page">
 
     <nav>
         <section class="nav-container learning-nav">
@@ -22,9 +26,44 @@
     </nav>
 
     <main>
-       <section class="Wrapper ai-exams">
-            <div class="exams-conainer">
-                
+       <section id="intro-scene" class="ai-intro Wrapper">
+            <div class="ai-intro-container">
+                <h2 id="status-header">Loading Quiz...</h2>
+                <p id="status-desc">Downloading Game Files...</p>
+                <button id="start-btn" disabled>Loading Assets...</button>
+                <div class="loading-animation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+       </section>
+       <section id="game-scene" class="ai-quiz Wrapper">
+            <div class="quiz-container">
+                <div class="quiz-nav">
+                    <p class="quiz-info">Question <span id="q-number">1</span>/4</p>
+                    <a href="/ai">✖</a>
+                </div>
+                <h2 id="question-text">Loading Data...</h2>
+                <div class="answer-choices">
+                    <div class="choice-card" data-value="Programming">Programming</div>
+                    <div class="choice-card" data-value="Math">Math</div>
+                    <div class="choice-card" data-value="Science">Science</div>
+                    <div class="choice-card" data-value="Business">Business</div>
+                </div>
+                <div id="listening-status" class="status-box">
+                    <p class="mic-icon">🎤</p>
+                    <p id="status-text">Initializing Audio</p>
+                </div>
+            </div>
+       </section>
+       <section id="result-scene" class="ai-result Wrapper">
+            <div class="result-container">
+                <h2 id="result-status">Loading Result...</h2>
+                <h3>Final Score</h3>
+                <p class="score-display"><span id="final-score">-</span>/-</p>
+                <p id="score-confirm">Waiting For The Result...<span id="xp-status"></span></p>
+                <a href="/ai">Exit</a>
             </div>
        </section>
     </main>
