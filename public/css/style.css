@@ -134,6 +134,20 @@
             justify-self: end;
             margin-inline-end: 5%;
         }
+
+        @media(max-width: calc(705 / 16 * 1rem)){
+            
+            height: 10vh;
+            height: 10dvh;
+
+            .logo-placeholder{
+                height: max(79px, 13vw);
+            }
+            .pfp-placeholder{
+                height: max(55px, 8vw);
+                width: auto;
+            }
+        }
     }
 
     .learning-nav{
@@ -165,6 +179,17 @@
             padding: 10px 20px;
             border-radius: 10px;
             background-color: hsl(0 0 0 / 50%);
+        }
+
+        @media(max-width: calc(705 / 16 * 1rem)){
+            
+            top: -10vh;
+            top: -10dvh;
+
+            h2{
+                font-size: 4vw;
+                margin-block-start: 4vh;
+            }
         }
     }
 
@@ -245,6 +270,44 @@
                 }
             }
 
+            @media(max-width: calc(705 / 16 * 1rem)){
+
+                margin-block-start: 0;
+                margin-block-end: 65px;
+
+                .title{
+                    height: 12vw;
+                    padding: 1.5vw 0;
+                }
+
+                h2{
+                    font-size: 7vw;
+                }
+
+                .cards-container{
+                    column-gap: 30px;
+                }
+
+                .book-card{
+                    height: 63vw;
+                    width: 38vw;
+                    row-gap: 20px;
+
+                    .book{
+                        width: 38vw;
+                    }
+
+                    h3{
+                        font-size: 3vw;
+                    }
+
+                    button{
+                        padding: 4px 7px;
+                        font-size: 3vw;
+                    }
+                }
+
+            }
 
         }
     }
@@ -271,6 +334,19 @@
         h3{
             color: hsl(0, 0%, 40%);
             font-size: 15px;
+        }
+
+        @media(max-width: calc(705 / 16 * 1rem)){
+            
+            height: 90px;
+
+            h2{
+                font-size: min(32px, 6vw);
+            }
+            
+            h3{
+                font-size: min(15px, 3vw);
+            }
         }
     }
 
@@ -333,6 +409,50 @@
             .daily-challenge{
                 background-color: oklch(.558 .288 302.321);
             }
+        }
+
+        @media(max-width: calc(705 / 16 * 1rem)){
+              .stats-container{
+                    margin: 15px;
+                    margin-inline: 8%;
+                    flex-wrap: wrap;
+                    row-gap: 5px;
+            
+                    .status{
+                        margin: 3px;
+                        padding: 15px;
+                        width: 47%;
+            
+                        h4{
+                            font-size: min(24px, 5vw);
+                            margin-bottom: 12px;
+                        }
+                        
+                        p{
+                            font-size: min(16px, 3.5vw);
+                            margin-inline-start: 8px;
+                        }
+                    }
+                }
+
+                .tips-container{
+                    
+                    .advice{
+                        height: 120px;
+                        margin-inline: 5px;
+                        padding: 20px 10px;
+
+                        h4{
+                            font-size: min(22px, 3.8vw);
+                            margin-bottom: 1vw;
+                        }
+
+                        p{
+                            font-size: min(16px, 3.5vw);
+                        }
+                    }
+
+                }  
         }
     }
 
@@ -415,6 +535,52 @@
                 .business{
                     background-color: hsl(52.5deg 100% 98.43%);
                     border: 2px solid hsl(44 100% 80% / 1);
+                }
+            }
+
+            @media(max-width: calc(705 / 16 * 1rem)){
+                margin-block-start: 57px;
+                width: 87vw;
+
+                h2{
+                    width: 100%;
+                    font-size: min(30px, 6vw);
+                    padding-block: 25px;
+                    margin-inline: auto;
+                }
+
+                .learning-plans{
+                    column-gap: 20px;
+                    row-gap: 20px;
+                    
+                    .learning-card{
+                        height: 212px;
+                        padding-inline: 15px;
+                        align-items: baseline;
+
+                        h3{
+                            font-size:  min(21px, 3.9vw);
+                        }
+
+                        .progress-level{
+                            font-size: min(18px, 3vw);
+                        }
+
+                        .intro-text{
+                            font-size: min(13px, 2.8vw);
+                            height: 80px;
+                        }
+
+                        a{
+                            padding: 5px 10px;
+                            width: fit-content;
+                            font-size: min(14px, 2.5vw);
+                        }
+
+                        a:hover{
+                            font-size: 14.3px;
+                        }
+                    }
                 }
             }
         }
@@ -572,6 +738,59 @@
                     }
                 }
             }
+
+            @media(max-width: calc(705 / 16 * 1rem)){
+                margin-block-start: 35px;
+                width: 87vw;
+
+                h2{
+                    width: 100%;
+                    font-size: min(30px, 6vw);
+                    padding-block: 25px;
+                    margin-inline: auto;
+                }
+
+                .gamified-plans{
+                    margin-block: 50px;
+
+                    h3{
+                        font-size: min(24px, 5.8vw);
+                    }
+                
+                    .game-card{
+                        display: flex;
+                        flex-direction: column;
+                        padding: 20px 40px;
+                        row-gap: 3px;
+                        margin-block-end: 25px;
+
+                        p{
+                            font-size: min(16px, 4vw);
+                        }
+
+                        a{
+                            font-size: min(18px, 4.5vw);
+                            padding: 17px 10px;
+                            margin-block: 2px;
+                        }
+
+                        .choices{
+                            margin-block: 10px;
+                            column-gap: 10px;
+                            
+                            a{
+                                min-width: 0px;
+                                font-size: min(14px, 3.8vw);
+                                padding-block: 5px;
+                                width: 50%;
+                                align-items: center;
+                                display: flex;
+                                max-width: 15ch;
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }
@@ -579,6 +798,7 @@
 @layer Quest{
 
     .Game-Intro{
+        display: none; /* TEMP */
 
         .explanation-container{
             grid-column: 2;
@@ -631,6 +851,32 @@
             
             a:hover, button:hover{
                 background-color: hsl(180, 53%, 85%);
+            }
+
+            @media(max-width: calc(705 / 16 * 1rem)){
+                margin-block: 20px;
+                height: 75%;
+        
+                h2{
+                    font-size: min(33px, 5vw);
+                }
+        
+                .explanation-text{
+                    height: 55%;
+                    padding: 18px 18px;
+                    width: 80%;
+                    font-size: min(21px, 2.5vw);
+                    line-height: 20px;
+                }
+        
+                .subject-text{
+                    font-size: min(16px, 2.5vw);
+                }
+        
+                a, button{
+                    font-size: min(16px, 3vw);
+                    width: min(120px, 23vw);
+                }
             }
         }
     }
@@ -716,6 +962,53 @@
                 background-color: hsl(195, 53%, 95%);
             }
         }
+
+        @media(max-width: calc(705 / 16 * 1rem)){
+                margin-block: 20px;
+                height: 75%;
+
+                .quiz-container{
+                    display: flex;
+                    flex-direction: column;
+                    margin-block-start: 3%;
+                    padding: 10px 40px;
+                    justify-content: space-evenly;
+
+                    .quiz-info{
+                        color: hsl(0, 0%, 90%);
+                        font-size: min(15px, 3vw);
+                    }
+
+                    h2{
+                        padding: max(35px, 5vw) 10px;
+                        border-radius: 10px;
+                        font-size: min(24px, 3.5vw);
+                    }
+
+                    h3{
+                        margin-inline-start: 5%;
+                    }
+
+                    .question-choices{
+                        display: flex;
+                        flex-direction: column;
+                        row-gap: 10px;
+                    }
+
+                    button:not(#next-btn){
+                        padding: 15px 12px;
+                        font-size: min(18px, 3.5vw);
+                        width: 90%;
+                    }
+
+                    a, #next-btn{
+                        padding: 10px 12px;
+                        min-width: 0;
+                        font-size: min(18px, 3.5vw);
+                    }
+
+                }
+        }
     }
 
     .Game-result{
@@ -795,6 +1088,54 @@
             button, a{
                 background-color: hsl(0, 100%, 98%);
                 border: 2px solid hsl(0, 100%, 35%);
+            }
+        }
+
+        @media(max-width: calc(705 / 16 * 1rem)){
+            margin-block: 20px;
+            height: 75%;
+
+            .result-container{
+                margin-block-start: 3%;
+                padding: 10px 50px;
+                justify-content: space-around;
+                margin-inline: 10%;
+
+                h2{
+                    font-size: min(30px, 5vw);
+                    padding: 10px 20px;
+                    text-align: center;
+                }
+
+                h3{
+                    font-size: min(25px, 4.5vw);
+                }
+
+                p{
+                    font-size: min(18px, 3.5vw);
+                    text-align: center;
+                }
+
+                .final-choices{
+                    display: flex;
+                    flex-direction: column;
+                    row-gap: 7px;
+                }
+
+                a{
+                    font-size: min(18px, 3.5vw);
+                    padding: 10px 20px;
+                    width: 140px;
+                    align-self: center;
+                }
+
+                button{
+                    font-size: min(18px, 3.5vw);
+                    padding: 10px 20px;
+                    width: 140px;
+                    align-self: center;
+                }
+
             }
         }
     }
@@ -913,6 +1254,36 @@
 
                 #delete-account-option:hover{
                     background-color: hsl(0 100 40 / 1);
+                }
+            }
+
+            @media(max-width: calc(705 / 16 * 1rem)){
+
+                .user-pfp{
+                    width: min(200px, 45vw);
+                }
+
+                .user-achivements{
+                    width: 90%;
+                }
+
+                .achievemnts-card{
+                    padding-inline: 7px;
+                    font-size: min(16px, 4vw);
+                }
+
+                span{
+                    margin-block-start: 7px;
+                }
+
+                .user-details{
+                    width: 100%;
+
+                    a{
+                        padding: 15px 12px;
+                        font-size: min(20px, 5vw);
+                    }
+
                 }
             }
         }
@@ -1064,6 +1435,69 @@
         .close-icon:hover { 
             color: hsl(0, 0%, 100%); 
         }
+
+        @media(max-width: calc(705 / 16 * 1rem)){
+
+            .popup-window {
+                padding: 30px 15px;
+                width: min(86%, 700px);
+                height: 65%;
+            }
+
+            .close-icon {
+                top: 10px; 
+                right: 15px;
+                font-size: 20px;
+            }
+
+            .popup-content {
+                padding: 10px 40px;
+                height: 100%;
+                row-gap: 30px;
+
+                h3{
+                    font-size: 27px;
+                }
+
+                p{
+                    font-size: 16px;
+                }
+
+                input{
+                    font-size: 16px;
+                    padding: 7px 5px;
+                    width: 40vw;
+                }
+
+                button{
+                    font-size: 14px;
+                    padding: 8px 10px;
+                    width: fit-content;
+                }
+
+            }
+
+            .pfp-grid{
+                width: 100%;
+                grid-template-columns: 1fr 1fr 1fr;
+                height: 100%;
+                row-gap: 10px;
+                margin-block-end: -40px;
+                
+                img{
+                    width: 75px;
+                }
+
+            }
+
+            #content-login{
+
+                p{
+                    font-size: 14px;
+                    margin-top: 10px;
+                }
+            }
+        }
     }
 }
 
@@ -1136,6 +1570,33 @@
 
         .loading-animation span:nth-child(3) {
             animation-delay: 0.4s;
+        }
+
+        @media(max-width: calc(705 / 16 * 1rem)){
+
+            .ai-intro-container{
+                width: 95%;
+                height: 82%;
+                align-self: center;
+            }
+
+            h2{
+                font-size: min(40px, 10vw);
+            }
+
+            p{
+                font-size: min(20px, 5vw);
+            }
+
+            button{
+                font-size: min(18px, 9vw);
+                padding: 10px 20px;
+            }
+
+            .loading-animation span {
+                width: 12px;
+                height: 12px;
+            }
         }
     }
 
@@ -1227,6 +1688,48 @@
         .choice-card.dimmed {
             opacity: 0.5;
         }
+
+        @media(max-width: calc(705 / 16 * 1rem)){
+            .quiz-container{
+                width: 95%;
+                height: 82%;
+                align-self: center;
+            }
+
+            .quiz-nav{
+                width: 100%;
+                justify-content: space-between;
+                padding-inline: 30px;
+            }
+
+            a{
+                font-size: 18px;
+            }
+
+            h2{
+                font-size: min(25px, 5vw);
+                padding-inline: 18px;
+                text-align: start;
+            }
+
+            .mic-icon{
+                font-size: min(40px, 10vw);
+            }
+
+            #status-text{
+                font-size: 18px;
+            }
+
+            .answer-choices{
+                width: 78%;
+                row-gap: 12px;
+            }
+
+            .choice-card{
+                padding: 7px 15px;
+                font-size: min(22px, 5.5vw);
+            }
+        }
     }
 
     .ai-result{
@@ -1279,6 +1782,41 @@
         a:hover{
             background-color: hsl(9, 100%, 59%);
         }
+
+        @media(max-width: calc(705 / 16 * 1rem)){
+            
+            .result-container{
+                justify-content: space-evenly;
+                padding-block-end: 55px;
+                margin-block: 5%;
+                justify-self: center;
+                width: 95%;
+                height: 82%;
+                align-self: center;
+            }
+
+            h2{
+                font-size: min(35px, 8vw);
+                text-align: center;
+            }
+
+            h3{
+                font-size: min(25px, 6vw);
+            }
+
+            .score-display{
+                font-size: min(35px, 8vw);
+            }
+
+            #score-confirm{
+                font-size: min(18px, 4vw);
+            }
+
+            a{
+                font-size: min(18px, 4vw);
+                padding: 7px 30px;
+            }
+        }
     }
 }
 
@@ -1296,6 +1834,11 @@
             font-size: 3em;
             border: 2px solid;
             padding: 10px 20px;
+
+            @media(max-width: calc(705 / 16 * 1rem)){
+                width: 80%;
+                text-align: center;
+            }
         }
     }
 }
@@ -1321,6 +1864,14 @@
 
         a:hover{
             background-color: hsl(180, 100%, 22%);
+        }
+
+        @media(max-width: calc(705 / 16 * 1rem)){
+            height: 15vw;
+
+            a{
+                font-size: min(20px, 4vw);
+            }
         }
     }
 
