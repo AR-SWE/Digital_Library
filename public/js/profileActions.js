@@ -296,7 +296,9 @@ async function updateAuthUI() {
         const res = await fetch('/auth/status');
         const data = await res.json();
 
-        if (data.isLoggedIn) {
+        const isFullUser = data.isLoggedIn && !data.isGuest;
+
+        if (isFullUser) {
             if (emailLink) {
                 emailLink.style.color = 'black';
                 emailLink.style.pointerEvents = 'auto';
@@ -313,6 +315,7 @@ async function updateAuthUI() {
             if (deleteAccount) deleteAccount.style.display = 'block';
         } 
         else {
+            
             if (emailLink) {
                 emailLink.style.color = 'gray'; 
                 emailLink.style.pointerEvents = 'none';

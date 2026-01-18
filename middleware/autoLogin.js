@@ -1,31 +1,54 @@
 const User = require('../models/User'); 
+const crypto = require('crypto');
 
 const autoLogin = async (req, res, next) => {
     try {
         if (req.session && req.session.userId) {
+            const foundUser = await User.findById(req.session.userId);
             
-            const realUser = await User.findById(req.session.userId);
-            
-            if (realUser) {
-                await realUser.updateStreak();
+            if (foundUser) {
+                const now = new Date();
+                const last = foundUser.lastStreakDate ? new Date(foundUser.lastStreakDate) : new Date(0);
+                const isSameDay = now.getDate() === last.getDate() && now.getMonth() === last.getMonth();
+
+                if (!isSameDay && foundUser.updateStreak) {
+                    await foundUser.updateStreak();
+                }
                 
-                req.user = realUser;
+                req.user = foundUser;
                 return next(); 
             }
         }
-        
-        const guestUser = await User.findById(process.env.GUEST_ID);
-        
-        if (guestUser) {
-            await guestUser.updateStreak();
 
-            req.user = guestUser;
-        } else {
-            console.log("Error: Guest account not found in DB.");
-        }
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+
+        const uniqueID = crypto.randomBytes(4).toString('hex'); 
+        
+        const guestUsername = `Guest_${uniqueID}`;
+        const fillerEmail = `guest.${uniqueID}@temp.gamified.digital.library.app`;
+        const fillerPassword = crypto.randomBytes(16).toString('hex'); 
+
+        const newGuest = await User.create({
+            username: guestUsername,
+            email: fillerEmail,
+            password: fillerPassword,
+            isGuest: true,
+            expireAt: tomorrow,
+            level: 0,
+            xp: 0,
+            streak: 1
+        });
+
+        req.session.userId = newGuest._id; 
+        req.user = newGuest;
 
     } catch (err) {
-        console.error("User Loader Error:", err);
+        if (err.code === 11000) {
+            console.error("Guest collision detected, retrying on next request...");
+        } else {
+            console.error("AutoLogin Error:", err);
+        }
     }
     
     next(); 

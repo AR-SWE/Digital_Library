@@ -10,23 +10,47 @@ const register = async (req, res) => {
         });
 
         if (existingUser) {
-            return res.status(400).json({ message: "Username or Email already taken" });
+            if (!req.user || existingUser._id.toString() !== req.user._id.toString()) {
+                return res.status(400).json({ message: "Username or Email already taken" });
+            }
         }
 
         const salt = await bcrypt.genSalt(10);
         const hashedPassword = await bcrypt.hash(reqPassword, salt);
 
-        const newUser = new User({
-            username: reqUsername,
-            email: reqEmail,
-            password: hashedPassword
-        });
+        if (req.user && req.user.isGuest) {
+            
+            const currentUser = await User.findById(req.user._id);
 
-        await newUser.save();
+            if (!currentUser) {
+                return res.status(404).json({ message: "Guest session not found. Please refresh." });
+            }
 
-        req.session.userId = newUser._id;
-        
-        res.status(201).json({ message: "User registered successfully" });
+            currentUser.username = reqUsername;
+            currentUser.email = reqEmail;
+            currentUser.password = hashedPassword;
+            
+            currentUser.isGuest = false; 
+            currentUser.expireAt = undefined; 
+
+            await currentUser.save();
+            
+            res.status(200).json({ message: "Account saved! Your XP and Level have been kept." });
+
+        } else {
+            
+            const newUser = new User({
+                username: reqUsername,
+                email: reqEmail,
+                password: hashedPassword
+            });
+
+            await newUser.save();
+
+            req.session.userId = newUser._id;
+            
+            res.status(201).json({ message: "User registered successfully" });
+        }
 
     } catch (err) {
         console.error(err);
@@ -61,7 +85,6 @@ const login = async (req, res) => {
         res.status(500).json({ message: "Server error" });
     }
 };
-// for test random user password is user12345
 
 const logout = (req, res) => {
     req.session.destroy(err => {
@@ -75,8 +98,12 @@ const logout = (req, res) => {
 };
 
 const checkStatus = (req, res) => {
-    if (req.session.userId) {
-        res.json({ isLoggedIn: true });
+    if (req.session.userId && req.user) {
+        res.json({ 
+            isLoggedIn: true,
+            isGuest: req.user.isGuest || false,
+            username: req.user.username
+        });
     } else {
         res.json({ isLoggedIn: false });
     } 

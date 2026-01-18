@@ -8,31 +8,30 @@ const userSchema = new Schema({
     picture:  { type: String, default: '/img/Profile Pictures/user-pfp-7.png' },
 
     level: { type: Number, default: 0 },
-    xp:    { type: Number, default: 0 },
+    xp: { type: Number, default: 0 },
     subjects: { type: Number, default: 0 },
     bonusXP: { type: Number, default: 0 },
 
-    streak:         { type: Number, default: 0 },
+    streak: { type: Number, default: 0 },
     lastStreakDate: { type: Date, default: null },
 
     subjectLevel: {
-        programming: { type: Number, default: 0 },
-        math:        { type: Number, default: 0 },
-        science:     { type: Number, default: 0 },
-        business:    { type: Number, default: 0 }
+        programming:    { type: Number, default: 0 },
+        math:   { type: Number, default: 0 },
+        science:    { type: Number, default: 0 },
+        business:   { type: Number, default: 0 }
     },
 
-    achievements: { type: [String], default: [] }
+    achievements: { type: [String], default: [] },
+
+    isGuest: { type: Boolean, default: false },
+    expireAt: { type: Date, default: undefined } 
 });
 
 userSchema.pre('save', async function() {
-
     const levels = Object.values(this.subjectLevel).filter(val => typeof val === 'number');
-
     this.level = levels.reduce((sum, val) => sum + val, 0);
-
     this.subjects = levels.filter(val => val > 0).length;
-
     this.xp = ((this.level * 5) || 0) + (this.bonusXP || 0);
 
     const rules = [
@@ -47,7 +46,6 @@ userSchema.pre('save', async function() {
     ];
 
     rules.forEach(rule => {
-        
         if (rule.condition && !this.achievements.includes(rule.name)) {
             this.achievements.push(rule.name);
         }
@@ -61,13 +59,10 @@ userSchema.methods.updateStreak = async function() {
     if (this.lastStreakDate) {
         const last = new Date(this.lastStreakDate);
         const lastDate = new Date(last.getFullYear(), last.getMonth(), last.getDate());
-
         const diffTime = Math.abs(today - lastDate);
         const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
-        if (diffDays === 0) {
-            return; 
-        } 
+        if (diffDays === 0) return; 
         
         if (diffDays === 1) {
             this.streak += 1;
@@ -81,5 +76,7 @@ userSchema.methods.updateStreak = async function() {
     this.lastStreakDate = now;
     await this.save();
 };
+
+userSchema.index({ expireAt: 1 }, { expireAfterSeconds: 0 });
 
 module.exports = mongoose.model('User', userSchema);
