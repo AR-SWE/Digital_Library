@@ -7,24 +7,25 @@ const mongoose = require('mongoose');
 const connectDB = require('./config/dbConn');
 const autoLogin = require('./middleware/autoLogin');
 const sessionConfig = require('./config/session');
+const corsOptions = require('./config/corsOptions');
 const PORT = process.env.PORT || 3500;
+
+app.set('trust proxy', 1);
 
 connectDB();
 
-app.use(cors());
+app.use(cors(corsOptions));
 
 app.use(express.urlencoded({ extended: false })); 
 
 app.use(express.json()); 
 
-app.use(sessionConfig);
-
 app.use('/', express.static(path.join(__dirname, '/public'))) 
 
-// Auto-Login Middleware
+app.use(sessionConfig);
+
 app.use(autoLogin);
 
-// Routes
 app.use('/learning', require('./routes/learning')); 
 app.use('/quest', require('./routes/quest')); 
 app.use('/ai', require('./routes/ai')); 

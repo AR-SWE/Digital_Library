@@ -15,7 +15,8 @@ const sessionConfig = session({
         : new MongoStore({ url: process.env.DATABASE_URI }),
 
     cookie: { 
-        secure: false, 
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
         maxAge: 1000 * 60 * 60 * 24
     } 
 });
