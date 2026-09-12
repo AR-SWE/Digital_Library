@@ -77,7 +77,6 @@ const completeLevel = async (req, res) => {
             });
         }
 
-        // 🏆 REWARD LOGIC
         if (!user.subjectLevel) {
             user.subjectLevel = {
                 programming: 0,
