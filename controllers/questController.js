@@ -1,20 +1,21 @@
 const path = require('path');
 const gameData = require('../data/quizData');
 
+// Returns the level as a number if it exists and the user has unlocked it, otherwise null.
+const getUnlockedLevel = (user, subject, level) => {
+    if (!user || !Object.hasOwn(gameData, subject)) return null;
+
+    const levelNum = Number(level);
+    if (!Number.isInteger(levelNum) || !gameData[subject][levelNum]) return null;
+
+    const currentLevel = user.subjectLevel?.[subject] || 0;
+    return levelNum <= currentLevel + 1 ? levelNum : null;
+};
+
 const getQuest = async (req, res) => {
     try {
-        const user = req.user;
-
-        if (!user) {
-            return res.redirect('/learning'); 
-        }
-
-        const subject = req.query.subject; 
-        const requestedLevel = parseInt(req.query.level);
-        const currentLevel = user.subjectLevel?.[subject] || 0;
-
-        if (requestedLevel > currentLevel + 1) {
-            return res.redirect('/learning'); 
+        if (!getUnlockedLevel(req.user, req.query.subject, req.query.level)) {
+            return res.redirect('/learning');
         }
 
         res.sendFile(path.join(__dirname, '..', 'views', 'quest.html'));
@@ -27,12 +28,13 @@ const getQuest = async (req, res) => {
 
 const getLevelData = (req, res) => {
     const { subject, level } = req.query;
+    const levelNum = getUnlockedLevel(req.user, subject, level);
 
-    if (!gameData[subject] || !gameData[subject][level]) {
-        return res.status(404).json({ error: "Level not found" });
+    if (!levelNum) {
+        return res.status(403).json({ error: "Level locked or not found" });
     }
 
-    const fullData = gameData[subject][level];
+    const fullData = gameData[subject][levelNum];
 
     const sanitizedQuestions = fullData.questions.map(q => ({
         question: q.question,
@@ -52,11 +54,12 @@ const completeLevel = async (req, res) => {
 
         if (!user) return res.status(401).json({ success: false, message: "Not logged in" });
 
-        if (!gameData[subject] || !gameData[subject][level]) {
-            return res.json({ success: false, message: "Invalid Level Data" });
+        const levelNum = getUnlockedLevel(user, subject, level);
+        if (!levelNum) {
+            return res.status(403).json({ success: false, message: "Level locked or not found" });
         }
 
-        const correctQuestions = gameData[subject][level].questions;
+        const correctQuestions = gameData[subject][levelNum].questions;
         let serverScore = 0;
 
         correctQuestions.forEach((question, index) => {
@@ -87,7 +90,7 @@ const completeLevel = async (req, res) => {
         }
         
         const currentLevel = user.subjectLevel[subject] || 0;
-        const newLevel = parseInt(level);
+        const newLevel = levelNum;
         let leveledUp = false;
 
         if (newLevel > currentLevel) {

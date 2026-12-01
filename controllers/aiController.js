@@ -32,16 +32,29 @@ const getQuestions = (req, res) => {
         text: q.text
     }));
 
+    req.session.aiQuizIds = sanitized.map(q => q.id);
+
     res.json(sanitized);
 };
 
 const gradeQuiz = async (req, res) => {
     try {
-        const { answers } = req.body; 
-        
+        const { answers } = req.body;
+
+        // Only the questions handed out by getQuestions can be graded, each once, and only one time per quiz.
+        const issuedIds = req.session.aiQuizIds;
+        if (!issuedIds) {
+            return res.status(400).json({ error: "No active quiz. Please start a new one." });
+        }
+        delete req.session.aiQuizIds;
+
         let score = 0;
-        if (answers && Array.isArray(answers)) {
+        const gradedIds = new Set();
+        if (Array.isArray(answers)) {
             answers.forEach(submission => {
+                if (!submission || !issuedIds.includes(submission.id) || gradedIds.has(submission.id)) return;
+                gradedIds.add(submission.id);
+
                 const originalQuestion = questionBank.find(q => q.id === submission.id);
                 if (originalQuestion && originalQuestion.answer === submission.userSaid) {
                     score++;
