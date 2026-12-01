@@ -9,6 +9,7 @@ const sessionConfig = session({
     secret: process.env.SESSION_SECRET, 
     resave: false,
     saveUninitialized: false,
+    rolling: true,
     
     store: MongoStore.create 
         ? MongoStore.create({ mongoUrl: process.env.DATABASE_URI }) 

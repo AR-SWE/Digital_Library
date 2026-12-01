@@ -285,52 +285,32 @@ async function handleResetProgress() {
     }
 }
 
+function setOptionEnabled(link, enabled) {
+    if (!link) return;
+    link.style.color = enabled ? 'black' : 'gray';
+    link.style.pointerEvents = enabled ? 'auto' : 'none';
+    link.style.cursor = enabled ? 'pointer' : 'default';
+}
+
 async function updateAuthUI() {
     try {
         const loginLink = document.getElementById('login-option');
         const logoutLink = document.getElementById('logout-option');
-        const emailLink = document.getElementById('update-email-option');
-        const passwordLink = document.getElementById('change-password-option');
         const deleteAccount = document.getElementById('delete-account-option');
 
         const res = await fetch('/auth/status');
         const data = await res.json();
 
+        // Guests never see their random password, so password-protected options are disabled for them.
         const isFullUser = data.isLoggedIn && !data.isGuest;
 
-        if (isFullUser) {
-            if (emailLink) {
-                emailLink.style.color = 'black';
-                emailLink.style.pointerEvents = 'auto';
-                emailLink.style.cursor = 'pointer';
-            }
-            if (passwordLink) {
-                passwordLink.style.color = 'black'; 
-                passwordLink.style.pointerEvents = 'auto';
-                passwordLink.style.cursor = 'pointer';
-            }
-            
-            if (loginLink) loginLink.style.display = 'none';   
-            if (logoutLink) logoutLink.style.display = 'block';
-            if (deleteAccount) deleteAccount.style.display = 'block';
-        } 
-        else {
-            
-            if (emailLink) {
-                emailLink.style.color = 'gray'; 
-                emailLink.style.pointerEvents = 'none';
-                emailLink.style.cursor = 'default';
-            }
-            if (passwordLink) {
-                passwordLink.style.color = 'gray';
-                passwordLink.style.pointerEvents = 'none';
-                passwordLink.style.cursor = 'default';
-            }
-            
-            if (loginLink) loginLink.style.display = 'block';
-            if (logoutLink) logoutLink.style.display = 'none';
-            if (deleteAccount) deleteAccount.style.display = 'none';
-        }
+        setOptionEnabled(document.getElementById('update-email-option'), isFullUser);
+        setOptionEnabled(document.getElementById('change-password-option'), isFullUser);
+        setOptionEnabled(document.getElementById('reset-option'), isFullUser);
+
+        if (loginLink) loginLink.style.display = isFullUser ? 'none' : 'block';
+        if (logoutLink) logoutLink.style.display = isFullUser ? 'block' : 'none';
+        if (deleteAccount) deleteAccount.style.display = isFullUser ? 'block' : 'none';
     } catch (err) {
         console.error("Failed to check auth status", err);
     }
