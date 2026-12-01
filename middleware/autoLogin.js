@@ -9,7 +9,7 @@ const autoLogin = async (req, res, next) => {
             if (foundUser) {
                 const now = new Date();
                 const last = foundUser.lastStreakDate ? new Date(foundUser.lastStreakDate) : new Date(0);
-                const isSameDay = now.getDate() === last.getDate() && now.getMonth() === last.getMonth();
+                const isSameDay = now.getDate() === last.getDate() && now.getMonth() === last.getMonth() && now.getFullYear() === last.getFullYear();
 
                 if (!isSameDay && foundUser.updateStreak) {
                     await foundUser.updateStreak();

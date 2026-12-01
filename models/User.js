@@ -60,7 +60,7 @@ userSchema.methods.updateStreak = async function() {
         const last = new Date(this.lastStreakDate);
         const lastDate = new Date(last.getFullYear(), last.getMonth(), last.getDate());
         const diffTime = Math.abs(today - lastDate);
-        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
 
         if (diffDays === 0) return; 
         

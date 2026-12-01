@@ -82,7 +82,7 @@ const completeLevel = async (req, res) => {
                 programming: 0,
                 math: 0,
                 science: 0,
-                history: 0
+                business: 0
             };
         }
         
