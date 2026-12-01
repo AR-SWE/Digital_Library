@@ -103,6 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ answers: userAnswers })
             });
+            if (!res.ok) throw new Error(`Grading failed with status ${res.status}`);
             const data = await res.json();
 
             const passed = data.passed;
@@ -113,7 +114,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 ? `Congrats! You passed \n<span id="xp-status">+${data.xp} Bonus XP</span>` 
                 : `Score: ${data.score}. Try Again!.`;
                 
-        } catch (err) { console.error(err); }
+        } catch (err) {
+            console.error(err);
+            ui.result.header.textContent = "RESULTS UNAVAILABLE";
+            ui.result.header.style.color = "hsl(0, 100%, 50%)";
+            ui.result.msg.textContent = "We couldn't reach the server to grade your answers. Please try again.";
+        }
     }
 
     init();

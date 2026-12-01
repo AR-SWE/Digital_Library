@@ -1,15 +1,15 @@
 const allowedOrigins = require('./allowedOrigins');
 
-const corsOptions = {
-    origin: (origin, callback) => {
-        if (allowedOrigins.indexOf(origin) !== -1 || !origin) {
-            callback(null, true);
-        } else {
-            callback(new Error('Not allowed by CORS'));
-        }
-    },
-    credentials: true, 
-    optionsSuccessStatus: 200
+// Same-origin requests are always allowed, so the app works under whatever domain it is deployed to.
+const corsOptions = (req, callback) => {
+    const origin = req.header('Origin');
+    const ownOrigin = `${req.protocol}://${req.get('host')}`;
+
+    if (!origin || origin === ownOrigin || allowedOrigins.includes(origin)) {
+        callback(null, { origin: true, credentials: true, optionsSuccessStatus: 200 });
+    } else {
+        callback(new Error('Not allowed by CORS'));
+    }
 };
 
 module.exports = corsOptions;
