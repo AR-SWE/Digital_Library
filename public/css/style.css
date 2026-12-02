@@ -1528,6 +1528,8 @@
 
         p{
             font-size: 20px;
+            text-align: center;
+            padding-inline: 20px;
         }
 
         button{
@@ -1662,6 +1664,21 @@
 
         #status-text{
             font-size: 18px;
+            text-align: center;
+            padding-inline: 20px;
+        }
+
+        .retry-btn{
+            background-color: darkcyan;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 24px;
+            font-size: 16px;
+        }
+
+        .retry-btn:hover{
+            background-color: hsl(180, 100%, 30%);
         }
 
         .answer-choices{

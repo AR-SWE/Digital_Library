@@ -25,7 +25,40 @@ document.addEventListener('DOMContentLoaded', () => {
             ui.intro.loader.style.display = 'none';
         } catch (e) {
             console.error(e);
-            document.getElementById('status-desc').textContent = "Error: Check Console.";
+            document.getElementById('status-header').textContent = "Couldn't Load The Quiz";
+            document.getElementById('status-desc').textContent = "The voice model didn't load. Check your internet connection and refresh the page.";
+            ui.intro.btn.textContent = "Unavailable";
+            ui.intro.loader.style.display = 'none';
+        }
+    }
+
+    // A Retry button shown under the status text when something goes wrong mid-quiz.
+    const retryBtn = document.createElement('button');
+    retryBtn.className = 'retry-btn';
+    retryBtn.textContent = 'Retry';
+    retryBtn.style.display = 'none';
+    document.getElementById('listening-status').appendChild(retryBtn);
+
+    function showError(message, retryAction) {
+        ui.game.status.textContent = message;
+        ui.game.status.style.color = "hsl(0, 100%, 65%)";
+        retryBtn.onclick = () => { retryBtn.style.display = 'none'; retryAction(); };
+        retryBtn.style.display = 'block';
+    }
+
+    // Turns the browser's microphone errors into something the user can act on.
+    function micErrorMessage(err) {
+        switch (err && err.name) {
+            case 'NotAllowedError':
+            case 'SecurityError':
+                return "Microphone blocked. Allow mic access from the icon in your browser's address bar, then press Retry.";
+            case 'NotFoundError':
+            case 'OverconstrainedError':
+                return "No microphone found. Connect one, then press Retry.";
+            case 'NotReadableError':
+                return "Your microphone is being used by another app. Close it, then press Retry.";
+            default:
+                return "Couldn't start the microphone. Press Retry to try again.";
         }
     }
 
@@ -37,19 +70,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function startCampaign() {
         try {
+            ui.game.text.textContent = "Loading Data...";
+            ui.game.status.textContent = "Initializing Audio";
+            ui.game.status.style.color = "";
+
             const res = await fetch('/ai/questions');
+            if (!res.ok) throw new Error(`Questions request failed with status ${res.status}`);
             const data = await res.json();
-            
-            if(!data || data.length === 0) throw new Error("No questions received");
+
+            if (!Array.isArray(data) || data.length < TOTAL_QUESTIONS) throw new Error("Not enough questions received");
 
             campaign = data.map((q, i) => ({ ...q, level: i + 1 }));
 
-            currentQuestion = 0; 
+            currentQuestion = 0;
             userAnswers = [];
             loadQuestion();
         } catch (err) {
             console.error(err);
-            ui.game.text.textContent = "Connection Error. Try again.";
+            ui.game.text.textContent = "Couldn't load the questions.";
+            showError("Check your internet connection, then press Retry.", startCampaign);
         }
     }
 
@@ -57,16 +96,22 @@ document.addEventListener('DOMContentLoaded', () => {
         if (currentQuestion >= TOTAL_QUESTIONS) return finishGame();
 
         const q = campaign[currentQuestion];
-        isListening = true;
 
         ui.game.qInfo.innerHTML = `Question <span id="q-number">${q.level}</span>/${TOTAL_QUESTIONS}`;
         ui.game.text.textContent = q.text;
-        ui.game.status.textContent = "Listening...";
-        ui.game.status.style.color = "lightgreen";
         ui.game.cards.forEach(c => c.classList.remove('selected', 'dimmed'));
 
-        if (recognizer) {
-            recognizer.listen(result => {
+        startListening();
+    }
+
+    async function startListening() {
+        ui.game.status.textContent = "Listening...";
+        ui.game.status.style.color = "lightgreen";
+        isListening = true;
+
+        try {
+            // listen() asks for the microphone; it fails if the user blocks it or there is no mic.
+            await recognizer.listen(result => {
                 if (!isListening) return;
                 const scores = result.scores;
                 const idx = scores.indexOf(Math.max(...scores));
@@ -74,6 +119,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (word !== "Background Noise" && scores[idx] > 0.80) handleChoice(word);
             }, { probabilityThreshold: 0.80, overlapFactor: 0.5 });
+        } catch (err) {
+            console.error(err);
+            isListening = false;
+            showError(micErrorMessage(err), startListening);
         }
     }
 

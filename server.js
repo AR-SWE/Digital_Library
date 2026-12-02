@@ -1,9 +1,16 @@
-require('dotenv').config(); 
+require('dotenv').config();
+
+// Stop right away if a required setting is missing, instead of failing on every request later.
+const missingVars = ['DATABASE_URI', 'SESSION_SECRET'].filter(name => !process.env[name]);
+if (missingVars.length > 0) {
+    console.error(`Missing environment variable(s): ${missingVars.join(', ')}. Add them to .env locally, or to the host's environment settings.`);
+    process.exit(1);
+}
+
 const express = require('express');
 const app = express();
 const path = require('path');
 const cors = require('cors');
-const mongoose = require('mongoose');
 const connectDB = require('./config/dbConn');
 const autoLogin = require('./middleware/autoLogin');
 const sessionConfig = require('./config/session');
@@ -11,8 +18,6 @@ const corsOptions = require('./config/corsOptions');
 const PORT = process.env.PORT || 3500;
 
 app.set('trust proxy', 1);
-
-connectDB();
 
 app.use(cors(corsOptions));
 
@@ -63,8 +68,18 @@ app.use((err, req, res, next) => {
     res.status(err.status || 500).json({ error: 'Server error' });
 });
 
-// The Connection Object emits the word "open" once the connection between the server and DB is established
-mongoose.connection.once('open', () => { 
-    console.log('connected to MongoDB');
-    app.listen(PORT, () => console.log(`Server is running on port http://localhost:${PORT}`))
-});
+// Connect to the database first, then accept visitors. If the database can't be reached, exit with an error
+// so the host (e.g. Render) reports the failure and restarts the app, instead of it hanging silently.
+const startServer = async () => {
+    try {
+        await connectDB();
+        console.log('connected to MongoDB');
+    } catch (err) {
+        console.error(`Could not connect to MongoDB: ${err.message}`);
+        process.exit(1);
+    }
+
+    app.listen(PORT, () => console.log(`Server is running on port http://localhost:${PORT}`));
+};
+
+startServer();
