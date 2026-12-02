@@ -12,6 +12,6 @@ router.get('/status', authController.checkStatus);
 
 router.post('/delete', authController.deleteAccount);
 
-router.get('/picture', authController.getUserPicture);
+router.get('/avatar', authController.getUserAvatar);
 
 module.exports = router;

@@ -1,9 +1,16 @@
-const bcrypt = require('bcrypt'); 
+const bcrypt = require('bcrypt');
 const User = require('../models/User');
+
+// Rejects missing values and non-strings, e.g. {"$ne": null} objects that would otherwise reach the database query.
+const isFilledString = (value) => typeof value === 'string' && value.trim() !== '';
 
 const register = async (req, res) => {
     try {
         const { username: reqUsername, email: reqEmail, password: reqPassword } = req.body;
+
+        if (![reqUsername, reqEmail, reqPassword].every(isFilledString)) {
+            return res.status(400).json({ message: "Username, email and password are required." });
+        }
 
         const existingUser = await User.findOne({ 
             $or: [{ email: reqEmail }, { username: reqUsername }] 
@@ -62,6 +69,10 @@ const login = async (req, res) => {
     try {
         const { identifier: reqIdentifier, password: reqPassword } = req.body;
 
+        if (!isFilledString(reqIdentifier) || !isFilledString(reqPassword)) {
+            return res.status(400).json({ message: "Please fill in all fields." });
+        }
+
         const user = await User.findOne({ 
             $or: [{ email: reqIdentifier }, { username: reqIdentifier }] 
         });
@@ -118,6 +129,10 @@ const deleteAccount = async (req, res) => {
             return res.status(401).json({ message: "Not authenticated" });
         }
 
+        if (!isFilledString(password)) {
+            return res.status(400).json({ message: "Please enter your password." });
+        }
+
         const user = await User.findById(userId);
         if (!user) {
             return res.status(404).json({ message: "User not found" });
@@ -146,12 +161,10 @@ const deleteAccount = async (req, res) => {
     }
 };
 
-const getUserPicture = (req, res) => {
-    if (req.user && req.user.picture) {
-        res.json({ picture: req.user.picture });
-    } else {
-        res.json({ picture: '/img/default-avatar.png' });
-    }
+// Lets pages use <img src="/auth/avatar"> so the right picture loads with the page, no JS swap needed.
+const getUserAvatar = (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    res.redirect(req.user?.picture || '/img/default-avatar.png');
 };
 
 module.exports = {
@@ -160,5 +173,5 @@ module.exports = {
     logout,
     checkStatus,
     deleteAccount,
-    getUserPicture
+    getUserAvatar
 }
