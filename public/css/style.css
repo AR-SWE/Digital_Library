@@ -257,15 +257,16 @@
                     font-size: 21.5px;
                 }
                 
-                button{
+                .view-book-btn{
+                    display: inline-block;
                     padding: 8px 14px;
-                    border: none;
                     background-color: hsl(43 74% 57% / 1);
+                    color: black;
                     border-radius: 5px;
                     font-size: 20px;
                 }
 
-                button:hover{
+                .view-book-btn:hover{
                     background-color: hsl(43 74% 62% / 1);
                 }
             }
@@ -301,7 +302,7 @@
                         font-size: 3vw;
                     }
 
-                    button{
+                    .view-book-btn{
                         padding: 4px 7px;
                         font-size: 3vw;
                     }

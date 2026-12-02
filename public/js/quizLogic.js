@@ -11,7 +11,6 @@ let currentIndex = 0;
 let userAnswers = []; 
 
 async function init() {
-    console.log(`Fetching data for Subject: ${subject}, Level: ${level}`);
 
     try {
         const response = await fetch(`/quest/data?subject=${subject}&level=${level}`);

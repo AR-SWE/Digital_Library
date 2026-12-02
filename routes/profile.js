@@ -1,7 +1,6 @@
 const express = require('express');
 const router = express.Router();
 const path = require('path');
-const bcrypt = require('bcrypt');
 const profileController = require('../controllers/profileController');
 
 router.get('/', (req, res) => {
