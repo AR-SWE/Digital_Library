@@ -1,14 +1,20 @@
 const bcrypt = require('bcrypt');
 const User = require('../models/User');
+const {
+    isFilledString, isValidUsername, isValidEmail, isValidPassword,
+    normalizeEmail, CASE_INSENSITIVE, toAllowedPicture
+} = require('../config/validation');
 
-const isFilledString = (value) => typeof value === 'string' && value.trim() !== '';
+// True if another account already uses this value (ignoring upper/lower case).
+const isTakenByOther = (field, value, userId) =>
+    User.exists({ [field]: value, _id: { $ne: userId } }).collation(CASE_INSENSITIVE);
 
 const userData = (req, res) => {
     if (req.user) {
         const safeUser = {
             username: req.user.username,
             email: req.user.email,
-            picture: req.user.picture,
+            picture: toAllowedPicture(req.user.picture) || '/img/default-avatar.png',
             level: req.user.level,
             xp: req.user.xp,
             subjects: req.user.subjects,
@@ -36,6 +42,12 @@ const updateUser = async (req, res) => {
                 if (!isFilledString(value)) {
                     return res.status(400).json({ error: "Please enter a username." });
                 }
+                if (!isValidUsername(value)) {
+                    return res.status(400).json({ error: "Username must be 3-20 letters, numbers or underscores, and can't start with \"Guest_\"." });
+                }
+                if (await isTakenByOther('username', value.trim(), user._id)) {
+                    return res.status(400).json({ error: "That username is already taken." });
+                }
                 user.username = value.trim();
                 break;
 
@@ -43,6 +55,9 @@ const updateUser = async (req, res) => {
                 const { currentPass, newPass } = value || {};
                 if (!isFilledString(currentPass) || !isFilledString(newPass)) {
                     return res.status(400).json({ error: "Please fill in all fields." });
+                }
+                if (!isValidPassword(newPass)) {
+                    return res.status(400).json({ error: "New password must be 8-72 characters long." });
                 }
                 const isMatch = await bcrypt.compare(currentPass, user.password);
                 
@@ -60,18 +75,25 @@ const updateUser = async (req, res) => {
                     return res.status(400).json({ error: "Please fill in all fields." });
                 }
 
-                if (user.email !== currentEmail) {
+                if (normalizeEmail(user.email) !== normalizeEmail(currentEmail)) {
                     return res.status(401).json({ error: "Incorrect current email." });
                 }
+                if (!isValidEmail(newEmail)) {
+                    return res.status(400).json({ error: "Please enter a valid email address." });
+                }
+                if (await isTakenByOther('email', normalizeEmail(newEmail), user._id)) {
+                    return res.status(400).json({ error: "That email is already taken." });
+                }
 
-                user.email = newEmail;
+                user.email = normalizeEmail(newEmail);
                 break;
 
             case 'picture':
-                if (!isFilledString(value)) {
-                    return res.status(400).json({ error: "Please pick a picture." });
+                const picture = toAllowedPicture(value);
+                if (!picture) {
+                    return res.status(400).json({ error: "Please pick one of the avatars shown." });
                 }
-                user.picture = value;
+                user.picture = picture;
                 break;
 
             default:

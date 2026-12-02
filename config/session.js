@@ -17,7 +17,8 @@ const sessionConfig = session({
 
     cookie: { 
         secure: process.env.NODE_ENV === 'production',
-        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+        // The pages and the API are on the same site, so the cookie never needs to be sent from other sites.
+        sameSite: 'lax',
         maxAge: 1000 * 60 * 60 * 24
     } 
 });

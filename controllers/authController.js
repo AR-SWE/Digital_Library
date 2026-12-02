@@ -1,25 +1,45 @@
 const bcrypt = require('bcrypt');
 const User = require('../models/User');
+const {
+    isFilledString, isValidUsername, isValidEmail, isValidPassword,
+    normalizeEmail, CASE_INSENSITIVE, toAllowedPicture
+} = require('../config/validation');
 
-// Rejects missing values and non-strings, e.g. {"$ne": null} objects that would otherwise reach the database query.
-const isFilledString = (value) => typeof value === 'string' && value.trim() !== '';
+// Gives the user a brand-new session ID at login, so a session ID known before logging in becomes useless.
+const startUserSession = (req, userId) => new Promise((resolve, reject) => {
+    req.session.regenerate(err => {
+        if (err) return reject(err);
+        req.session.userId = userId;
+        req.session.save(saveErr => saveErr ? reject(saveErr) : resolve());
+    });
+});
 
 const register = async (req, res) => {
     try {
-        const { username: reqUsername, email: reqEmail, password: reqPassword } = req.body;
+        const { username, email, password: reqPassword } = req.body;
 
-        if (![reqUsername, reqEmail, reqPassword].every(isFilledString)) {
+        if (![username, email, reqPassword].every(isFilledString)) {
             return res.status(400).json({ message: "Username, email and password are required." });
         }
+        if (!isValidUsername(username)) {
+            return res.status(400).json({ message: "Username must be 3-20 letters, numbers or underscores, and can't start with \"Guest_\"." });
+        }
+        if (!isValidEmail(email)) {
+            return res.status(400).json({ message: "Please enter a valid email address." });
+        }
+        if (!isValidPassword(reqPassword)) {
+            return res.status(400).json({ message: "Password must be 8-72 characters long." });
+        }
 
-        const existingUser = await User.findOne({ 
-            $or: [{ email: reqEmail }, { username: reqUsername }] 
-        });
+        const reqUsername = username.trim();
+        const reqEmail = normalizeEmail(email);
+
+        const existingUser = await User.findOne({
+            $or: [{ email: reqEmail }, { username: reqUsername }]
+        }).collation(CASE_INSENSITIVE);
 
         if (existingUser) {
-            if (!req.user || existingUser._id.toString() !== req.user._id.toString()) {
-                return res.status(400).json({ message: "Username or Email already taken" });
-            }
+            return res.status(400).json({ message: "Username or Email already taken" });
         }
 
         const salt = await bcrypt.genSalt(10);
@@ -41,7 +61,8 @@ const register = async (req, res) => {
             currentUser.expireAt = undefined; 
 
             await currentUser.save();
-            
+            await startUserSession(req, currentUser._id);
+
             res.status(200).json({ message: "Account saved! Your XP and Level have been kept." });
 
         } else {
@@ -53,13 +74,16 @@ const register = async (req, res) => {
             });
 
             await newUser.save();
+            await startUserSession(req, newUser._id);
 
-            req.session.userId = newUser._id;
-            
             res.status(201).json({ message: "User registered successfully" });
         }
 
     } catch (err) {
+        // Two sign-ups with the same name at the same moment: the database's unique index catches the second one.
+        if (err.code === 11000) {
+            return res.status(400).json({ message: "Username or Email already taken" });
+        }
         console.error(err);
         res.status(500).json({ message: "Server error" });
     }
@@ -73,21 +97,19 @@ const login = async (req, res) => {
             return res.status(400).json({ message: "Please fill in all fields." });
         }
 
-        const user = await User.findOne({ 
-            $or: [{ email: reqIdentifier }, { username: reqIdentifier }] 
-        });
+        const identifier = reqIdentifier.trim();
+        const user = await User.findOne({
+            $or: [{ email: identifier }, { username: identifier }]
+        }).collation(CASE_INSENSITIVE);
 
-        if (!user) {
-            return res.status(400).json({ message: "User not found" });
-        }
+        // Same message either way, so the login form can't be used to discover which accounts exist.
+        const isMatch = user && !user.isGuest && await bcrypt.compare(reqPassword, user.password);
 
-        const isMatch = await bcrypt.compare(reqPassword, user.password);
-        
         if (!isMatch) {
-            return res.status(400).json({ message: "Invalid credentials" });
+            return res.status(400).json({ message: "Wrong username/email or password." });
         }
 
-        req.session.userId = user._id;
+        await startUserSession(req, user._id);
 
         res.json({ message: "Login successful" });
 
@@ -104,7 +126,7 @@ const logout = (req, res) => {
         }
         
         res.clearCookie('connect.sid');
-        res.redirect('/profile'); 
+        res.json({ message: "Logged out" });
     });
 };
 
@@ -164,7 +186,8 @@ const deleteAccount = async (req, res) => {
 // Lets pages use <img src="/auth/avatar"> so the right picture loads with the page, no JS swap needed.
 const getUserAvatar = (req, res) => {
     res.set('Cache-Control', 'no-store');
-    res.redirect(req.user?.picture || '/img/default-avatar.png');
+    // Only ever redirect to one of the site's own avatars, even if an old bad value is stored.
+    res.redirect(toAllowedPicture(req.user?.picture) || '/img/default-avatar.png');
 };
 
 module.exports = {

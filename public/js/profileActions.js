@@ -396,15 +396,14 @@ async function handleLogout() {
     const msg = document.getElementById("logout-msg");
 
     try {
-        const res = await fetch('/auth/logout'); 
-        
-        if (res.ok || res.redirected) {
-            window.location.reload(); 
-        }
+        const res = await fetch('/auth/logout', { method: 'POST' });
+
+        if (!res.ok) throw new Error(`status ${res.status}`);
+        window.location.reload();
     } catch (err) {
         console.error("Logout failed", err);
 
-        msg.textContent = "Logout failed" + err;
+        msg.textContent = "Logout failed. Please try again.";
         msg.style.display = 'block';
     }
 }
