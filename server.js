@@ -48,6 +48,21 @@ app.all(/\/*/, (req, res) => {
     }
 })
 
+// Final error handler: details are logged on the server, never sent to the browser.
+app.use((err, req, res, next) => {
+    if (res.headersSent) return next(err);
+
+    if (err.type === 'entity.parse.failed') {
+        return res.status(400).json({ error: 'Invalid request body' });
+    }
+    if (err.message === 'Not allowed by CORS') {
+        return res.status(403).json({ error: 'Not allowed by CORS' });
+    }
+
+    console.error(err);
+    res.status(err.status || 500).json({ error: 'Server error' });
+});
+
 // The Connection Object emits the word "open" once the connection between the server and DB is established
 mongoose.connection.once('open', () => { 
     console.log('connected to MongoDB');

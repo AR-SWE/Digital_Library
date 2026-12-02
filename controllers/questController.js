@@ -59,6 +59,10 @@ const completeLevel = async (req, res) => {
             return res.status(403).json({ success: false, message: "Level locked or not found" });
         }
 
+        if (!Array.isArray(userAnswers)) {
+            return res.status(400).json({ success: false, message: "Invalid answers." });
+        }
+
         const correctQuestions = gameData[subject][levelNum].questions;
         let serverScore = 0;
 
