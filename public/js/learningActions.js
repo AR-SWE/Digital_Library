@@ -36,6 +36,18 @@ async function loadGamificationStats() {
 
             const links = card.querySelectorAll('a[data-level]');
 
+            // "Continue Learning" opens the next level directly instead of scrolling to the level list.
+            const continueLink = document.querySelector(`.learning-card a[href="#${cardId}"]`);
+            if (continueLink) {
+                const maxLevel = Math.max(...[...links].map(link => parseInt(link.getAttribute('data-level'))));
+                const nextLevel = Math.min(userLevel + 1, maxLevel);
+
+                continueLink.href = `/quest?subject=${subjectKey}&level=${nextLevel}`;
+                if (userLevel === 0) continueLink.textContent = 'Start Learning';
+                else if (userLevel >= maxLevel) continueLink.textContent = `Replay Level ${maxLevel}`;
+                else continueLink.textContent = `Continue: Level ${nextLevel}`;
+            }
+
             links.forEach(link => {
                 const btnLevel = parseInt(link.getAttribute('data-level'));
                 

@@ -83,28 +83,41 @@ function loadQuestion() {
         btn.className = 'option-btn';
         btn.onclick = () => checkAnswer(index, btn);
         container.appendChild(btn);
+
+        // Coming back to a question shows the answer picked before.
+        if (userAnswers[currentIndex] === index) highlightChoice(btn);
     });
 
-    document.getElementById('next-btn').style.display = 'none';
+    const isLast = currentIndex === currentQuestions.length - 1;
+    const nextBtn = document.getElementById('next-btn');
+    nextBtn.textContent = isLast ? 'Finish' : 'Next Step';
+    nextBtn.onclick = nextQuestion;
+    nextBtn.style.display = userAnswers[currentIndex] === undefined ? 'none' : 'inline-block';
+
+    const backBtn = document.getElementById('back-btn');
+    backBtn.onclick = previousQuestion;
+    backBtn.style.display = currentIndex > 0 ? 'inline-block' : 'none';
 }
 
+// Options stay clickable, so picking another one just moves the highlight and replaces the answer.
 function checkAnswer(selectedIndex, clickedBtn) {
     userAnswers[currentIndex] = selectedIndex;
+    highlightChoice(clickedBtn);
+    document.getElementById('next-btn').style.display = 'inline-block';
+}
 
-    const allBtns = document.querySelectorAll('#options-container button');
-    allBtns.forEach(btn => {
-        btn.disabled = true; 
-        btn.style.backgroundColor = 'hsl(0, 0%, 88%)';
+function highlightChoice(chosenBtn) {
+    document.querySelectorAll('#options-container button').forEach(btn => {
+        btn.style.cssText = btn === chosenBtn
+            ? 'background-color: hsl(204, 70%, 53%); color: white; border: 2px solid hsl(204, 64%, 44%);'
+            : '';
     });
+}
 
-    clickedBtn.style.opacity = "1";
-    clickedBtn.style.backgroundColor = 'hsl(204, 70%, 53%)';
-    clickedBtn.style.color = 'white';
-    clickedBtn.style.border = '2px solid hsl(204, 64%, 44%)';
-
-    const nextBtn = document.getElementById('next-btn');
-    nextBtn.style.display = 'inline-block';
-    nextBtn.onclick = nextQuestion;
+function previousQuestion() {
+    if (currentIndex === 0) return;
+    currentIndex--;
+    loadQuestion();
 }
 
 function nextQuestion() {
@@ -146,12 +159,13 @@ async function saveProgress() {
 
         if (data.success) {
             document.getElementById('final-score').textContent = `${data.serverScore}/${userAnswers.length}`;
+            const passed = data.serverScore / userAnswers.length >= 0.5;
 
             if (data.leveledUp) {
                 finalResult.textContent = "Level Complete!🆙";
                 msg.textContent = `Outstanding! +5 XP gained. You are now Level ${data.newLevel}.`;
                 document.getElementById('result-card').classList.remove("game-fail");
-            } else if (data.serverScore / userAnswers.length >= 0.5) {
+            } else if (passed) {
                 finalResult.textContent = "Passed";
                 msg.textContent = "Good practice. Rank maintained.";
                 document.getElementById('result-card').classList.remove("game-fail");
@@ -159,6 +173,16 @@ async function saveProgress() {
                 finalResult.textContent = "MISSION FAILED";
                 msg.textContent = data.message; 
                 document.getElementById('result-card').classList.add("game-fail");
+            }
+
+            // After a pass, offer the next level, or say the subject is finished after the last one.
+            if (passed && data.nextLevel) {
+                const nextLevelBtn = document.getElementById('next-level-btn');
+                nextLevelBtn.href = `/quest?subject=${encodeURIComponent(subject)}&level=${data.nextLevel}`;
+                nextLevelBtn.style.display = 'inline-block';
+            } else if (passed) {
+                const subjectName = subject.charAt(0).toUpperCase() + subject.slice(1);
+                msg.textContent += `\nYou've finished every level in ${subjectName}!`;
             }
         } else {
             msg.textContent = "Error: " + data.message;

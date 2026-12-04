@@ -36,14 +36,17 @@
        </section>
        <section id="game-scene" class="Wrapper Game-quiz">
             <div class="quiz-container">
-               <p id="level-indicator" class="quiz-info">lvl: 1</p>
+               <div class="quest-nav">
+                   <p id="level-indicator" class="quiz-info">lvl: 1</p>
+                   <a href="/learning" class="exit-link" aria-label="Exit quest" title="Exit quest">✖</a>
+               </div>
                <h2 id="question-text">Loading Target...</h2>
                <h3>Question <span id="q-number">1</span>/5</h3>
                <div id="options-container" class="question-choices">
                     
                </div>
                <div class="action-links">
-                   <a href="/learning">Go Home</a>
+                   <button id="back-btn" style="display: none;">Back</button>
                    <button id="next-btn" style="display: none;">Next Step</button>
                </div>
             </div>
@@ -54,6 +57,7 @@
                 <h3>You Scored <span id="final-score"></span></h3>
                 <p id="result-message"></p>
                 <div class="final-choices">
+                    <a id="next-level-btn" href="/learning" style="display: none;">Next Level →</a>
                     <button onclick="location.reload()">Retry Level</button>
                     <a href="/learning">Go Home</a>
                 </div>

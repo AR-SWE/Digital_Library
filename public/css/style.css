@@ -912,6 +912,24 @@
                 color: hsl(0, 0%, 90%);
             }
 
+            /* Level name on the left, exit ✖ on the right, like the AI quiz. */
+            .quest-nav{
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .exit-link{
+                color: hsl(0, 0%, 90%);
+                font-size: 18px;
+                padding: 4px 8px;
+                border-radius: 4px;
+            }
+
+            .exit-link:hover{
+                background-color: hsla(0, 0%, 100%, 0.15);
+            }
+
             h2{
                 background-color: hsl(195, 53%, 95%);
                 padding: 50px 10px;
@@ -930,7 +948,7 @@
                 align-items: center;
             }
 
-            button:not(#next-btn){
+            button:not(#next-btn, #back-btn){
                 text-align: start;
                 padding: 15px 20px;
                 border-radius: 5px;
@@ -941,7 +959,7 @@
                 width: 90%;
             }
 
-            button:hover:not(#next-btn){
+            button:hover:not(#next-btn, #back-btn){
                 background-color: hsl(195, 53%, 85%);
             }
 
@@ -949,7 +967,7 @@
                 align-self: center;
             }
 
-            a, #next-btn{
+            #next-btn, #back-btn{
                 color: black;
                 background-color: hsl(195, 53%, 90%);
                 padding: 10px 20px;
@@ -960,17 +978,10 @@
                 margin-inline: 5px;
                 margin-block: 18px;
                 border: none;
-            }
-
-            #next-btn{
                 font-size: 16px;
             }
 
-            a:hover{
-                background-color: hsl(195, 53%, 95%);
-            }
-
-            #next-btn:hover{
+            #next-btn:hover, #back-btn:hover{
                 background-color: hsl(195, 53%, 95%);
             }
         }
@@ -1007,15 +1018,22 @@
                         row-gap: 10px;
                     }
 
-                    button:not(#next-btn){
+                    button:not(#next-btn, #back-btn){
                         padding: 15px 12px;
                         font-size: min(18px, 3.5vw);
                         width: 90%;
                     }
 
-                    a, #next-btn{
+                    /* Keep Go Home, Back and Next on one row on small screens. */
+                    .action-links{
+                        display: flex;
+                        column-gap: 6px;
+                    }
+
+                    #next-btn, #back-btn{
                         padding: 10px 12px;
                         min-width: 0;
+                        margin-inline: 0;
                         font-size: min(18px, 3.5vw);
                     }
 
@@ -1716,6 +1734,12 @@
 
         .choice-card.dimmed {
             opacity: 0.5;
+        }
+
+        .voice-hint{
+            color: hsl(0, 0%, 70%);
+            font-size: 15px;
+            font-style: italic;
         }
 
         @media(max-width: calc(705 / 16 * 1rem)){

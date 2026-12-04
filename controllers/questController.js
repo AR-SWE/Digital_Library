@@ -106,11 +106,15 @@ const completeLevel = async (req, res) => {
             await user.save();
         }
 
-        res.json({ 
-            success: true, 
+        // Passing unlocks the next level, so tell the page which one it is (null after the last level).
+        const nextLevel = gameData[subject][levelNum + 1] ? levelNum + 1 : null;
+
+        res.json({
+            success: true,
             leveledUp: leveledUp,
-            newLevel: user.subjectLevel[subject], 
-            serverScore: serverScore 
+            newLevel: user.subjectLevel[subject],
+            serverScore: serverScore,
+            nextLevel: nextLevel
         });
 
     } catch (err) {

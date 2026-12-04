@@ -19,7 +19,10 @@ document.addEventListener('DOMContentLoaded', () => {
             await recognizer.ensureModelLoaded();
             
             document.getElementById('status-header').textContent = "Ready To Go";
-            document.getElementById('status-desc').textContent = "Press Start to begin";
+            // Tell the player up front that this quiz is answered by voice, and which words count.
+            document.getElementById('status-desc').innerHTML =
+                "Listen to each question, then say <strong>Programming</strong>, <strong>Math</strong>, " +
+                "<strong>Science</strong> or <strong>Business</strong> out loud to answer.<br>Press Start and allow the microphone.";
             ui.intro.btn.textContent = "Start Quiz";
             ui.intro.btn.disabled = false;
             ui.intro.loader.style.display = 'none';
