@@ -48,19 +48,23 @@ async function loadGamificationStats() {
                 else continueLink.textContent = `Continue: Level ${nextLevel}`;
             }
 
+            // Level 1 is always open; each later level opens after passing the one before it.
             links.forEach(link => {
                 const btnLevel = parseInt(link.getAttribute('data-level'));
-                
-                link.classList.remove('locked');
+                const isLocked = btnLevel > userLevel + 1;
+                const isNext = btnLevel === userLevel + 1;
 
-                if (userLevel === 0) {
-                    if (btnLevel > 0) {
-                        link.classList.add('locked');
-                    }
+                link.classList.toggle('locked', isLocked);
+                link.classList.toggle('next-level', isNext);
+
+                if (isLocked) {
+                    link.textContent = `🔒 Level ${btnLevel}`;
+                    link.title = `Pass Level ${btnLevel - 1} to unlock`;
+                    link.setAttribute('aria-disabled', 'true');
                 } else {
-                    if (btnLevel > userLevel + 1) {
-                        link.classList.add('locked');
-                    }
+                    link.textContent = isNext ? `Level ${btnLevel} · Up next` : `Level ${btnLevel}`;
+                    link.removeAttribute('title');
+                    link.removeAttribute('aria-disabled');
                 }
             });
         }
@@ -69,5 +73,11 @@ async function loadGamificationStats() {
         console.error("Failed to load stats:", err);
     }
 }
+
+// Locked levels can be hovered (to show the hint) but not opened.
+document.addEventListener('click', event => {
+    const link = event.target.closest('.game-card a.locked');
+    if (link) event.preventDefault();
+});
 
 loadGamificationStats();
