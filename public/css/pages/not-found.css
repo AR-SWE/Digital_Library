@@ -1,0 +1,46 @@
+.not-found{
+    height: 100vh;
+    background-color: hsl(0, 0%, 10%);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+
+    .not-found-content{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        row-gap: 20px;
+        padding-inline: 16px;
+    }
+
+    h2{
+        color: white;
+        font-size: var(--fs-h1);
+        border: 2px solid;
+        padding: 10px 20px;
+
+        @media(max-width: calc(705 / 16 * 1rem)){
+            width: 80%;
+            text-align: center;
+            font-size: var(--fs-h1);
+        }
+    }
+
+    p{
+        color: hsl(0, 0%, 80%);
+        font-size: var(--fs-body);
+        text-align: center;
+    }
+
+    .home-btn{
+        color: white;
+        background-color: darkcyan;
+        padding: 10px 28px;
+        border-radius: 6px;
+        font-size: var(--fs-body);
+    }
+
+    .home-btn:hover{
+        background-color: hsl(180, 100%, 22%);
+    }
+}

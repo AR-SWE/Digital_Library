@@ -1,0 +1,48 @@
+*,
+::before,
+::after{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: OpenSans, Arial, Helvetica, sans-serif;
+    font-weight: 300;
+}
+
+body, section{
+    overflow-x: clip;
+}
+
+a{
+    text-decoration: none;
+}
+
+button{
+    cursor: pointer;
+}
+
+a, button{
+    -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible{
+    outline: 3px solid hsl(200, 100%, 45%);
+    outline-offset: 2px;
+}
+
+img{
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.visually-hidden {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}

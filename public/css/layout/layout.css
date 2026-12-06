@@ -1,0 +1,31 @@
+.Wrapper{
+    display: grid;
+    grid-template-columns: 6.5% 1fr 6.5%;
+    height: 100%;
+
+    @media(min-width: calc(700 / 16 * 1rem)){
+        grid-template-columns: 5.5% 1fr 5.5%;
+    }
+
+    @media(min-width: calc(1025 / 16 * 1rem)){
+        grid-template-columns: 11.5% 1fr 11.5%;
+    }
+}
+
+.page{
+    display: grid;
+    grid-template-rows: 10dvh 1fr auto;   
+    height: 100vh;
+    height: 100dvh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.ai-page{
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+}

@@ -1,0 +1,18 @@
+@layer Fonts, Color, Typography, Global, Layout, Navbar, Home, Learning, Quest, Profile, AI, Not-Found, Footer, Scroll-Button, Guest-Banner, Touch-Targets;
+
+@import url("base/fonts.css") layer(Fonts);
+@import url("base/colors.css") layer(Color);
+@import url("base/typography.css") layer(Typography);
+@import url("base/global.css") layer(Global);
+@import url("layout/layout.css") layer(Layout);
+@import url("layout/navbar.css") layer(Navbar);
+@import url("pages/home.css") layer(Home);
+@import url("pages/learning.css") layer(Learning);
+@import url("pages/quest.css") layer(Quest);
+@import url("pages/profile.css") layer(Profile);
+@import url("pages/ai.css") layer(AI);
+@import url("pages/not-found.css") layer(Not-Found);
+@import url("layout/footer.css") layer(Footer);
+@import url("components/scroll-button.css") layer(Scroll-Button);
+@import url("components/guest-banner.css") layer(Guest-Banner);
+@import url("components/touch-targets.css") layer(Touch-Targets);

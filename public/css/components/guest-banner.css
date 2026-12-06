@@ -1,0 +1,32 @@
+.guest-banner{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    padding: 12px 16px;
+    background-color: hsl(45, 100%, 88%);
+    border-block-end: 2px solid hsl(40, 100%, 60%);
+    color: hsl(0, 0%, 15%);
+    font-size: var(--fs-small);
+    text-align: center;
+}
+
+.guest-register-btn{
+    background-color: darkcyan;
+    color: white;
+    padding: 6px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.guest-register-btn:hover{
+    background-color: hsl(180, 100%, 22%);
+}
+
+@media(max-width: calc(705 / 16 * 1rem)){
+    .guest-banner{
+        font-size: var(--fs-caption);
+    }
+}

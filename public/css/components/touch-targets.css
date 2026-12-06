@@ -1,0 +1,35 @@
+/* On touch screens (phones and iPads) and narrow windows, every button and button-like link is at least
+   44px tall, the size Apple and Google recommend for a fingertip. This layer comes last, so it wins
+   over the sizes set in the page layers above. */
+@media (pointer: coarse), (max-width: calc(705 / 16 * 1rem)){
+    .view-book-btn,
+    .learning-card a,
+    .game-card .choices a,
+    .explanation-container a,
+    .explanation-container button,
+    #next-btn,
+    #back-btn,
+    .final-choices a,
+    .final-choices button,
+    .guest-register-btn,
+    .ai-intro button,
+    .retry-btn,
+    .ai-result a,
+    .home-btn,
+    .popup-content button:not(.link-btn){
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .close-icon,
+    .exit-link,
+    .ai-quiz .quiz-nav a{
+        min-width: 44px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
