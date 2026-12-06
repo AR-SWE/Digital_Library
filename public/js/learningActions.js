@@ -7,7 +7,9 @@ async function loadGamificationStats() {
         const pfp = document.getElementById('nav-pfp');
         const welcome = document.getElementById('welcome-msg');
         if (pfp && data.picture) pfp.src = data.picture;
-        if (welcome) welcome.textContent = `Welcome Back, ${data.username}!`;
+        // No XP and no levels yet means this is a first visit, so "Welcome Back" would be wrong.
+        const isNewPlayer = !data.xp && Object.values(data.subjectLevel || {}).every(level => !level);
+        if (welcome) welcome.textContent = `${isNewPlayer ? 'Welcome' : 'Welcome Back'}, ${data.username}!`;
 
         document.getElementById('stat-level').textContent = `👑${data.level}`;
         document.getElementById('stat-xp').textContent = `🎽${data.xp}`;

@@ -7,6 +7,7 @@
     <link rel="preload" href="/fonts/OpenSans-VariableFont_wdth,wght.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="icon" href="./img/favicon.ico" type="image/x-icon">
     <script src="js/scrollButton.js" defer></script>
+    <script src="js/guestBanner.js" defer></script>
     
     <title>Profile | Digital Library</title>
     </head>
@@ -44,6 +45,7 @@
                     <a href="#" onclick="openSettings('content-email')" id="update-email-option">Update Email</a>
                     <a href="#" onclick="openSettings('content-pfp')">Change Profile Picture</a>
                     <a href="#" onclick="openSettings('content-reset')" id="reset-option">Reset Progress</a>
+                    <a href="#" onclick="openSettings('content-register')" id="register-option" style="display: none;">Register</a>
                     <a href="#" onclick="openSettings('content-login')" id="login-option">Log in</a>
                     <a href="#" onclick="openSettings('content-logout')" id="logout-option" style="display: none;">Log out</a>
                     <a href="#" onclick="openSettings('content-delete')" id="delete-account-option">Delete Account</a>
@@ -120,11 +122,13 @@
 
                 <div id="content-register" class="popup-content">
                     <h3>New User</h3>
+                    <p class="register-note">Your current XP and levels will be kept.</p>
                     <input type="text" id="reg-user" placeholder="Username">
                     <input type="text" id="reg-email" placeholder="Email">
                     <input type="password" id="reg-pass" placeholder="Password">
                     <button onclick="handleRegister()">Register</button>
                     <p id="register-msg" class="popup-msg"></p>
+                    <p>Already have an account? <a href="#" onclick="openSettings('content-login')">Log in</a></p>
                 </div>
 
                 <div id="content-logout" class="popup-content">

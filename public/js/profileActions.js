@@ -285,11 +285,22 @@ async function handleResetProgress() {
     }
 }
 
+// Greys out an option and, when disabled, adds a short note saying why.
 function setOptionEnabled(link, enabled) {
     if (!link) return;
     link.style.color = enabled ? 'black' : 'gray';
     link.style.pointerEvents = enabled ? 'auto' : 'none';
     link.style.cursor = enabled ? 'pointer' : 'default';
+
+    let hint = link.querySelector('.option-hint');
+    if (!enabled && !hint) {
+        hint = document.createElement('span');
+        hint.className = 'option-hint';
+        hint.textContent = 'Register to use this';
+        link.appendChild(hint);
+    } else if (enabled && hint) {
+        hint.remove();
+    }
 }
 
 async function updateAuthUI() {
@@ -308,7 +319,12 @@ async function updateAuthUI() {
         setOptionEnabled(document.getElementById('change-password-option'), isFullUser);
         setOptionEnabled(document.getElementById('reset-option'), isFullUser);
 
+        const registerLink = document.getElementById('register-option');
+        if (registerLink) registerLink.style.display = isFullUser ? 'none' : 'block';
         if (loginLink) loginLink.style.display = isFullUser ? 'none' : 'block';
+
+        // The guest banner on other pages links to /profile#register to open the form directly.
+        if (!isFullUser && window.location.hash === '#register') openSettings('content-register');
         if (logoutLink) logoutLink.style.display = isFullUser ? 'block' : 'none';
         if (deleteAccount) deleteAccount.style.display = isFullUser ? 'block' : 'none';
     } catch (err) {

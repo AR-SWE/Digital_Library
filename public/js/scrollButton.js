@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.appendChild(btn);
 
     const AT_BOTTOM_MARGIN = 40;   // px; counts as "at the bottom" a little before the very end
+    const GAP_ABOVE_FOOTER = 12;   // px between the button and the footer
     let atBottom = false;
 
     function update() {
@@ -14,6 +15,11 @@ document.addEventListener('DOMContentLoaded', () => {
         // Pages that fit on one screen don't need the button.
         btn.hidden = !scrollable;
         if (!scrollable) return;
+
+        // When the footer scrolls into view, lift the button so it sits above the footer links instead of covering them.
+        const footer = document.querySelector('footer');
+        const footerVisible = footer ? Math.max(0, window.innerHeight - footer.getBoundingClientRect().top) : 0;
+        btn.style.bottom = footerVisible > 0 ? `${footerVisible + GAP_ABOVE_FOOTER}px` : '';
 
         atBottom = window.scrollY + window.innerHeight >= pageHeight - AT_BOTTOM_MARGIN;
         btn.textContent = atBottom ? '↑' : '↓';

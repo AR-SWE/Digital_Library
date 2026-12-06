@@ -1262,6 +1262,21 @@
                 #login-option{
                     background-color: hsl(120, 100%, 90%);
                 }
+
+                /* The main action for guests, so it stands out. */
+                #register-option{
+                    background-color: darkcyan;
+                    color: white;
+                    font-weight: 600;
+                }
+
+                /* "Register to use this" under greyed-out options. */
+                .option-hint{
+                    display: block;
+                    font-size: 14px;
+                    font-style: italic;
+                    margin-block-start: 4px;
+                }
     
                 #logout-option{
                     background-color: hsl(9, 100%, 70%);
@@ -1465,6 +1480,11 @@
             a{
                 color:hsl(138, 76%, 80%)
             }
+        }
+
+        /* Same light green for the "Log in" link in the register popup. */
+        #content-register p a{
+            color: hsl(138, 76%, 80%);
         }
 
         .close-icon:hover { 
@@ -2001,6 +2021,42 @@
             width: 42px;
             height: 42px;
             font-size: 20px;
+        }
+    }
+}
+
+@layer Guest-Banner{
+    /* Shown to guests at the top of the Gamified and Profile pages (see js/guestBanner.js). */
+    .guest-banner{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px 16px;
+        padding: 12px 16px;
+        background-color: hsl(45, 100%, 88%);
+        border-block-end: 2px solid hsl(40, 100%, 60%);
+        color: hsl(0, 0%, 15%);
+        font-size: 16px;
+        text-align: center;
+    }
+
+    .guest-register-btn{
+        background-color: darkcyan;
+        color: white;
+        padding: 6px 18px;
+        border-radius: 6px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .guest-register-btn:hover{
+        background-color: hsl(180, 100%, 22%);
+    }
+
+    @media(max-width: calc(705 / 16 * 1rem)){
+        .guest-banner{
+            font-size: 14px;
         }
     }
 }

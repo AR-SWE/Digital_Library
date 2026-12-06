@@ -135,7 +135,9 @@ const checkStatus = (req, res) => {
         res.json({ 
             isLoggedIn: true,
             isGuest: req.user.isGuest || false,
-            username: req.user.username
+            username: req.user.username,
+            // When this guest account gets deleted, so the page can warn the guest in time.
+            expireAt: req.user.isGuest ? req.user.expireAt : undefined
         });
     } else {
         res.json({ isLoggedIn: false });
