@@ -84,7 +84,6 @@ function loadQuestion() {
         btn.onclick = () => checkAnswer(index, btn);
         container.appendChild(btn);
 
-        // Coming back to a question shows the answer picked before.
         if (userAnswers[currentIndex] === index) highlightChoice(btn);
     });
 
@@ -99,7 +98,6 @@ function loadQuestion() {
     backBtn.style.display = currentIndex > 0 ? 'inline-block' : 'none';
 }
 
-// Options stay clickable, so picking another one just moves the highlight and replaces the answer.
 function checkAnswer(selectedIndex, clickedBtn) {
     userAnswers[currentIndex] = selectedIndex;
     highlightChoice(clickedBtn);
@@ -175,7 +173,6 @@ async function saveProgress() {
                 document.getElementById('result-card').classList.add("game-fail");
             }
 
-            // After a pass, offer the next level, or say the subject is finished after the last one.
             if (passed && data.nextLevel) {
                 const nextLevelBtn = document.getElementById('next-level-btn');
                 nextLevelBtn.href = `/quest?subject=${encodeURIComponent(subject)}&level=${data.nextLevel}`;

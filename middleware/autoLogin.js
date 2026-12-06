@@ -2,7 +2,6 @@ const User = require('../models/User');
 const crypto = require('crypto');
 const bcrypt = require('bcrypt');
 
-// Guests are deleted 24h after their first visit, to encourage registering.
 const GUEST_LIFETIME_MS = 1000 * 60 * 60 * 24;
 const BOT_PATTERN = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|curl|wget|python|httpclient|axios|node-fetch|headless/i;
 

@@ -15,11 +15,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function init() {
         try {
-            recognizer = speechCommands.create("BROWSER_FFT", undefined, MODEL_URL + "model.json", MODEL_URL + "metadata.json"); /* (backend, vocabulary, checkpointURL, metadataURL)*/
+            recognizer = speechCommands.create("BROWSER_FFT", undefined, MODEL_URL + "model.json", MODEL_URL + "metadata.json");
             await recognizer.ensureModelLoaded();
             
             document.getElementById('status-header').textContent = "Ready To Go";
-            // Tell the player up front that this quiz is answered by voice, and which words count.
             document.getElementById('status-desc').innerHTML =
                 "Listen to each question, then say <strong>Programming</strong>, <strong>Math</strong>, " +
                 "<strong>Science</strong> or <strong>Business</strong> out loud to answer.<br>Press Start and allow the microphone.";
@@ -35,7 +34,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // A Retry button shown under the status text when something goes wrong mid-quiz.
     const retryBtn = document.createElement('button');
     retryBtn.className = 'retry-btn';
     retryBtn.textContent = 'Retry';
@@ -49,7 +47,6 @@ document.addEventListener('DOMContentLoaded', () => {
         retryBtn.style.display = 'block';
     }
 
-    // Turns the browser's microphone errors into something the user can act on.
     function micErrorMessage(err) {
         switch (err && err.name) {
             case 'NotAllowedError':
@@ -113,7 +110,6 @@ document.addEventListener('DOMContentLoaded', () => {
         isListening = true;
 
         try {
-            // listen() asks for the microphone; it fails if the user blocks it or there is no mic.
             await recognizer.listen(result => {
                 if (!isListening) return;
                 const scores = result.scores;

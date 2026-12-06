@@ -15,6 +15,46 @@
 
 @layer Typography{
 
+    /* One type scale for the whole site, with dedicated sizes for desktop, tablet (iPad) and phone.
+       Every font-size in this file uses one of these, so changing a size here changes it everywhere. */
+    :root{
+        --fs-caption: 14px;
+        --fs-small: 16px;
+        --fs-body: 18px;
+        --fs-lead: 20px;
+        --fs-h4: 22px;
+        --fs-h3: 25px;
+        --fs-h2: 30px;
+        --fs-h1: 40px;
+    }
+
+    @media(max-width: calc(1024 / 16 * 1rem)){
+        :root{
+            --fs-caption: 14px;
+            --fs-small: 16px;
+            --fs-body: 17px;
+            --fs-lead: 19px;
+            --fs-h4: 21px;
+            --fs-h3: 23px;
+            --fs-h2: 27px;
+            --fs-h1: 34px;
+        }
+    }
+
+    /* Phones. Nothing goes below 14px, and inputs stay at 16px so iPhones don't zoom in when you tap them. */
+    @media(max-width: calc(705 / 16 * 1rem)){
+        :root{
+            --fs-caption: 14px;
+            --fs-small: 15px;
+            --fs-body: 16px;
+            --fs-lead: 17px;
+            --fs-h4: 18px;
+            --fs-h3: 20px;
+            --fs-h2: 23px;
+            --fs-h1: 27px;
+        }
+    }
+
     a{
         font-family: Arial, Helvetica, sans-serif;
         font-weight: 300;
@@ -49,7 +89,11 @@
 
     a, button{
         -webkit-tap-highlight-color: transparent;
-        -webkit-focus-ring-color: transparent;
+    }
+
+    :focus-visible{
+        outline: 3px solid hsl(200, 100%, 45%);
+        outline-offset: 2px;
     }
     
     img{
@@ -115,10 +159,9 @@
         h1{
             text-align: center;
             color: white;
-            font-size: min(40px, 4vw);
+            font-size: clamp(16px, 4vw, 40px);
         }
     
-        /* The logo links home and the avatar links to the profile; the links take the images' old spots. */
         .nav-logo-link{
             justify-self: start;
             margin-inline-start: 5%;
@@ -185,7 +228,7 @@
             transform: translate(-50%, -50%);
             width: max-content;
             color: white;
-            font-size: 5vw;
+            font-size: clamp(18px, 5vw, 64px);
             border-bottom: 3px solid;
             padding: 10px 20px;
             border-radius: 10px;
@@ -198,7 +241,7 @@
             top: -10dvh;
 
             h2{
-                font-size: 4vw;
+                font-size: var(--fs-h4);
                 margin-block-start: 4vh;
             }
         }
@@ -229,7 +272,7 @@
 
             h2{
                 text-align: center;
-                font-size: 40px;
+                font-size: var(--fs-h1);
             }
 
             .cards-container{
@@ -265,7 +308,7 @@
 
                 h3{
                     text-align: center;
-                    font-size: 21.5px;
+                    font-size: var(--fs-h4);
                 }
                 
                 .view-book-btn{
@@ -274,7 +317,7 @@
                     background-color: hsl(43 74% 57% / 1);
                     color: black;
                     border-radius: 5px;
-                    font-size: 20px;
+                    font-size: var(--fs-lead);
                 }
 
                 .view-book-btn:hover{
@@ -293,7 +336,7 @@
                 }
 
                 h2{
-                    font-size: 7vw;
+                    font-size: var(--fs-h1);
                 }
 
                 .cards-container{
@@ -301,21 +344,26 @@
                 }
 
                 .book-card{
-                    height: 63vw;
+                    height: auto;
                     width: 38vw;
-                    row-gap: 20px;
+                    row-gap: 12px;
+                    padding-block-end: 14px;
 
                     .book{
                         width: 38vw;
                     }
 
                     h3{
-                        font-size: 3vw;
+                        font-size: var(--fs-small);
+                        padding-inline: 8px;
+                        min-height: 2.6em;
+                        display: flex;
+                        align-items: center;
                     }
 
                     .view-book-btn{
-                        padding: 4px 7px;
-                        font-size: 3vw;
+                        padding: 8px 16px;
+                        font-size: var(--fs-small);
                     }
                 }
 
@@ -340,24 +388,26 @@
         box-shadow: hsl(0 0 0 / 19%) 1px 3px 3px 5px;
 
         h2{
-            font-size: 32px;
+            font-size: var(--fs-h2);
         }
         
         h3{
             color: hsl(0, 0%, 40%);
-            font-size: 15px;
+            font-size: var(--fs-caption);
         }
 
         @media(max-width: calc(705 / 16 * 1rem)){
             
-            height: 90px;
+            height: auto;
+            padding: 14px 12px;
+            text-align: center;
 
             h2{
-                font-size: min(32px, 6vw);
+                font-size: var(--fs-h3);
             }
             
             h3{
-                font-size: min(15px, 3vw);
+                font-size: var(--fs-caption);
             }
         }
     }
@@ -380,7 +430,7 @@
                 box-shadow: hsl(0 0 50 / 10%) 0px 3px 0px 1px;
     
                 h4{
-                    font-size: 24px;
+                    font-size: var(--fs-h3);
                     margin-bottom: 12px;
                 }
                 
@@ -405,7 +455,7 @@
                 box-shadow: hsl(0 0 0 / 7%) 1px 3px 3px 3px;
 
                 h4{
-                    font-size: 22px;
+                    font-size: var(--fs-h4);
                     margin-bottom: 15px;
                 }
 
@@ -420,6 +470,11 @@
 
             .daily-challenge{
                 background-color: oklch(.558 .288 302.321);
+                color: white;
+
+                p{
+                    color: hsl(0, 0%, 100%);
+                }
             }
         }
 
@@ -432,17 +487,18 @@
             
                     .status{
                         margin: 3px;
-                        padding: 15px;
+                        padding: 14px 12px;
                         width: 47%;
             
                         h4{
-                            font-size: min(24px, 5vw);
+                            font-size: var(--fs-h3);
                             margin-bottom: 12px;
                         }
                         
                         p{
-                            font-size: min(16px, 3.5vw);
-                            margin-inline-start: 8px;
+                            font-size: var(--fs-small);
+                            margin-inline-start: 0;
+                            overflow-wrap: anywhere;
                         }
                     }
                 }
@@ -450,17 +506,18 @@
                 .tips-container{
                     
                     .advice{
-                        height: 120px;
+                        height: auto;
+                        min-height: 120px;
                         margin-inline: 5px;
-                        padding: 20px 10px;
+                        padding: 16px 12px;
 
                         h4{
-                            font-size: min(22px, 3.8vw);
+                            font-size: var(--fs-h4);
                             margin-bottom: 1vw;
                         }
 
                         p{
-                            font-size: min(16px, 3.5vw);
+                            font-size: var(--fs-small);
                         }
                     }
 
@@ -475,7 +532,7 @@
             margin-block-start: 70px;
 
             h2{
-                font-size: 30px;
+                font-size: var(--fs-h2);
                 background-color: antiquewhite;
                 padding-block: 30px;
                 text-align: center;
@@ -491,7 +548,7 @@
                 margin-block: 30px;
                 
                 .learning-card{
-                    height: 220px;
+                    min-height: 220px;
                     border-radius: 10px;
                     padding-inline: 25px;
                     padding-block: 15px;
@@ -500,13 +557,13 @@
                     box-shadow: hsl(0 0 0 / 4%) 1px 3px 3px 5px;
 
                     h3{
-                        font-size: 24px;
+                        font-size: var(--fs-h3);
                         align-self: start;
                     }
 
                     .progress-level{
                         font-weight: bold;
-                        font-size: 18px;
+                        font-size: var(--fs-body);
                     }
 
                     .intro-text{
@@ -520,12 +577,11 @@
                         padding: 5px 10px;
                         border-radius: 5px;
                         width: fit-content;
-                        font-size: 14px;
+                        font-size: var(--fs-small);
                     }
 
                     a:hover{
                         background-color: black;
-                        font-size: 14.3px;
                     }
                 }
 
@@ -556,41 +612,40 @@
 
                 h2{
                     width: 100%;
-                    font-size: min(30px, 6vw);
+                    font-size: var(--fs-h2);
                     padding-block: 25px;
                     margin-inline: auto;
                 }
 
                 .learning-plans{
+                    grid-template-columns: 1fr;
                     column-gap: 20px;
-                    row-gap: 20px;
+                    row-gap: 16px;
                     
                     .learning-card{
-                        height: 212px;
-                        padding-inline: 15px;
+                        height: auto;
+                        padding-inline: 18px;
+                        padding-block: 16px;
+                        row-gap: 10px;
                         align-items: baseline;
 
                         h3{
-                            font-size:  min(21px, 3.9vw);
+                            font-size: var(--fs-h3);
                         }
 
                         .progress-level{
-                            font-size: min(18px, 3vw);
+                            font-size: var(--fs-body);
                         }
 
                         .intro-text{
-                            font-size: min(13px, 2.8vw);
-                            height: 80px;
+                            font-size: var(--fs-small);
+                            max-width: none;
                         }
 
                         a{
                             padding: 5px 10px;
                             width: fit-content;
-                            font-size: min(14px, 2.5vw);
-                        }
-
-                        a:hover{
-                            font-size: 14.3px;
+                            font-size: var(--fs-small);
                         }
                     }
                 }
@@ -602,7 +657,7 @@
             margin-block-start: 70px;
 
             h2{
-                font-size: 30px;
+                font-size: var(--fs-h2);
                 background-color: antiquewhite;
                 padding-block: 30px;
                 text-align: center;
@@ -614,7 +669,7 @@
                 margin-block: 50px;
 
                 h3{
-                    font-size: 24px;
+                    font-size: var(--fs-h3);
                 }
                
                 .game-card{
@@ -636,7 +691,7 @@
                         color: black;
                         padding: 20px 10px;
                         border-radius: 7px;
-                        font-size: 18px;
+                        font-size: var(--fs-body);
 
                     }
 
@@ -648,7 +703,6 @@
                         box-shadow: none;
                     }
 
-                    /* The level the player should play next. */
                     .next-level{
                         font-weight: 600;
                         box-shadow: inset 5px 0 0 hsl(0 0% 0% / 45%);
@@ -762,7 +816,7 @@
 
                 h2{
                     width: 100%;
-                    font-size: min(30px, 6vw);
+                    font-size: var(--fs-h2);
                     padding-block: 25px;
                     margin-inline: auto;
                 }
@@ -771,7 +825,7 @@
                     margin-block: 50px;
 
                     h3{
-                        font-size: min(24px, 5.8vw);
+                        font-size: var(--fs-h3);
                     }
                 
                     .game-card{
@@ -782,11 +836,11 @@
                         margin-block-end: 25px;
 
                         p{
-                            font-size: min(16px, 4vw);
+                            font-size: var(--fs-small);
                         }
 
                         a{
-                            font-size: min(18px, 4.5vw);
+                            font-size: var(--fs-body);
                             padding: 17px 10px;
                             margin-block: 2px;
                         }
@@ -797,7 +851,7 @@
                             
                             a{
                                 min-width: 0px;
-                                font-size: min(14px, 3.8vw);
+                                font-size: var(--fs-small);
                                 padding-block: 5px;
                                 width: 50%;
                                 align-items: center;
@@ -815,7 +869,7 @@
 @layer Quest{
 
     .Game-Intro{
-        display: none; /* TEMP */
+        display: none;
 
         .explanation-container{
             grid-column: 2;
@@ -829,7 +883,7 @@
             justify-content: space-between;
     
             h2{
-                font-size: 33px;
+                font-size: var(--fs-h2);
                 color: hsl(0, 0%, 95%);
             }
     
@@ -839,8 +893,8 @@
                 border-radius: 10px;
                 padding: 20px 40px;
                 width: 80%;
-                font-size: 20px;
-                line-height: 37px;
+                font-size: var(--fs-lead);
+                line-height: 1.8;
                 white-space: pre-line;
             }
     
@@ -855,7 +909,7 @@
                 background-color: hsl(180, 53%, 90%);
                 padding: 10px 10px;
                 border-radius: 5px;
-                font-size: 17px;
+                font-size: var(--fs-small);
                 margin-inline: 5px;
                 width: 120px;
                 display: inline-block;
@@ -875,24 +929,25 @@
                 height: 75%;
         
                 h2{
-                    font-size: min(33px, 5vw);
+                    font-size: var(--fs-h3);
                 }
         
                 .explanation-text{
-                    height: 55%;
+                    height: auto;
                     padding: 18px 18px;
-                    width: 80%;
-                    font-size: min(21px, 2.5vw);
-                    line-height: 20px;
+                    width: 88%;
+                    font-size: var(--fs-small);
+                    line-height: 1.6;
                 }
         
                 .subject-text{
-                    font-size: min(16px, 2.5vw);
+                    font-size: var(--fs-caption);
                 }
         
                 a, button{
-                    font-size: min(16px, 3vw);
-                    width: min(120px, 23vw);
+                    font-size: var(--fs-small);
+                    width: auto;
+                    padding-inline: 16px;
                 }
             }
         }
@@ -917,7 +972,6 @@
                 color: hsl(0, 0%, 90%);
             }
 
-            /* Level name on the left, exit ✖ on the right, like the AI quiz. */
             .quest-nav{
                 display: flex;
                 justify-content: space-between;
@@ -926,7 +980,7 @@
 
             .exit-link{
                 color: hsl(0, 0%, 90%);
-                font-size: 18px;
+                font-size: var(--fs-body);
                 padding: 4px 8px;
                 border-radius: 4px;
             }
@@ -958,7 +1012,7 @@
                 padding: 15px 20px;
                 border-radius: 5px;
                 border: none;
-                font-size: 18px;
+                font-size: var(--fs-body);
                 background-color: hsl(195, 53%, 95%);
                 box-shadow: 3px 1px 3px 3px hsla(0, 0%, 0%, 0.2);
                 width: 90%;
@@ -983,7 +1037,7 @@
                 margin-inline: 5px;
                 margin-block: 18px;
                 border: none;
-                font-size: 16px;
+                font-size: var(--fs-small);
             }
 
             #next-btn:hover, #back-btn:hover{
@@ -1004,13 +1058,13 @@
 
                     .quiz-info{
                         color: hsl(0, 0%, 90%);
-                        font-size: min(15px, 3vw);
+                        font-size: var(--fs-caption);
                     }
 
                     h2{
                         padding: max(35px, 5vw) 10px;
                         border-radius: 10px;
-                        font-size: min(24px, 3.5vw);
+                        font-size: var(--fs-h4);
                     }
 
                     h3{
@@ -1025,11 +1079,10 @@
 
                     button:not(#next-btn, #back-btn){
                         padding: 15px 12px;
-                        font-size: min(18px, 3.5vw);
+                        font-size: var(--fs-body);
                         width: 90%;
                     }
 
-                    /* Keep Go Home, Back and Next on one row on small screens. */
                     .action-links{
                         display: flex;
                         column-gap: 6px;
@@ -1039,7 +1092,7 @@
                         padding: 10px 12px;
                         min-width: 0;
                         margin-inline: 0;
-                        font-size: min(18px, 3.5vw);
+                        font-size: var(--fs-small);
                     }
 
                 }
@@ -1065,7 +1118,7 @@
             margin-inline: 10%;
 
             h2{
-                font-size: 30px;
+                font-size: var(--fs-h2);
                 border: 3px solid hsl(180 100% 30%);
                 padding: 10px 20px;
                 border-radius: 5px;
@@ -1073,16 +1126,16 @@
             }
 
             h3{
-                font-size: 25px;
+                font-size: var(--fs-h3);
             }
 
             p{
-                font-size: 18px;
+                font-size: var(--fs-body);
                 white-space: pre-line;
             }
 
             a{
-                font-size: 18px;
+                font-size: var(--fs-body);
                 color: black;
                 background-color: hsl(120, 73%, 98%);
                 padding: 10px 20px;
@@ -1098,7 +1151,7 @@
             }
 
             button{
-                font-size: 18px;
+                font-size: var(--fs-body);
                 padding: 10px 20px;
                 border: 2px solid hsl(180 100% 30%);
                 width: 160px;
@@ -1132,22 +1185,23 @@
 
             .result-container{
                 margin-block-start: 3%;
-                padding: 10px 50px;
+                padding: 10px 20px;
                 justify-content: space-around;
-                margin-inline: 10%;
+                margin-inline: 0;
+                text-align: center;
 
                 h2{
-                    font-size: min(30px, 5vw);
+                    font-size: var(--fs-h2);
                     padding: 10px 20px;
                     text-align: center;
                 }
 
                 h3{
-                    font-size: min(25px, 4.5vw);
+                    font-size: var(--fs-h3);
                 }
 
                 p{
-                    font-size: min(18px, 3.5vw);
+                    font-size: var(--fs-body);
                     text-align: center;
                 }
 
@@ -1158,14 +1212,14 @@
                 }
 
                 a{
-                    font-size: min(18px, 3.5vw);
+                    font-size: var(--fs-body);
                     padding: 10px 20px;
                     width: 140px;
                     align-self: center;
                 }
 
                 button{
-                    font-size: min(18px, 3.5vw);
+                    font-size: var(--fs-body);
                     padding: 10px 20px;
                     width: 140px;
                     align-self: center;
@@ -1195,7 +1249,7 @@
 
             #user-name{
                 margin-block: 10px 30px;
-                font-size: 26px;
+                font-size: var(--fs-h3);
                 border-bottom: 1px solid black;
                 padding: 5px 40px;
             }
@@ -1207,7 +1261,7 @@
                 height: 90px;
                 justify-content: space-around;
                 align-items: center;
-                font-size: 18px;
+                font-size: var(--fs-body);
                 border-radius: 8px;
                 box-shadow: 3px 1px 3px 3px rgba(0, 0, 0, 0.4);
             }
@@ -1221,7 +1275,7 @@
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                font-size: 22px;
+                font-size: var(--fs-h4);
             }
 
             .achievemnts-card:not(:last-child){
@@ -1249,18 +1303,16 @@
                     color: black;
                     background-color: white;
                     padding: 20px 20px;
-                    font-size: 20px;
+                    font-size: var(--fs-lead);
                     border-radius: 10px;
                     box-shadow: 3px 1px 3px 3px rgba(0, 0, 0, 0.2);
                     width: 80%;
-                    /* Buttons don't inherit these by default; keep the look the links had. */
                     border: none;
                     font-family: Arial, Helvetica, sans-serif;
                     font-weight: 300;
                     text-align: start;
                 }
 
-                /* Options guests can't use (see setOptionEnabled in profileActions.js). */
                 button:disabled{
                     color: gray;
                     cursor: default;
@@ -1274,17 +1326,15 @@
                     background-color: hsl(120, 100%, 90%);
                 }
 
-                /* The main action for guests, so it stands out. */
                 #register-option{
                     background-color: darkcyan;
                     color: white;
                     font-weight: 600;
                 }
 
-                /* "Register to use this" under greyed-out options. */
                 .option-hint{
                     display: block;
-                    font-size: 14px;
+                    font-size: var(--fs-caption);
                     font-style: italic;
                     margin-block-start: 4px;
                 }
@@ -1330,7 +1380,7 @@
 
                 .achievemnts-card{
                     padding-inline: 7px;
-                    font-size: min(16px, 4vw);
+                    font-size: var(--fs-small);
                 }
 
                 span{
@@ -1342,7 +1392,7 @@
 
                     button{
                         padding: 15px 12px;
-                        font-size: min(20px, 5vw);
+                        font-size: var(--fs-lead);
                     }
 
                 }
@@ -1370,7 +1420,6 @@
             top: 50%; 
             left: 50%;
             transform: translate(-50%, -50%);
-            /* Labels and hints make some popups taller; scroll inside instead of spilling out on short screens. */
             overflow-y: auto;
             background: hsl(0, 0%, 15%);
             padding: 30px;
@@ -1380,7 +1429,6 @@
             width: min(70%, 700px);
             height: 80%;
             text-align: center;
-            /* box-shadow: 0 0 20px hsla(120, 100%, 50%, 0.2); */
         }
 
         .close-icon {
@@ -1388,8 +1436,11 @@
             top: 10px; 
             right: 15px;
             cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px 8px;
             color: hsl(0, 0%, 50%);
-            font-size: 20px;
+            font-size: var(--fs-lead);
         }
 
         .popup-content {
@@ -1402,23 +1453,23 @@
             row-gap: 30px;
 
             h3{
-                font-size: 30px;
+                font-size: var(--fs-h2);
             }
 
             p{
-                font-size: 18px;
+                font-size: var(--fs-body);
                 color: hsla(0, 0%, 100%, 0.8);
             }
 
             input{
-                font-size: 18px;
+                font-size: var(--fs-body);
                 padding: 7px 5px;
                 border-radius: 5px;
                 width: 300px;
             }
 
             button{
-                font-size: 16px;
+                font-size: var(--fs-small);
                 border: none;
                 background-color: white;
                 padding: 8px 10px;
@@ -1437,7 +1488,6 @@
                 display: none;
             }
 
-            /* A label above each input, so you still know what a box is for while typing in it. */
             .field{
                 display: flex;
                 flex-direction: column;
@@ -1446,20 +1496,18 @@
                 width: 300px;
                 max-width: 100%;
 
-                /* Every input fills its field, so they all line up whatever the label length. */
                 input{
                     width: 100%;
                 }
             }
 
             label{
-                font-size: 15px;
+                font-size: var(--fs-caption);
                 color: hsla(0, 0%, 100%, 0.85);
             }
 
-            /* Small note under an input, e.g. the password rule. */
             .field-hint{
-                font-size: 14px;
+                font-size: var(--fs-caption);
                 color: hsla(0, 0%, 100%, 0.6);
                 min-height: 1.2em;
             }
@@ -1472,7 +1520,6 @@
                 color: hsl(0, 100%, 75%);
             }
 
-            /* "Register" / "Log in" switches: buttons that look like links (overrides the popup button style above). */
             .link-btn{
                 display: inline;
                 width: auto;
@@ -1497,18 +1544,21 @@
             height: 100%;
             align-items: center;
             
-            img{
+            .pfp-option{
                 width: 100px;
                 justify-self: center;
-                border: 1px solid white;
+                padding: 0;
+                border: none;
+                background: none;
+                border-radius: 4px;
+
+                img{
+                    border: 1px solid white;
+                }
             }
 
-            img:hover{
-                cursor: pointer;
-            }
-
-            .selected-image{
-                border: 3px solid green;
+            .selected-image img{
+                border: 3px solid hsl(120, 70%, 45%);
             }
         }
 
@@ -1538,7 +1588,7 @@
         #content-login{
 
             p{
-                font-size: 14px;
+                font-size: var(--fs-caption);
                 margin-top: 10px;
             }
         }
@@ -1558,30 +1608,30 @@
             .close-icon {
                 top: 10px; 
                 right: 15px;
-                font-size: 20px;
+                font-size: var(--fs-lead);
             }
 
             .popup-content {
-                padding: 10px 40px;
+                padding: 10px 16px;
                 height: 100%;
                 row-gap: 30px;
 
                 h3{
-                    font-size: 27px;
+                    font-size: var(--fs-h2);
                 }
 
                 p{
-                    font-size: 16px;
+                    font-size: var(--fs-body);
                 }
 
                 input{
-                    font-size: 16px;
+                    font-size: var(--fs-body);
                     padding: 7px 5px;
                     width: 40vw;
                 }
 
                 button{
-                    font-size: 14px;
+                    font-size: var(--fs-small);
                     padding: 8px 10px;
                     width: fit-content;
                 }
@@ -1595,8 +1645,10 @@
                 row-gap: 10px;
                 margin-block-end: -40px;
                 
-                img{
-                    width: 75px;
+                column-gap: 10px;
+
+                .pfp-option{
+                    width: min(75px, 100%);
                 }
 
             }
@@ -1604,7 +1656,7 @@
             #content-login{
 
                 p{
-                    font-size: 14px;
+                    font-size: var(--fs-caption);
                     margin-top: 10px;
                 }
             }
@@ -1634,17 +1686,17 @@
         }
 
         h2{
-            font-size: 40px;
+            font-size: var(--fs-h1);
         }
 
         p{
-            font-size: 20px;
+            font-size: var(--fs-lead);
             text-align: center;
             padding-inline: 20px;
         }
 
         button{
-            font-size: 18px;
+            font-size: var(--fs-body);
             border: none;
             padding: 10px 20px;
             border-radius: 5px;
@@ -1694,15 +1746,15 @@
             }
 
             h2{
-                font-size: min(40px, 10vw);
+                font-size: var(--fs-h1);
             }
 
             p{
-                font-size: min(20px, 5vw);
+                font-size: var(--fs-lead);
             }
 
             button{
-                font-size: min(18px, 9vw);
+                font-size: var(--fs-body);
                 padding: 10px 20px;
             }
 
@@ -1752,12 +1804,12 @@
 
         a{
             color: white;
-            font-size: 18px;
+            font-size: var(--fs-body);
             color: hsl(0, 0%, 90%);
         }
 
         h2{
-            font-size: 25px;
+            font-size: var(--fs-h3);
             padding-inline: 20px;
             text-align: center;
         }
@@ -1774,7 +1826,7 @@
         }
 
         #status-text{
-            font-size: 18px;
+            font-size: var(--fs-body);
             text-align: center;
             padding-inline: 20px;
         }
@@ -1785,7 +1837,7 @@
             border: none;
             border-radius: 8px;
             padding: 8px 24px;
-            font-size: 16px;
+            font-size: var(--fs-small);
         }
 
         .retry-btn:hover{
@@ -1802,7 +1854,7 @@
         .choice-card{
             background: hsl(0 0% 45% / 1);
             padding: 7px 20px;
-            font-size: 22px;
+            font-size: var(--fs-h4);
             border-radius: 11px;
         }
 
@@ -1819,7 +1871,7 @@
 
         .voice-hint{
             color: hsl(0, 0%, 70%);
-            font-size: 15px;
+            font-size: var(--fs-caption);
             font-style: italic;
         }
 
@@ -1837,11 +1889,11 @@
             }
 
             a{
-                font-size: 18px;
+                font-size: var(--fs-body);
             }
 
             h2{
-                font-size: min(25px, 5vw);
+                font-size: var(--fs-h3);
                 padding-inline: 18px;
                 text-align: start;
             }
@@ -1851,7 +1903,7 @@
             }
 
             #status-text{
-                font-size: 18px;
+                font-size: var(--fs-body);
             }
 
             .answer-choices{
@@ -1861,7 +1913,7 @@
 
             .choice-card{
                 padding: 7px 15px;
-                font-size: min(22px, 5.5vw);
+                font-size: var(--fs-h4);
             }
         }
     }
@@ -1887,27 +1939,27 @@
         }
 
         h2{
-            font-size: 35px;
+            font-size: var(--fs-h1);
         }
 
         h3{
-            font-size: 25px;
+            font-size: var(--fs-h3);
         }
 
         .score-display{
-            font-size: 35px;
+            font-size: var(--fs-h1);
             font-weight: bold;
         }
 
         #score-confirm{
-            font-size: 18px;
+            font-size: var(--fs-body);
             white-space: pre-wrap;
             text-align: center;
         }
 
         a{
             color: white;
-            font-size: 18px;
+            font-size: var(--fs-body);
             background-color: hsl(9, 100%, 64%);
             padding: 10px 40px;
             border-radius: 7px;
@@ -1930,24 +1982,24 @@
             }
 
             h2{
-                font-size: min(35px, 8vw);
+                font-size: var(--fs-h1);
                 text-align: center;
             }
 
             h3{
-                font-size: min(25px, 6vw);
+                font-size: var(--fs-h3);
             }
 
             .score-display{
-                font-size: min(35px, 8vw);
+                font-size: var(--fs-h1);
             }
 
             #score-confirm{
-                font-size: min(18px, 4vw);
+                font-size: var(--fs-body);
             }
 
             a{
-                font-size: min(18px, 4vw);
+                font-size: var(--fs-body);
                 padding: 7px 30px;
             }
         }
@@ -1961,7 +2013,6 @@
         display: grid;
         grid-template-rows: auto 1fr auto;
     
-        /* Heading, explanation and button stacked in the middle of the screen. */
         .not-found-content{
             display: flex;
             flex-direction: column;
@@ -1973,20 +2024,20 @@
 
         h2{
             color: white;
-            font-size: 3em;
+            font-size: var(--fs-h1);
             border: 2px solid;
             padding: 10px 20px;
 
             @media(max-width: calc(705 / 16 * 1rem)){
                 width: 80%;
                 text-align: center;
-                font-size: 2em;
+                font-size: var(--fs-h1);
             }
         }
 
         p{
             color: hsl(0, 0%, 80%);
-            font-size: 18px;
+            font-size: var(--fs-body);
             text-align: center;
         }
 
@@ -1995,7 +2046,7 @@
             background-color: darkcyan;
             padding: 10px 28px;
             border-radius: 6px;
-            font-size: 18px;
+            font-size: var(--fs-body);
         }
 
         .home-btn:hover{
@@ -2015,7 +2066,7 @@
         a{
             color: white;
             text-align: center;
-            font-size: 20px;
+            font-size: var(--fs-lead);
             border: 1px solid hsl(180, 100%, 22%);
             height: 100%;
             align-items: center;
@@ -2027,7 +2078,6 @@
             background-color: hsl(180, 100%, 22%);
         }
 
-        /* The link for the page you're on. */
         a.active{
             background-color: hsl(180, 100%, 20%);
             font-weight: 600;
@@ -2038,14 +2088,13 @@
             height: 15vw;
 
             a{
-                font-size: min(20px, 4vw);
+                font-size: var(--fs-caption);
             }
         }
     }
 
 }
 @layer Scroll-Button{
-    /* Round ↓/↑ button fixed in the bottom-right corner (see js/scrollButton.js). */
     .scroll-btn{
         position: fixed;
         right: 20px;
@@ -2074,15 +2123,14 @@
         .scroll-btn{
             right: 16px;
             bottom: 16px;
-            width: 42px;
-            height: 42px;
+            width: 44px;
+            height: 44px;
             font-size: 20px;
         }
     }
 }
 
 @layer Guest-Banner{
-    /* Shown to guests at the top of the Gamified and Profile pages (see js/guestBanner.js). */
     .guest-banner{
         display: flex;
         align-items: center;
@@ -2093,7 +2141,7 @@
         background-color: hsl(45, 100%, 88%);
         border-block-end: 2px solid hsl(40, 100%, 60%);
         color: hsl(0, 0%, 15%);
-        font-size: 16px;
+        font-size: var(--fs-small);
         text-align: center;
     }
 
@@ -2112,7 +2160,45 @@
 
     @media(max-width: calc(705 / 16 * 1rem)){
         .guest-banner{
-            font-size: 14px;
+            font-size: var(--fs-caption);
+        }
+    }
+}
+
+@layer Touch-Targets{
+    /* On touch screens (phones and iPads) and narrow windows, every button and button-like link is at least
+       44px tall, the size Apple and Google recommend for a fingertip. This layer comes last, so it wins
+       over the sizes set in the page layers above. */
+    @media (pointer: coarse), (max-width: calc(705 / 16 * 1rem)){
+        .view-book-btn,
+        .learning-card a,
+        .game-card .choices a,
+        .explanation-container a,
+        .explanation-container button,
+        #next-btn,
+        #back-btn,
+        .final-choices a,
+        .final-choices button,
+        .guest-register-btn,
+        .ai-intro button,
+        .retry-btn,
+        .ai-result a,
+        .home-btn,
+        .popup-content button:not(.link-btn){
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-icon,
+        .exit-link,
+        .ai-quiz .quiz-nav a{
+            min-width: 44px;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
     }
 }

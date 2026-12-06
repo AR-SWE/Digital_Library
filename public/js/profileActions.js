@@ -30,7 +30,6 @@ async function fetchUserData() {
 
 const MIN_PASSWORD_LENGTH = 8;   // same rule as the server (config/validation.js)
 
-// The option that opened the popup, so the keyboard focus can go back to it when the popup closes.
 let popupOpener = null;
 
 function isPopupOpen() {
@@ -38,7 +37,6 @@ function isPopupOpen() {
 }
 
 function openSettings(sectionId) {
-    // Switching between popups (Log in <-> Register) keeps the original opener.
     if (!isPopupOpen()) popupOpener = document.activeElement;
 
     document.getElementById('popup-overlay').style.display = 'block';
@@ -50,22 +48,51 @@ function openSettings(sectionId) {
     const section = document.getElementById(sectionId);
     section.style.display = 'flex';
 
-    // Put the cursor in the first box so the user can type right away.
-    // Skipped on touch screens, where it would pop up the keyboard over the popup.
+    const heading = section.querySelector('h3');
+    if (heading) {
+        heading.id ||= `${sectionId}-title`;
+        document.getElementById('universal-popup').setAttribute('aria-labelledby', heading.id);
+    }
+
     const firstInput = section.querySelector('input');
     if (firstInput && window.matchMedia('(pointer: fine)').matches) firstInput.focus();
 }
 
-// Escape closes the popup (Enter is handled by each popup being a <form>).
+function popupFocusables() {
+    const popup = document.getElementById('universal-popup');
+    return [...popup.querySelectorAll('button, input, a[href]')]
+        .filter(el => !el.disabled && el.offsetParent !== null);
+}
+
 document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && isPopupOpen()) closePopup();
+    if (!isPopupOpen()) return;
+
+    if (event.key === 'Escape') {
+        closePopup();
+        return;
+    }
+
+    if (event.key === 'Tab') {
+        const focusables = popupFocusables();
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const inside = focusables.includes(document.activeElement);
+
+        if (event.shiftKey && (document.activeElement === first || !inside)) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !inside)) {
+            event.preventDefault();
+            first.focus();
+        }
+    }
 });
 
 function closePopup() {
     document.getElementById('popup-overlay').style.display = 'none';
     document.getElementById('universal-popup').style.display = 'none';
 
-    // Don't leave the focus on a hidden input; give it back to the option that opened the popup.
     if (document.getElementById('universal-popup').contains(document.activeElement)) document.activeElement.blur();
     if (popupOpener && document.contains(popupOpener)) popupOpener.focus();
     popupOpener = null;
@@ -87,7 +114,6 @@ function closePopup() {
     }
 }
 
-// Shows the password rule while typing: grey until it's met, then green with a tick.
 function showLengthHint(input, hint) {
     const ok = input.value.length >= MIN_PASSWORD_LENGTH;
     hint.textContent = ok ? `✓ At least ${MIN_PASSWORD_LENGTH} characters` : `At least ${MIN_PASSWORD_LENGTH} characters`;
@@ -98,7 +124,6 @@ function updatePasswordHints() {
     showLengthHint(document.getElementById('reg-pass'), document.getElementById('reg-pass-hint'));
     showLengthHint(document.getElementById('new-pass-input'), document.getElementById('new-pass-hint'));
 
-    // "Passwords match" only once something has been typed in the confirm box.
     const newPass = document.getElementById('new-pass-input').value;
     const confirmPass = document.getElementById('confirm-pass-input').value;
     const confirmHint = document.getElementById('confirm-pass-hint');
@@ -251,15 +276,17 @@ async function saveEmail() {
     }
 }
 
-function selectAvatar(imgElement) {
-    document.querySelectorAll('.pfp-option').forEach(img => {
-        img.classList.remove('selected-image');
+function selectAvatar(option) {
+    document.querySelectorAll('.pfp-option').forEach(btn => {
+        btn.classList.remove('selected-image');
+        btn.setAttribute('aria-pressed', 'false');
     });
-    imgElement.classList.add('selected-image');
+    option.classList.add('selected-image');
+    option.setAttribute('aria-pressed', 'true');
 
     const saveBtn = document.getElementById('save-avatar-btn');
     if (saveBtn) {
-        saveBtn.dataset.src = imgElement.src;
+        saveBtn.dataset.src = option.querySelector('img').src;
     }
     
     const errorMsg = document.getElementById("avatar-msg");
@@ -344,10 +371,9 @@ async function handleResetProgress() {
     }
 }
 
-// Disables an option (greyed out by the CSS) and adds a short note saying why.
 function setOptionEnabled(link, enabled) {
     if (!link) return;
-    link.disabled = !enabled;   // a disabled button can't be clicked or reached with Tab
+    link.disabled = !enabled;
 
     let hint = link.querySelector('.option-hint');
     if (!enabled && !hint) {
@@ -369,7 +395,6 @@ async function updateAuthUI() {
         const res = await fetch('/auth/status');
         const data = await res.json();
 
-        // Guests never see their random password, so password-protected options are disabled for them.
         const isFullUser = data.isLoggedIn && !data.isGuest;
 
         setOptionEnabled(document.getElementById('update-email-option'), isFullUser);
@@ -380,7 +405,6 @@ async function updateAuthUI() {
         if (registerLink) registerLink.style.display = isFullUser ? 'none' : 'block';
         if (loginLink) loginLink.style.display = isFullUser ? 'none' : 'block';
 
-        // The guest banner on other pages links to /profile#register to open the form directly.
         if (!isFullUser && window.location.hash === '#register') openSettings('content-register');
         if (logoutLink) logoutLink.style.display = isFullUser ? 'block' : 'none';
         if (deleteAccount) deleteAccount.style.display = isFullUser ? 'block' : 'none';
@@ -439,7 +463,6 @@ async function handleRegister() {
         msg.style.display = 'block';
         return;
     }
-    // Catch the common mistakes here instead of waiting for the server to reject them.
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
         msg.textContent = "Please enter a valid email address.";
         msg.style.display = 'block';

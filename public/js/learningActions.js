@@ -7,7 +7,6 @@ async function loadGamificationStats() {
         const pfp = document.getElementById('nav-pfp');
         const welcome = document.getElementById('welcome-msg');
         if (pfp && data.picture) pfp.src = data.picture;
-        // No XP and no levels yet means this is a first visit, so "Welcome Back" would be wrong.
         const isNewPlayer = !data.xp && Object.values(data.subjectLevel || {}).every(level => !level);
         if (welcome) welcome.textContent = `${isNewPlayer ? 'Welcome' : 'Welcome Back'}, ${data.username}!`;
 
@@ -38,7 +37,6 @@ async function loadGamificationStats() {
 
             const links = card.querySelectorAll('a[data-level]');
 
-            // "Continue Learning" opens the next level directly instead of scrolling to the level list.
             const continueLink = document.querySelector(`.learning-card a[href="#${cardId}"]`);
             if (continueLink) {
                 const maxLevel = Math.max(...[...links].map(link => parseInt(link.getAttribute('data-level'))));
@@ -50,7 +48,6 @@ async function loadGamificationStats() {
                 else continueLink.textContent = `Continue: Level ${nextLevel}`;
             }
 
-            // Level 1 is always open; each later level opens after passing the one before it.
             links.forEach(link => {
                 const btnLevel = parseInt(link.getAttribute('data-level'));
                 const isLocked = btnLevel > userLevel + 1;
@@ -76,7 +73,6 @@ async function loadGamificationStats() {
     }
 }
 
-// Locked levels can be hovered (to show the hint) but not opened.
 document.addEventListener('click', event => {
     const link = event.target.closest('.game-card a.locked');
     if (link) event.preventDefault();

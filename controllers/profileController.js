@@ -5,7 +5,6 @@ const {
     normalizeEmail, CASE_INSENSITIVE, toAllowedPicture
 } = require('../config/validation');
 
-// True if another account already uses this value (ignoring upper/lower case).
 const isTakenByOther = (field, value, userId) =>
     User.exists({ [field]: value, _id: { $ne: userId } }).collation(CASE_INSENSITIVE);
 

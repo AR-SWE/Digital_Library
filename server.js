@@ -1,6 +1,5 @@
 require('dotenv').config();
 
-// Stop right away if a required setting is missing, instead of failing on every request later.
 const missingVars = ['DATABASE_URI', 'SESSION_SECRET'].filter(name => !process.env[name]);
 if (missingVars.length > 0) {
     console.error(`Missing environment variable(s): ${missingVars.join(', ')}. Add them to .env locally, or to the host's environment settings.`);
@@ -41,7 +40,6 @@ app.use('/auth', require('./routes/api/auth'));
 app.use('/', require('./routes/root')); 
 
 
-// Catch all 404 handler
 app.all(/\/*/, (req, res) => {
     res.status(404);
     if(req.accepts('html')){
@@ -68,8 +66,6 @@ app.use((err, req, res, next) => {
     res.status(err.status || 500).json({ error: 'Server error' });
 });
 
-// Connect to the database first, then accept visitors. If the database can't be reached, exit with an error
-// so the host (e.g. Render) reports the failure and restarts the app, instead of it hanging silently.
 const startServer = async () => {
     try {
         await connectDB();

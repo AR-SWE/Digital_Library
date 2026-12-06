@@ -1,7 +1,6 @@
 const path = require('path');
 const gameData = require('../data/quizData');
 
-// Returns the level as a number if it exists and the user has unlocked it, otherwise null.
 const getUnlockedLevel = (user, subject, level) => {
     if (!user || !Object.hasOwn(gameData, subject)) return null;
 
@@ -106,7 +105,6 @@ const completeLevel = async (req, res) => {
             await user.save();
         }
 
-        // Passing unlocks the next level, so tell the page which one it is (null after the last level).
         const nextLevel = gameData[subject][levelNum + 1] ? levelNum + 1 : null;
 
         res.json({

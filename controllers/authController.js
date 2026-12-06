@@ -80,7 +80,6 @@ const register = async (req, res) => {
         }
 
     } catch (err) {
-        // Two sign-ups with the same name at the same moment: the database's unique index catches the second one.
         if (err.code === 11000) {
             return res.status(400).json({ message: "Username or Email already taken" });
         }
@@ -136,7 +135,6 @@ const checkStatus = (req, res) => {
             isLoggedIn: true,
             isGuest: req.user.isGuest || false,
             username: req.user.username,
-            // When this guest account gets deleted, so the page can warn the guest in time.
             expireAt: req.user.isGuest ? req.user.expireAt : undefined
         });
     } else {
@@ -185,7 +183,6 @@ const deleteAccount = async (req, res) => {
     }
 };
 
-// Lets pages use <img src="/auth/avatar"> so the right picture loads with the page, no JS swap needed.
 const getUserAvatar = (req, res) => {
     res.set('Cache-Control', 'no-store');
     // Only ever redirect to one of the site's own avatars, even if an old bad value is stored.

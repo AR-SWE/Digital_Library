@@ -40,7 +40,6 @@
                     </div>
                 </div>
                 <div class="user-details">
-                    <!-- Buttons, not <a href="#">: they open a popup instead of going somewhere, so the page doesn't jump to the top. -->
                     <button type="button" onclick="openSettings('content-username')">Change Username</button>
                     <button type="button" onclick="openSettings('content-password')" id="change-password-option">Change Password</button>
                     <button type="button" onclick="openSettings('content-email')" id="update-email-option">Update Email</button>
@@ -56,19 +55,17 @@
         <section class="Wrapper user-settings">
             <div id="popup-overlay" class="popup-overlay" onclick="closePopup()"></div>
 
-            <div id="universal-popup" class="popup-window">
+            <div id="universal-popup" class="popup-window" role="dialog" aria-modal="true">
                 
-                <span class="close-icon" onclick="closePopup()">✖</span>
+                <button type="button" class="close-icon" onclick="closePopup()" aria-label="Close" title="Close">✖</button>
 
-                <!-- Each popup with inputs is a <form>, so pressing Enter submits it and password managers recognise it.
-                     novalidate: the JS checks show our own messages instead of the browser's bubbles. -->
                 <form id="content-username" class="popup-content" novalidate onsubmit="event.preventDefault(); saveUsername()">
                     <h3>Change Your Username</h3>
                     <div class="field">
                         <label for="new-username-input">New username</label>
                         <input type="text" id="new-username-input" placeholder="e.g. jane_doe" autocomplete="username">
                     </div>
-                    <p id="username-msg" class="popup-msg"></p>
+                    <p id="username-msg" class="popup-msg" role="status"></p>
                     <button type="submit">Save Name</button>
                 </form>
 
@@ -88,7 +85,7 @@
                         <input type="password" id="confirm-pass-input" autocomplete="new-password" aria-describedby="confirm-pass-hint">
                         <p id="confirm-pass-hint" class="field-hint"></p>
                     </div>
-                    <p id="password-msg"  class="popup-msg"></p>
+                    <p id="password-msg"  class="popup-msg" role="status"></p>
                     <button type="submit">Update Password</button>
                 </form>
 
@@ -102,7 +99,7 @@
                         <label for="new-email-input">New email</label>
                         <input type="email" id="new-email-input" placeholder="name@example.com" autocomplete="email">
                     </div>
-                    <p id="email-msg" class="popup-msg"></p>
+                    <p id="email-msg" class="popup-msg" role="status"></p>
                     <button type="submit">Update Email</button>
                 </form>
 
@@ -110,14 +107,14 @@
                     <h3>Select Identity</h3>
                     <p>Choose your avatar:</p>
                     <div class="pfp-grid">
-                        <img src="./img/Profile Pictures/user-pfp-1.jpg" onclick="selectAvatar(this)" class="pfp-option">
-                        <img src="./img/Profile Pictures/user-pfp-3.png" onclick="selectAvatar(this)" class="pfp-option">
-                        <img src="./img/Profile Pictures/user-pfp-5.png" onclick="selectAvatar(this)" class="pfp-option">
-                        <img src="./img/Profile Pictures/user-pfp-6.png" onclick="selectAvatar(this)" class="pfp-option">
-                        <img src="./img/Profile Pictures/user-pfp-7.png" onclick="selectAvatar(this)" class="pfp-option">
-                        <img src="./img/Profile Pictures/user-pfp-8.png" onclick="selectAvatar(this)" class="pfp-option">
+                        <button type="button" class="pfp-option" onclick="selectAvatar(this)" aria-pressed="false"><img src="./img/Profile Pictures/user-pfp-1.jpg" alt="Raccoon in a hoodie and sunglasses"></button>
+                        <button type="button" class="pfp-option" onclick="selectAvatar(this)" aria-pressed="false"><img src="./img/Profile Pictures/user-pfp-3.png" alt="Angry red bird"></button>
+                        <button type="button" class="pfp-option" onclick="selectAvatar(this)" aria-pressed="false"><img src="./img/Profile Pictures/user-pfp-5.png" alt="Orange windmills"></button>
+                        <button type="button" class="pfp-option" onclick="selectAvatar(this)" aria-pressed="false"><img src="./img/Profile Pictures/user-pfp-6.png" alt="Open book with an apple"></button>
+                        <button type="button" class="pfp-option" onclick="selectAvatar(this)" aria-pressed="false"><img src="./img/Profile Pictures/user-pfp-7.png" alt="Sunset over mountains"></button>
+                        <button type="button" class="pfp-option" onclick="selectAvatar(this)" aria-pressed="false"><img src="./img/Profile Pictures/user-pfp-8.png" alt="Retro TV"></button>
                     </div>
-                    <p id="avatar-msg">Avatar Message</p>
+                    <p id="avatar-msg" role="status">Avatar Message</p>
                     <button id="save-avatar-btn" onclick="saveAvatar()">Confirm Selection</button>
                 </div>
 
@@ -133,7 +130,7 @@
 
                     <button type="submit" id="confirmResetBtn">Confirm Reset</button>
 
-                    <p id="reset-msg" class="popup-msg"></p>
+                    <p id="reset-msg" class="popup-msg" role="status"></p>
                 </form>
 
                 <form id="content-login" class="popup-content" novalidate onsubmit="event.preventDefault(); handleLogin()">
@@ -147,7 +144,7 @@
                         <input type="password" id="login-pass" autocomplete="current-password">
                     </div>
                     <button type="submit">Log In</button>
-                    <p id="login-msg" class="popup-msg"></p>
+                    <p id="login-msg" class="popup-msg" role="status"></p>
                     <p>No account? <button type="button" class="link-btn" onclick="openSettings('content-register')">Register</button></p>
                 </form>
 
@@ -168,7 +165,7 @@
                         <p id="reg-pass-hint" class="field-hint">At least 8 characters</p>
                     </div>
                     <button type="submit">Register</button>
-                    <p id="register-msg" class="popup-msg"></p>
+                    <p id="register-msg" class="popup-msg" role="status"></p>
                     <p>Already have an account? <button type="button" class="link-btn" onclick="openSettings('content-login')">Log in</button></p>
                 </form>
 
@@ -176,7 +173,7 @@
                     <h3>Log out</h3>
                     <p>Do you want to log out?</p>
                     <button onclick="handleLogout()">Log out</button>
-                    <p id="logout-msg" class="popup-msg"></p>
+                    <p id="logout-msg" class="popup-msg" role="status"></p>
                 </div>
 
                 <form id="content-delete" class="popup-content" novalidate onsubmit="event.preventDefault(); deleteAccount()">
@@ -188,7 +185,7 @@
                         <input type="password" id="delete-password" autocomplete="current-password">
                     </div>
                     <button type="submit">Delete</button>
-                    <p id="delete-account-msg" class="popup-msg"></p>
+                    <p id="delete-account-msg" class="popup-msg" role="status"></p>
                 </form>
 
             </div>
