@@ -1245,7 +1245,7 @@
                 width: 100%;
                 align-items: center;
 
-                a{
+                button{
                     color: black;
                     background-color: white;
                     padding: 20px 20px;
@@ -1253,6 +1253,17 @@
                     border-radius: 10px;
                     box-shadow: 3px 1px 3px 3px rgba(0, 0, 0, 0.2);
                     width: 80%;
+                    /* Buttons don't inherit these by default; keep the look the links had. */
+                    border: none;
+                    font-family: Arial, Helvetica, sans-serif;
+                    font-weight: 300;
+                    text-align: start;
+                }
+
+                /* Options guests can't use (see setOptionEnabled in profileActions.js). */
+                button:disabled{
+                    color: gray;
+                    cursor: default;
                 }
     
                 #reset-option{
@@ -1286,11 +1297,11 @@
                     background-color: hsl(0 100 50 / .7);
                 }
                 
-                a:hover{
+                button:hover:not(:disabled){
                     background-color: hsl(0, 0%, 92%);
                 }
                 
-                #reset-option:hover{
+                #reset-option:hover:not(:disabled){
                     background-color: hsl(39, 100%, 55%);
                 }
     
@@ -1329,7 +1340,7 @@
                 .user-details{
                     width: 100%;
 
-                    a{
+                    button{
                         padding: 15px 12px;
                         font-size: min(20px, 5vw);
                     }
@@ -1359,6 +1370,8 @@
             top: 50%; 
             left: 50%;
             transform: translate(-50%, -50%);
+            /* Labels and hints make some popups taller; scroll inside instead of spilling out on short screens. */
+            overflow-y: auto;
             background: hsl(0, 0%, 15%);
             padding: 30px;
             border: 2px solid tomato;
@@ -1423,6 +1436,58 @@
                 font-weight: bold; 
                 display: none;
             }
+
+            /* A label above each input, so you still know what a box is for while typing in it. */
+            .field{
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                row-gap: 6px;
+                width: 300px;
+                max-width: 100%;
+
+                /* Every input fills its field, so they all line up whatever the label length. */
+                input{
+                    width: 100%;
+                }
+            }
+
+            label{
+                font-size: 15px;
+                color: hsla(0, 0%, 100%, 0.85);
+            }
+
+            /* Small note under an input, e.g. the password rule. */
+            .field-hint{
+                font-size: 14px;
+                color: hsla(0, 0%, 100%, 0.6);
+                min-height: 1.2em;
+            }
+
+            .field-hint.ok{
+                color: hsl(138, 76%, 70%);
+            }
+
+            .field-hint.bad{
+                color: hsl(0, 100%, 75%);
+            }
+
+            /* "Register" / "Log in" switches: buttons that look like links (overrides the popup button style above). */
+            .link-btn{
+                display: inline;
+                width: auto;
+                padding: 0;
+                border: none;
+                background: none;
+                font: inherit;
+                color: hsl(138, 76%, 80%);
+                text-decoration: underline;
+            }
+
+            .link-btn:hover{
+                background: none;
+                color: white;
+            }
         }
 
         .pfp-grid{
@@ -1476,15 +1541,6 @@
                 font-size: 14px;
                 margin-top: 10px;
             }
-
-            a{
-                color:hsl(138, 76%, 80%)
-            }
-        }
-
-        /* Same light green for the "Log in" link in the register popup. */
-        #content-register p a{
-            color: hsl(138, 76%, 80%);
         }
 
         .close-icon:hover { 

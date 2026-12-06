@@ -28,21 +28,50 @@ async function fetchUserData() {
     }
 }
 
+const MIN_PASSWORD_LENGTH = 8;   // same rule as the server (config/validation.js)
+
+// The option that opened the popup, so the keyboard focus can go back to it when the popup closes.
+let popupOpener = null;
+
+function isPopupOpen() {
+    return document.getElementById('universal-popup').style.display === 'block';
+}
+
 function openSettings(sectionId) {
+    // Switching between popups (Log in <-> Register) keeps the original opener.
+    if (!isPopupOpen()) popupOpener = document.activeElement;
+
     document.getElementById('popup-overlay').style.display = 'block';
     document.getElementById('universal-popup').style.display = 'block';
 
     const allSections = document.querySelectorAll('.popup-content');
     allSections.forEach(div => div.style.display = 'none');
 
-    document.getElementById(sectionId).style.display = 'flex';
+    const section = document.getElementById(sectionId);
+    section.style.display = 'flex';
+
+    // Put the cursor in the first box so the user can type right away.
+    // Skipped on touch screens, where it would pop up the keyboard over the popup.
+    const firstInput = section.querySelector('input');
+    if (firstInput && window.matchMedia('(pointer: fine)').matches) firstInput.focus();
 }
+
+// Escape closes the popup (Enter is handled by each popup being a <form>).
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && isPopupOpen()) closePopup();
+});
 
 function closePopup() {
     document.getElementById('popup-overlay').style.display = 'none';
     document.getElementById('universal-popup').style.display = 'none';
 
+    // Don't leave the focus on a hidden input; give it back to the option that opened the popup.
+    if (document.getElementById('universal-popup').contains(document.activeElement)) document.activeElement.blur();
+    if (popupOpener && document.contains(popupOpener)) popupOpener.focus();
+    popupOpener = null;
+
     document.querySelectorAll('input').forEach(input => input.value = "");
+    updatePasswordHints();
 
     const allMessages = document.querySelectorAll('.popup-msg');
     
@@ -57,6 +86,31 @@ function closePopup() {
         avatarMsg.style.color = 'red';
     }
 }
+
+// Shows the password rule while typing: grey until it's met, then green with a tick.
+function showLengthHint(input, hint) {
+    const ok = input.value.length >= MIN_PASSWORD_LENGTH;
+    hint.textContent = ok ? `✓ At least ${MIN_PASSWORD_LENGTH} characters` : `At least ${MIN_PASSWORD_LENGTH} characters`;
+    hint.classList.toggle('ok', ok);
+}
+
+function updatePasswordHints() {
+    showLengthHint(document.getElementById('reg-pass'), document.getElementById('reg-pass-hint'));
+    showLengthHint(document.getElementById('new-pass-input'), document.getElementById('new-pass-hint'));
+
+    // "Passwords match" only once something has been typed in the confirm box.
+    const newPass = document.getElementById('new-pass-input').value;
+    const confirmPass = document.getElementById('confirm-pass-input').value;
+    const confirmHint = document.getElementById('confirm-pass-hint');
+    const match = newPass === confirmPass;
+    confirmHint.textContent = !confirmPass ? '' : match ? '✓ Passwords match' : "Passwords don't match";
+    confirmHint.classList.toggle('ok', Boolean(confirmPass) && match);
+    confirmHint.classList.toggle('bad', Boolean(confirmPass) && !match);
+}
+
+['reg-pass', 'new-pass-input', 'confirm-pass-input'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updatePasswordHints);
+});
 
 async function sendUpdateToServer(type, value) {
     try {
@@ -123,6 +177,11 @@ async function savePassword() {
 
     if (!currentPass || !newPass) {
         msg.textContent = "Please fill in all fields";
+        msg.style.display = 'block';
+        return;
+    }
+    if (newPass.length < MIN_PASSWORD_LENGTH) {
+        msg.textContent = `New password must be at least ${MIN_PASSWORD_LENGTH} characters`;
         msg.style.display = 'block';
         return;
     }
@@ -285,12 +344,10 @@ async function handleResetProgress() {
     }
 }
 
-// Greys out an option and, when disabled, adds a short note saying why.
+// Disables an option (greyed out by the CSS) and adds a short note saying why.
 function setOptionEnabled(link, enabled) {
     if (!link) return;
-    link.style.color = enabled ? 'black' : 'gray';
-    link.style.pointerEvents = enabled ? 'auto' : 'none';
-    link.style.cursor = enabled ? 'pointer' : 'default';
+    link.disabled = !enabled;   // a disabled button can't be clicked or reached with Tab
 
     let hint = link.querySelector('.option-hint');
     if (!enabled && !hint) {
@@ -379,6 +436,17 @@ async function handleRegister() {
 
     if (!username || !email || !password) {
         msg.textContent = "All fields are required.";
+        msg.style.display = 'block';
+        return;
+    }
+    // Catch the common mistakes here instead of waiting for the server to reject them.
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        msg.textContent = "Please enter a valid email address.";
+        msg.style.display = 'block';
+        return;
+    }
+    if (password.length < MIN_PASSWORD_LENGTH) {
+        msg.textContent = `Password must be at least ${MIN_PASSWORD_LENGTH} characters.`;
         msg.style.display = 'block';
         return;
     }

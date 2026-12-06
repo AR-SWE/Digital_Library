@@ -40,15 +40,16 @@
                     </div>
                 </div>
                 <div class="user-details">
-                    <a href="#" onclick="openSettings('content-username')">Change Username</a>
-                    <a href="#" onclick="openSettings('content-password')" id="change-password-option">Change Password</a>
-                    <a href="#" onclick="openSettings('content-email')" id="update-email-option">Update Email</a>
-                    <a href="#" onclick="openSettings('content-pfp')">Change Profile Picture</a>
-                    <a href="#" onclick="openSettings('content-reset')" id="reset-option">Reset Progress</a>
-                    <a href="#" onclick="openSettings('content-register')" id="register-option" style="display: none;">Register</a>
-                    <a href="#" onclick="openSettings('content-login')" id="login-option">Log in</a>
-                    <a href="#" onclick="openSettings('content-logout')" id="logout-option" style="display: none;">Log out</a>
-                    <a href="#" onclick="openSettings('content-delete')" id="delete-account-option">Delete Account</a>
+                    <!-- Buttons, not <a href="#">: they open a popup instead of going somewhere, so the page doesn't jump to the top. -->
+                    <button type="button" onclick="openSettings('content-username')">Change Username</button>
+                    <button type="button" onclick="openSettings('content-password')" id="change-password-option">Change Password</button>
+                    <button type="button" onclick="openSettings('content-email')" id="update-email-option">Update Email</button>
+                    <button type="button" onclick="openSettings('content-pfp')">Change Profile Picture</button>
+                    <button type="button" onclick="openSettings('content-reset')" id="reset-option">Reset Progress</button>
+                    <button type="button" onclick="openSettings('content-register')" id="register-option" style="display: none;">Register</button>
+                    <button type="button" onclick="openSettings('content-login')" id="login-option">Log in</button>
+                    <button type="button" onclick="openSettings('content-logout')" id="logout-option" style="display: none;">Log out</button>
+                    <button type="button" onclick="openSettings('content-delete')" id="delete-account-option">Delete Account</button>
                 </div>
             </div>
         </section>
@@ -59,30 +60,51 @@
                 
                 <span class="close-icon" onclick="closePopup()">✖</span>
 
-                <div id="content-username" class="popup-content">
+                <!-- Each popup with inputs is a <form>, so pressing Enter submits it and password managers recognise it.
+                     novalidate: the JS checks show our own messages instead of the browser's bubbles. -->
+                <form id="content-username" class="popup-content" novalidate onsubmit="event.preventDefault(); saveUsername()">
                     <h3>Change Your Username</h3>
-                    <p>Enter your new username</p>
-                    <input type="text" id="new-username-input" placeholder="New Username">
+                    <div class="field">
+                        <label for="new-username-input">New username</label>
+                        <input type="text" id="new-username-input" placeholder="e.g. jane_doe" autocomplete="username">
+                    </div>
                     <p id="username-msg" class="popup-msg"></p>
-                    <button onclick="saveUsername()">Save Name</button>
-                </div>
+                    <button type="submit">Save Name</button>
+                </form>
 
-                <div id="content-password" class="popup-content">
+                <form id="content-password" class="popup-content" novalidate onsubmit="event.preventDefault(); savePassword()">
                     <h3>Change Password</h3>
-                    <input type="password" id="current-pass-input" placeholder="Current Password">
-                    <input type="password" id="new-pass-input" placeholder="New Password">
-                    <input type="password" id="confirm-pass-input" placeholder="Confirm New Password">
+                    <div class="field">
+                        <label for="current-pass-input">Current password</label>
+                        <input type="password" id="current-pass-input" autocomplete="current-password">
+                    </div>
+                    <div class="field">
+                        <label for="new-pass-input">New password</label>
+                        <input type="password" id="new-pass-input" autocomplete="new-password" aria-describedby="new-pass-hint">
+                        <p id="new-pass-hint" class="field-hint">At least 8 characters</p>
+                    </div>
+                    <div class="field">
+                        <label for="confirm-pass-input">Confirm new password</label>
+                        <input type="password" id="confirm-pass-input" autocomplete="new-password" aria-describedby="confirm-pass-hint">
+                        <p id="confirm-pass-hint" class="field-hint"></p>
+                    </div>
                     <p id="password-msg"  class="popup-msg"></p>
-                    <button onclick="savePassword()">Update Password</button>
-                </div>
+                    <button type="submit">Update Password</button>
+                </form>
 
-                <div id="content-email" class="popup-content">
+                <form id="content-email" class="popup-content" novalidate onsubmit="event.preventDefault(); saveEmail()">
                     <h3>Update Email</h3>
-                    <input type="email" id="current-email-input" placeholder="Current Email Address"> 
-                    <input type="email" id="new-email-input" placeholder="New Email Address">
+                    <div class="field">
+                        <label for="current-email-input">Current email</label>
+                        <input type="email" id="current-email-input" placeholder="name@example.com" autocomplete="email">
+                    </div>
+                    <div class="field">
+                        <label for="new-email-input">New email</label>
+                        <input type="email" id="new-email-input" placeholder="name@example.com" autocomplete="email">
+                    </div>
                     <p id="email-msg" class="popup-msg"></p>
-                    <button type="button" onclick="saveEmail()">Update Email</button>
-                </div>
+                    <button type="submit">Update Email</button>
+                </form>
 
                 <div id="content-pfp" class="popup-content">
                     <h3>Select Identity</h3>
@@ -99,37 +121,56 @@
                     <button id="save-avatar-btn" onclick="saveAvatar()">Confirm Selection</button>
                 </div>
 
-                <div id="content-reset" class="popup-content">
+                <form id="content-reset" class="popup-content" novalidate onsubmit="event.preventDefault(); handleResetProgress()">
                     <h3>Danger Zone</h3>
                     <p>Are you sure?</p>
                     <p><strong>This will wipe all XP, Levels, and Badges forever.</strong></p>
-                    
-                    <input type="password" id="resetPassword" placeholder="Enter your password to confirm" style="margin-bottom: 15px; padding: 8px; width: 80%;">
-                    
-                    <button id="confirmResetBtn" onclick="handleResetProgress()">Confirm Reset</button>
-                    
+
+                    <div class="field">
+                        <label for="resetPassword">Your password</label>
+                        <input type="password" id="resetPassword" autocomplete="current-password">
+                    </div>
+
+                    <button type="submit" id="confirmResetBtn">Confirm Reset</button>
+
                     <p id="reset-msg" class="popup-msg"></p>
-                </div>
+                </form>
 
-                <div id="content-login" class="popup-content">
+                <form id="content-login" class="popup-content" novalidate onsubmit="event.preventDefault(); handleLogin()">
                     <h3>User Login</h3>
-                    <input type="text" id="login-input" placeholder="Username or Email">
-                    <input type="password" id="login-pass" placeholder="Password">
-                    <button onclick="handleLogin()">Log In</button>
+                    <div class="field">
+                        <label for="login-input">Username or email</label>
+                        <input type="text" id="login-input" autocomplete="username">
+                    </div>
+                    <div class="field">
+                        <label for="login-pass">Password</label>
+                        <input type="password" id="login-pass" autocomplete="current-password">
+                    </div>
+                    <button type="submit">Log In</button>
                     <p id="login-msg" class="popup-msg"></p>
-                    <p>No account? <a href="#" onclick="openSettings('content-register')">Register</a></p>
-                </div>
+                    <p>No account? <button type="button" class="link-btn" onclick="openSettings('content-register')">Register</button></p>
+                </form>
 
-                <div id="content-register" class="popup-content">
+                <form id="content-register" class="popup-content" novalidate onsubmit="event.preventDefault(); handleRegister()">
                     <h3>New User</h3>
                     <p class="register-note">Your current XP and levels will be kept.</p>
-                    <input type="text" id="reg-user" placeholder="Username">
-                    <input type="text" id="reg-email" placeholder="Email">
-                    <input type="password" id="reg-pass" placeholder="Password">
-                    <button onclick="handleRegister()">Register</button>
+                    <div class="field">
+                        <label for="reg-user">Username</label>
+                        <input type="text" id="reg-user" placeholder="e.g. jane_doe" autocomplete="username">
+                    </div>
+                    <div class="field">
+                        <label for="reg-email">Email</label>
+                        <input type="email" id="reg-email" placeholder="name@example.com" autocomplete="email">
+                    </div>
+                    <div class="field">
+                        <label for="reg-pass">Password</label>
+                        <input type="password" id="reg-pass" autocomplete="new-password" aria-describedby="reg-pass-hint">
+                        <p id="reg-pass-hint" class="field-hint">At least 8 characters</p>
+                    </div>
+                    <button type="submit">Register</button>
                     <p id="register-msg" class="popup-msg"></p>
-                    <p>Already have an account? <a href="#" onclick="openSettings('content-login')">Log in</a></p>
-                </div>
+                    <p>Already have an account? <button type="button" class="link-btn" onclick="openSettings('content-login')">Log in</button></p>
+                </form>
 
                 <div id="content-logout" class="popup-content">
                     <h3>Log out</h3>
@@ -138,14 +179,17 @@
                     <p id="logout-msg" class="popup-msg"></p>
                 </div>
 
-                <div id="content-delete" class="popup-content">
+                <form id="content-delete" class="popup-content" novalidate onsubmit="event.preventDefault(); deleteAccount()">
                     <h3>⚠️ Delete Account</h3>
                     <p>This action is permanent. Enter your password to confirm.</p>
-                    
-                    <input type="password" id="delete-password" placeholder="Confirm Password">
-                    <button onclick="deleteAccount()">Delete</button>
+
+                    <div class="field">
+                        <label for="delete-password">Your password</label>
+                        <input type="password" id="delete-password" autocomplete="current-password">
+                    </div>
+                    <button type="submit">Delete</button>
                     <p id="delete-account-msg" class="popup-msg"></p>
-                </div>
+                </form>
 
             </div>
         </section>
