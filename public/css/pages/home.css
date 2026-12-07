@@ -2,6 +2,10 @@
     position: relative;
     margin-block-start: calc(-1 * var(--nav-h));
 
+    picture{
+        display: block;
+    }
+
     img{
         position: relative;
         z-index: -2;
@@ -187,5 +191,31 @@
             grid-template-columns: 1fr 1fr;
             gap: var(--space-4) var(--space-3);
         }
+    }
+}
+
+/* Phones and tablets held upright get a portrait background (index.html <picture>). It fills about the same
+   share of the screen as the desktop image does on a 1080p monitor, and is cropped to fit instead of stretched. */
+@media(max-width: calc(1024 / 16 * 1rem)) and (orientation: portrait){
+    .hero-bg img{
+        height: 85vh;
+        height: 85svh;
+        aspect-ratio: auto;
+        object-fit: cover;
+    }
+}
+
+/* Phones get a little more, so the background reaches closer to the bottom of the screen. */
+@media(max-width: calc(705 / 16 * 1rem)) and (orientation: portrait){
+    .hero-bg img{
+        height: 95vh;
+        height: 95svh;
+    }
+}
+
+/* The hero title is a little larger on phones than the standard h2 size. */
+@media(max-width: calc(705 / 16 * 1rem)){
+    .hero-bg h2{
+        font-size: 26px;
     }
 }
