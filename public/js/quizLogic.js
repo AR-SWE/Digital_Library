@@ -102,17 +102,17 @@ function loadQuestion() {
     const nextBtn = document.getElementById('next-btn');
     nextBtn.textContent = isLast ? 'Finish' : 'Next Step';
     nextBtn.onclick = nextQuestion;
-    nextBtn.style.display = userAnswers[currentIndex] === undefined ? 'none' : 'inline-block';
+    nextBtn.hidden = userAnswers[currentIndex] === undefined;
 
     const backBtn = document.getElementById('back-btn');
     backBtn.onclick = previousQuestion;
-    backBtn.style.display = currentIndex > 0 ? 'inline-block' : 'none';
+    backBtn.hidden = currentIndex === 0;
 }
 
 function checkAnswer(selectedIndex, clickedBtn) {
     userAnswers[currentIndex] = selectedIndex;
     highlightChoice(clickedBtn);
-    document.getElementById('next-btn').style.display = 'inline-block';
+    document.getElementById('next-btn').hidden = false;
 }
 
 function highlightChoice(chosenBtn) {
@@ -189,7 +189,7 @@ async function saveProgress() {
             if (passed && data.nextLevel) {
                 const nextLevelBtn = document.getElementById('next-level-btn');
                 nextLevelBtn.href = `/quest?subject=${encodeURIComponent(subject)}&level=${data.nextLevel}`;
-                nextLevelBtn.style.display = 'inline-block';
+                nextLevelBtn.hidden = false;
             } else if (passed) {
                 const subjectName = subject.charAt(0).toUpperCase() + subject.slice(1);
                 msg.textContent += `\nYou've finished every level in ${subjectName}!`;
@@ -206,5 +206,7 @@ async function saveProgress() {
         document.getElementById('result-message').textContent = "Could not save progress. Please check your internet connection.";
     }
 }
+
+document.getElementById('retry-level-btn').addEventListener('click', () => location.reload());
 
 init();

@@ -15,7 +15,7 @@
 
     <nav>
         <section class="nav-container learning-nav">
-            <a href="/" class="nav-logo-link"><img src="/img/Library-logo.png" alt="Digital Library home" class="logo-placeholder"></a>
+            <a href="/" class="nav-logo-link"><img src="/img/Library-logo.webp" alt="Digital Library home" class="logo-placeholder"></a>
 
             <h1>Digital Library</h1>
 
@@ -40,26 +40,26 @@
                     </div>
                 </div>
                 <div class="user-details">
-                    <button type="button" onclick="openSettings('content-username')">Change Username</button>
-                    <button type="button" onclick="openSettings('content-password')" id="change-password-option">Change Password</button>
-                    <button type="button" onclick="openSettings('content-email')" id="update-email-option">Update Email</button>
-                    <button type="button" onclick="openSettings('content-pfp')">Change Profile Picture</button>
-                    <button type="button" onclick="openSettings('content-reset')" id="reset-option">Reset Progress</button>
-                    <button type="button" onclick="openSettings('content-register')" id="register-option" style="display: none;">Register</button>
-                    <button type="button" onclick="openSettings('content-login')" id="login-option">Log in</button>
-                    <button type="button" onclick="openSettings('content-logout')" id="logout-option" style="display: none;">Log out</button>
-                    <button type="button" onclick="openSettings('content-delete')" id="delete-account-option">Delete Account</button>
+                    <button type="button" data-open="content-username">Change Username</button>
+                    <button type="button" data-open="content-password" id="change-password-option">Change Password</button>
+                    <button type="button" data-open="content-email" id="update-email-option">Update Email</button>
+                    <button type="button" data-open="content-pfp">Change Profile Picture</button>
+                    <button type="button" data-open="content-reset" id="reset-option">Reset Progress</button>
+                    <button type="button" data-open="content-register" id="register-option">Register</button>
+                    <button type="button" data-open="content-login" id="login-option">Log in</button>
+                    <button type="button" data-open="content-logout" id="logout-option">Log out</button>
+                    <button type="button" data-open="content-delete" id="delete-account-option">Delete Account</button>
                 </div>
             </div>
         </section>
         <section class="Wrapper user-settings">
-            <div id="popup-overlay" class="popup-overlay" onclick="closePopup()"></div>
+            <div id="popup-overlay" class="popup-overlay" data-close></div>
 
             <div id="universal-popup" class="popup-window" role="dialog" aria-modal="true">
                 
-                <button type="button" class="close-icon" onclick="closePopup()" aria-label="Close" title="Close">✖</button>
+                <button type="button" class="close-icon" data-close aria-label="Close" title="Close">✖</button>
 
-                <form id="content-username" class="popup-content" novalidate onsubmit="event.preventDefault(); saveUsername()">
+                <form id="content-username" class="popup-content" novalidate>
                     <h3>Change Your Username</h3>
                     <div class="field">
                         <label for="new-username-input">New username</label>
@@ -69,7 +69,7 @@
                     <button type="submit">Save Name</button>
                 </form>
 
-                <form id="content-password" class="popup-content" novalidate onsubmit="event.preventDefault(); savePassword()">
+                <form id="content-password" class="popup-content" novalidate>
                     <h3>Change Password</h3>
                     <div class="field">
                         <label for="current-pass-input">Current password</label>
@@ -78,7 +78,7 @@
                     <div class="field">
                         <label for="new-pass-input">New password</label>
                         <input type="password" id="new-pass-input" autocomplete="new-password" aria-describedby="new-pass-hint">
-                        <p id="new-pass-hint" class="field-hint">At least 8 characters</p>
+                        <p id="new-pass-hint" class="field-hint">15 to 64 characters</p>
                     </div>
                     <div class="field">
                         <label for="confirm-pass-input">Confirm new password</label>
@@ -89,7 +89,7 @@
                     <button type="submit">Update Password</button>
                 </form>
 
-                <form id="content-email" class="popup-content" novalidate onsubmit="event.preventDefault(); saveEmail()">
+                <form id="content-email" class="popup-content" novalidate>
                     <h3>Update Email</h3>
                     <div class="field">
                         <label for="current-email-input">Current email</label>
@@ -107,18 +107,18 @@
                     <h3>Select Identity</h3>
                     <p>Choose your avatar:</p>
                     <div class="pfp-grid">
-                        <button type="button" class="pfp-option" onclick="selectAvatar(this)" aria-pressed="false"><img src="/img/Profile Pictures/user-pfp-1.jpg" alt="Raccoon in a hoodie and sunglasses"></button>
-                        <button type="button" class="pfp-option" onclick="selectAvatar(this)" aria-pressed="false"><img src="/img/Profile Pictures/user-pfp-3.png" alt="Angry red bird"></button>
-                        <button type="button" class="pfp-option" onclick="selectAvatar(this)" aria-pressed="false"><img src="/img/Profile Pictures/user-pfp-5.png" alt="Orange windmills"></button>
-                        <button type="button" class="pfp-option" onclick="selectAvatar(this)" aria-pressed="false"><img src="/img/Profile Pictures/user-pfp-6.png" alt="Open book with an apple"></button>
-                        <button type="button" class="pfp-option" onclick="selectAvatar(this)" aria-pressed="false"><img src="/img/Profile Pictures/user-pfp-7.png" alt="Sunset over mountains"></button>
-                        <button type="button" class="pfp-option" onclick="selectAvatar(this)" aria-pressed="false"><img src="/img/Profile Pictures/user-pfp-8.png" alt="Retro TV"></button>
+                        <button type="button" class="pfp-option" aria-pressed="false"><img src="/img/Profile Pictures/user-pfp-1.webp" alt="Raccoon in a hoodie and sunglasses"></button>
+                        <button type="button" class="pfp-option" aria-pressed="false"><img src="/img/Profile Pictures/user-pfp-3.webp" alt="Owl with glasses sitting on books"></button>
+                        <button type="button" class="pfp-option" aria-pressed="false"><img src="/img/Profile Pictures/user-pfp-5.webp" alt="Orange windmills"></button>
+                        <button type="button" class="pfp-option" aria-pressed="false"><img src="/img/Profile Pictures/user-pfp-6.webp" alt="Open book with an apple"></button>
+                        <button type="button" class="pfp-option" aria-pressed="false"><img src="/img/Profile Pictures/user-pfp-7.webp" alt="Sunset over mountains"></button>
+                        <button type="button" class="pfp-option" aria-pressed="false"><img src="/img/Profile Pictures/user-pfp-8.webp" alt="Retro TV"></button>
                     </div>
                     <p id="avatar-msg" role="status">Avatar Message</p>
-                    <button id="save-avatar-btn" onclick="saveAvatar()">Confirm Selection</button>
+                    <button type="button" id="save-avatar-btn">Confirm Selection</button>
                 </div>
 
-                <form id="content-reset" class="popup-content" novalidate onsubmit="event.preventDefault(); handleResetProgress()">
+                <form id="content-reset" class="popup-content" novalidate>
                     <h3>Danger Zone</h3>
                     <p>Are you sure?</p>
                     <p><strong>This will wipe all XP, Levels, and Badges forever.</strong></p>
@@ -133,7 +133,7 @@
                     <p id="reset-msg" class="popup-msg" role="status"></p>
                 </form>
 
-                <form id="content-login" class="popup-content" novalidate onsubmit="event.preventDefault(); handleLogin()">
+                <form id="content-login" class="popup-content" novalidate>
                     <h3>User Login</h3>
                     <div class="field">
                         <label for="login-input">Username or email</label>
@@ -145,10 +145,10 @@
                     </div>
                     <button type="submit">Log In</button>
                     <p id="login-msg" class="popup-msg" role="status"></p>
-                    <p>No account? <button type="button" class="link-btn" onclick="openSettings('content-register')">Register</button></p>
+                    <p>No account? <button type="button" class="link-btn" data-open="content-register">Register</button></p>
                 </form>
 
-                <form id="content-register" class="popup-content" novalidate onsubmit="event.preventDefault(); handleRegister()">
+                <form id="content-register" class="popup-content" novalidate>
                     <h3>New User</h3>
                     <p class="register-note">Your current XP and levels will be kept.</p>
                     <div class="field">
@@ -162,21 +162,21 @@
                     <div class="field">
                         <label for="reg-pass">Password</label>
                         <input type="password" id="reg-pass" autocomplete="new-password" aria-describedby="reg-pass-hint">
-                        <p id="reg-pass-hint" class="field-hint">At least 8 characters</p>
+                        <p id="reg-pass-hint" class="field-hint">15 to 64 characters</p>
                     </div>
                     <button type="submit">Register</button>
                     <p id="register-msg" class="popup-msg" role="status"></p>
-                    <p>Already have an account? <button type="button" class="link-btn" onclick="openSettings('content-login')">Log in</button></p>
+                    <p>Already have an account? <button type="button" class="link-btn" data-open="content-login">Log in</button></p>
                 </form>
 
                 <div id="content-logout" class="popup-content">
                     <h3>Log out</h3>
                     <p>Do you want to log out?</p>
-                    <button onclick="handleLogout()">Log out</button>
+                    <button type="button" id="confirm-logout-btn">Log out</button>
                     <p id="logout-msg" class="popup-msg" role="status"></p>
                 </div>
 
-                <form id="content-delete" class="popup-content" novalidate onsubmit="event.preventDefault(); deleteAccount()">
+                <form id="content-delete" class="popup-content" novalidate>
                     <h3>⚠️ Delete Account</h3>
                     <p>This action is permanent. Enter your password to confirm.</p>
 

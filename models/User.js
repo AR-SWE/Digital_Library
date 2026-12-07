@@ -5,7 +5,7 @@ const userSchema = new Schema({
     username: { type: String, required: true, unique: true },
     password: { type: String, required: true },
     email:    { type: String, required: true, unique: true },
-    picture:  { type: String, default: '/img/Profile Pictures/user-pfp-7.png' },
+    picture:  { type: String, default: '/img/Profile Pictures/user-pfp-7.webp' },
 
     level: { type: Number, default: 0 },
     xp: { type: Number, default: 0 },
@@ -23,6 +23,13 @@ const userSchema = new Schema({
     },
 
     achievements: { type: [String], default: [] },
+
+    // AI quiz bonus XP earned on aiBonusDay (UTC date, "YYYY-MM-DD"), capped per day in aiController.
+    aiBonusDay: { type: String, default: null },
+    aiBonusToday: { type: Number, default: 0 },
+
+    // Raised on every password change; sessions carrying an older number are logged out.
+    sessionVersion: { type: Number, default: 0 },
 
     isGuest: { type: Boolean, default: false },
     expireAt: { type: Date, default: undefined } 

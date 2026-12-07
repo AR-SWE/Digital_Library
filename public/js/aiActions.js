@@ -159,9 +159,13 @@ document.addEventListener('DOMContentLoaded', () => {
             ui.result.score.classList.add('fade-in');
             ui.result.header.textContent = passed ? "MISSION ACCOMPLISHED" : "MISSION FAILED";
             ui.result.header.style.color = passed ? "hsl(120, 100%, 50%)" : "hsl(0, 100%, 50%)";
-            ui.result.msg.innerHTML = passed 
-                ? `Congrats! You passed \n<span id="xp-status">+${data.xp} Bonus XP</span>` 
-                : `Score: ${data.score}. Try Again!.`;
+            if (!passed) {
+                ui.result.msg.textContent = `Score: ${data.score}. Try again!`;
+            } else if (data.dailyCapReached) {
+                ui.result.msg.textContent = "Congrats! You passed.\nYou've reached today's bonus XP limit. Come back tomorrow for more.";
+            } else {
+                ui.result.msg.innerHTML = `Congrats! You passed \n<span id="xp-status">+${Number(data.xp)} Bonus XP</span>`;
+            }
                 
         } catch (err) {
             console.error(err);

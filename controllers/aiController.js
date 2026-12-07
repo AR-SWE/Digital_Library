@@ -1,11 +1,15 @@
 const User = require('../models/User'); 
 const voiceData = require('../data/voiceData'); 
 const crypto = require('crypto');
+const logger = require('../config/logger');
+
+const AI_BONUS_XP = 5;
+const AI_DAILY_BONUS_CAP = 25;  // 5 passed quizzes a day; after that the quiz still works, without XP
 
 const questionBank = [];
 Object.keys(voiceData).forEach(category => {
     voiceData[category].forEach((questionText, index) => {
-        const uniqueId = crypto.createHash('md5').update(questionText).digest('hex').substring(0, 8);
+        const uniqueId = crypto.createHash('sha256').update(questionText).digest('hex').substring(0, 8);
 
         questionBank.push({
             id: uniqueId, 
@@ -63,20 +67,33 @@ const gradeQuiz = async (req, res) => {
         }
 
         const passed = score >= 3;
-        const bonusEarned = passed ? 5 : 0;
+        let bonusEarned = 0;
+        let dailyCapReached = false;
 
         if (req.user && passed) {
             const currentUser = await User.findById(req.user._id);
             if (currentUser) {
-                currentUser.bonusXP = (currentUser.bonusXP || 0) + 5;
-                await currentUser.save();
+                const today = new Date().toISOString().slice(0, 10);
+                if (currentUser.aiBonusDay !== today) {
+                    currentUser.aiBonusDay = today;
+                    currentUser.aiBonusToday = 0;
+                }
+
+                if (currentUser.aiBonusToday + AI_BONUS_XP <= AI_DAILY_BONUS_CAP) {
+                    bonusEarned = AI_BONUS_XP;
+                    currentUser.aiBonusToday += AI_BONUS_XP;
+                    currentUser.bonusXP = (currentUser.bonusXP || 0) + AI_BONUS_XP;
+                    await currentUser.save();
+                } else {
+                    dailyCapReached = true;
+                }
             }
         }
 
-        res.json({ score, passed, xp: bonusEarned });
+        res.json({ score, passed, xp: bonusEarned, dailyCapReached });
 
     } catch (err) {
-        console.error(err);
+        logger.error('ai_grading_error', err, { userId: req.user?._id });
         res.status(500).json({ error: "Validation Failed" });
     }
 };

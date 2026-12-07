@@ -1,9 +1,11 @@
-const bcrypt = require('bcrypt');
 const User = require('../models/User');
+const logger = require('../config/logger');
 const {
-    isFilledString, isValidUsername, isValidEmail, isValidPassword,
+    isFilledString, isValidUsername, isValidEmail, getPasswordError,
     normalizeEmail, CASE_INSENSITIVE, toAllowedPicture
 } = require('../config/validation');
+const { hashPassword, verifyPassword, isBreachedPassword, BREACHED_PASSWORD_MESSAGE } = require('../config/passwords');
+const { startUserSession } = require('../config/session');
 
 const isTakenByOther = (field, value, userId) =>
     User.exists({ [field]: value, _id: { $ne: userId } }).collation(CASE_INSENSITIVE);
@@ -31,6 +33,7 @@ const updateUser = async (req, res) => {
     try {
         const { type, value } = req.body;
         const user = req.user;
+        let passwordChanged = false;
 
         if (!user) {
             return res.status(401).json({ error: "Session expired. Please refresh the page." });
@@ -55,17 +58,22 @@ const updateUser = async (req, res) => {
                 if (!isFilledString(currentPass) || !isFilledString(newPass)) {
                     return res.status(400).json({ error: "Please fill in all fields." });
                 }
-                if (!isValidPassword(newPass)) {
-                    return res.status(400).json({ error: "New password must be 8-72 characters long." });
+                const passwordError = getPasswordError(newPass);
+                if (passwordError) {
+                    return res.status(400).json({ error: passwordError });
                 }
-                const isMatch = await bcrypt.compare(currentPass, user.password);
-                
-                if (!isMatch) {
+                if (!await verifyPassword(user, currentPass)) {
+                    logger.warn('password_change_failed', { userId: user._id, ip: req.ip });
                     return res.status(401).json({ error: "Incorrect current password." });
                 }
-                
-                const salt = await bcrypt.genSalt(10);
-                user.password = await bcrypt.hash(newPass, salt);
+                if (await isBreachedPassword(newPass)) {
+                    return res.status(400).json({ error: BREACHED_PASSWORD_MESSAGE });
+                }
+
+                user.password = await hashPassword(newPass);
+                // Bumping the version ends every other session for this account (see autoLogin).
+                user.sessionVersion = (user.sessionVersion || 0) + 1;
+                passwordChanged = true;
                 break;
 
             case 'email':
@@ -100,6 +108,13 @@ const updateUser = async (req, res) => {
         }
 
         await user.save();
+
+        if (passwordChanged) {
+            // This device stays logged in, but on a fresh session ID carrying the new version.
+            await startUserSession(req, user);
+            logger.info('password_changed', { userId: user._id });
+        }
+
         res.json({ success: true, message: "Profile updated successfully!" });
 
     } catch (err) {
@@ -107,7 +122,7 @@ const updateUser = async (req, res) => {
             const field = Object.keys(err.keyPattern)[0]; 
             return res.status(400).json({ error: `That ${field} is already taken.` });
         }
-        console.error("Profile Update Error:", err);
+        logger.error('profile_update_error', err, { userId: req.user?._id });
         res.status(500).json({ error: "Server Error: Could not save." });
     }
 }
@@ -126,9 +141,10 @@ const resetProgress = async (req, res) => {
 
         const user = req.user;
 
-        const isMatch = await bcrypt.compare(password, user.password);
+        const isMatch = await verifyPassword(user, password);
 
         if (!isMatch) {
+            logger.warn('reset_password_failed', { userId: user._id, ip: req.ip });
             return res.status(401).json({ message: "Incorrect password" });
         }
 
@@ -146,7 +162,7 @@ const resetProgress = async (req, res) => {
         res.json({ message: "Progress reset successfully" });
 
     } catch (err) {
-        console.error(err);
+        logger.error('reset_progress_error', err, { userId: req.user?._id });
         res.status(500).json({ message: "Server error" });
     }
 };

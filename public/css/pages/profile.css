@@ -467,3 +467,8 @@
         padding: var(--space-6) var(--space-4) var(--space-5);
     }
 }
+
+/* Shown by profileActions.js once the login status is known. */
+#register-option, #logout-option{
+    display: none;
+}

@@ -14,7 +14,7 @@
 
     <nav>
         <section class="nav-container learning-nav">
-            <a href="/" class="nav-logo-link"><img src="/img/Library-logo.png" alt="Digital Library home" class="logo-placeholder"></a>
+            <a href="/" class="nav-logo-link"><img src="/img/Library-logo.webp" alt="Digital Library home" class="logo-placeholder"></a>
 
             <h1>Digital Library</h1>
 
@@ -46,8 +46,8 @@
                     
                </div>
                <div class="action-links">
-                   <button id="back-btn" style="display: none;">Back</button>
-                   <button id="next-btn" style="display: none;">Next Step</button>
+                   <button type="button" id="back-btn" hidden>Back</button>
+                   <button type="button" id="next-btn" hidden>Next Step</button>
                </div>
             </div>
        </section>
@@ -57,8 +57,8 @@
                 <h3 id="score-line">You Scored <span id="final-score"></span></h3>
                 <p id="result-message"></p>
                 <div class="final-choices">
-                    <a id="next-level-btn" href="/learning" style="display: none;">Next Level →</a>
-                    <button onclick="location.reload()">Retry Level</button>
+                    <a id="next-level-btn" href="/learning" hidden>Next Level →</a>
+                    <button type="button" id="retry-level-btn">Retry Level</button>
                     <a href="/learning">All Levels</a>
                 </div>
             </div>

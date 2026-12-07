@@ -1,8 +1,10 @@
 const path = require('path');
 const gameData = require('../data/quizData');
+const logger = require('../config/logger');
 
 const getUnlockedLevel = (user, subject, level) => {
-    if (!user || !Object.hasOwn(gameData, subject)) return null;
+    // typeof checks stop ?subject=a&subject=b (an array) from reaching the lookup.
+    if (!user || typeof subject !== 'string' || !Object.hasOwn(gameData, subject)) return null;
 
     const levelNum = Number(level);
     if (!Number.isInteger(levelNum) || !gameData[subject][levelNum]) return null;
@@ -20,7 +22,7 @@ const getQuest = async (req, res) => {
         res.sendFile(path.join(__dirname, '..', 'views', 'quest.html'));
 
     } catch (err) {
-        console.error("Quest Controller Error:", err);
+        logger.error('quest_page_error', err);
         res.redirect('/learning');
     }
 };
@@ -116,7 +118,7 @@ const completeLevel = async (req, res) => {
         });
 
     } catch (err) {
-        console.error("Grading Error:", err);
+        logger.error('quest_grading_error', err, { userId: req.user?._id });
         res.status(500).json({ success: false, message: "Server Error" });
     }
 };

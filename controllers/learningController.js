@@ -1,3 +1,6 @@
+const logger = require('../config/logger');
+const { toAllowedPicture } = require('../config/validation');
+
 const getStats = async (req, res) => {
     try {
         const user = req.user;
@@ -8,7 +11,7 @@ const getStats = async (req, res) => {
 
         res.json({
             username: user.username,
-            picture: user.picture,
+            picture: toAllowedPicture(user.picture) || '/img/default-avatar.webp',
             level: user.level,
             xp: user.xp,
             streak: user.streak,
@@ -17,7 +20,7 @@ const getStats = async (req, res) => {
         });
 
     } catch (err) {
-        console.error("Stats Error:", err);
+        logger.error('learning_stats_error', err);
         res.status(500).json({ message: "Server Error" });
     }
 };

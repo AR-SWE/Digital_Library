@@ -1,18 +1,11 @@
-const bcrypt = require('bcrypt');
 const User = require('../models/User');
+const logger = require('../config/logger');
 const {
-    isFilledString, isValidUsername, isValidEmail, isValidPassword,
+    isFilledString, isValidUsername, isValidEmail, getPasswordError,
     normalizeEmail, CASE_INSENSITIVE, toAllowedPicture
 } = require('../config/validation');
-
-// Gives the user a brand-new session ID at login, so a session ID known before logging in becomes useless.
-const startUserSession = (req, userId) => new Promise((resolve, reject) => {
-    req.session.regenerate(err => {
-        if (err) return reject(err);
-        req.session.userId = userId;
-        req.session.save(saveErr => saveErr ? reject(saveErr) : resolve());
-    });
-});
+const { hashPassword, verifyPassword, isBreachedPassword, BREACHED_PASSWORD_MESSAGE } = require('../config/passwords');
+const { startUserSession, clearSessionCookie } = require('../config/session');
 
 const register = async (req, res) => {
     try {
@@ -27,8 +20,9 @@ const register = async (req, res) => {
         if (!isValidEmail(email)) {
             return res.status(400).json({ message: "Please enter a valid email address." });
         }
-        if (!isValidPassword(reqPassword)) {
-            return res.status(400).json({ message: "Password must be 8-72 characters long." });
+        const passwordError = getPasswordError(reqPassword);
+        if (passwordError) {
+            return res.status(400).json({ message: passwordError });
         }
 
         const reqUsername = username.trim();
@@ -42,8 +36,11 @@ const register = async (req, res) => {
             return res.status(400).json({ message: "Username or Email already taken" });
         }
 
-        const salt = await bcrypt.genSalt(10);
-        const hashedPassword = await bcrypt.hash(reqPassword, salt);
+        if (await isBreachedPassword(reqPassword)) {
+            return res.status(400).json({ message: BREACHED_PASSWORD_MESSAGE });
+        }
+
+        const hashedPassword = await hashPassword(reqPassword);
 
         if (req.user && req.user.isGuest) {
             
@@ -61,7 +58,8 @@ const register = async (req, res) => {
             currentUser.expireAt = undefined; 
 
             await currentUser.save();
-            await startUserSession(req, currentUser._id);
+            await startUserSession(req, currentUser);
+            logger.info('guest_registered', { userId: currentUser._id });
 
             res.status(200).json({ message: "Account saved! Your XP and Level have been kept." });
 
@@ -74,7 +72,8 @@ const register = async (req, res) => {
             });
 
             await newUser.save();
-            await startUserSession(req, newUser._id);
+            await startUserSession(req, newUser);
+            logger.info('user_registered', { userId: newUser._id });
 
             res.status(201).json({ message: "User registered successfully" });
         }
@@ -83,7 +82,7 @@ const register = async (req, res) => {
         if (err.code === 11000) {
             return res.status(400).json({ message: "Username or Email already taken" });
         }
-        console.error(err);
+        logger.error('register_failed', err);
         res.status(500).json({ message: "Server error" });
     }
 };
@@ -101,30 +100,36 @@ const login = async (req, res) => {
             $or: [{ email: identifier }, { username: identifier }]
         }).collation(CASE_INSENSITIVE);
 
-        // Same message either way, so the login form can't be used to discover which accounts exist.
-        const isMatch = user && !user.isGuest && await bcrypt.compare(reqPassword, user.password);
+        // Same message and the same bcrypt work either way, so neither the reply nor its timing
+        // shows which accounts exist.
+        const isMatch = await verifyPassword(user, reqPassword);
 
         if (!isMatch) {
+            logger.warn('login_failed', { ip: req.ip, userId: user?._id });
             return res.status(400).json({ message: "Wrong username/email or password." });
         }
 
-        await startUserSession(req, user._id);
+        await startUserSession(req, user);
+        logger.info('login_succeeded', { userId: user._id, ip: req.ip });
 
         res.json({ message: "Login successful" });
 
     } catch (err) {
-        console.error(err);
+        logger.error('login_error', err);
         res.status(500).json({ message: "Server error" });
     }
 };
 
 const logout = (req, res) => {
+    const userId = req.session.userId;
     req.session.destroy(err => {
         if (err) {
-            return res.status(500).send("Could not log out.");
+            logger.error('logout_failed', err, { userId });
+            return res.status(500).json({ message: "Could not log out." });
         }
-        
-        res.clearCookie('connect.sid');
+
+        clearSessionCookie(res);
+        logger.info('logout', { userId });
         res.json({ message: "Logged out" });
     });
 };
@@ -160,25 +165,27 @@ const deleteAccount = async (req, res) => {
             return res.status(404).json({ message: "User not found" });
         }
 
-        const isMatch = await bcrypt.compare(password, user.password);
+        const isMatch = await verifyPassword(user, password);
         if (!isMatch) {
+            logger.warn('delete_password_failed', { userId, ip: req.ip });
             return res.status(400).json({ message: "Incorrect password" });
         }
 
         await User.findByIdAndDelete(userId);
+        logger.info('account_deleted', { userId });
 
         req.session.destroy(err => {
             if (err) {
-                console.error("Session destroy error:", err);
+                logger.error('session_destroy_failed', err, { userId });
                 return res.status(500).json({ message: "Could not log out" });
             }
-            
-            res.clearCookie('connect.sid');
+
+            clearSessionCookie(res);
             res.json({ message: "Account deleted successfully" });
         });
 
     } catch (err) {
-        console.error(err);
+        logger.error('delete_account_error', err);
         res.status(500).json({ message: "Server error" });
     }
 };

@@ -1,6 +1,39 @@
 document.addEventListener("DOMContentLoaded", () => {
     fetchUserData();
+    bindProfileEvents();
 });
+
+// Events are attached here instead of onclick="" attributes, so the Content-Security-Policy can block all inline script.
+const FORM_HANDLERS = {
+    'content-username': () => saveUsername(),
+    'content-password': () => savePassword(),
+    'content-email': () => saveEmail(),
+    'content-reset': () => handleResetProgress(),
+    'content-login': () => handleLogin(),
+    'content-register': () => handleRegister(),
+    'content-delete': () => deleteAccount()
+};
+
+function bindProfileEvents() {
+    document.addEventListener('click', event => {
+        const opener = event.target.closest('[data-open]');
+        if (opener) return openSettings(opener.dataset.open);
+        if (event.target.closest('[data-close]')) return closePopup();
+
+        const avatar = event.target.closest('.pfp-option');
+        if (avatar) selectAvatar(avatar);
+    });
+
+    Object.entries(FORM_HANDLERS).forEach(([formId, handler]) => {
+        document.getElementById(formId).addEventListener('submit', event => {
+            event.preventDefault();
+            handler();
+        });
+    });
+
+    document.getElementById('save-avatar-btn').addEventListener('click', saveAvatar);
+    document.getElementById('confirm-logout-btn').addEventListener('click', handleLogout);
+}
 
 async function fetchUserData() {
     try {
@@ -28,7 +61,15 @@ async function fetchUserData() {
     }
 }
 
-const MIN_PASSWORD_LENGTH = 8;   // same rule as the server (config/validation.js)
+const MIN_PASSWORD_LENGTH = 15;  // same rule as the server (config/validation.js)
+const MAX_PASSWORD_LENGTH = 64;
+
+function passwordLengthError(password) {
+    if (password.length < MIN_PASSWORD_LENGTH || password.length > MAX_PASSWORD_LENGTH) {
+        return `Password must be ${MIN_PASSWORD_LENGTH} to ${MAX_PASSWORD_LENGTH} characters.`;
+    }
+    return null;
+}
 
 let popupOpener = null;
 
@@ -115,8 +156,10 @@ function closePopup() {
 }
 
 function showLengthHint(input, hint) {
-    const ok = input.value.length >= MIN_PASSWORD_LENGTH;
-    hint.textContent = ok ? `✓ At least ${MIN_PASSWORD_LENGTH} characters` : `At least ${MIN_PASSWORD_LENGTH} characters`;
+    const length = input.value.length;
+    const ok = length >= MIN_PASSWORD_LENGTH && length <= MAX_PASSWORD_LENGTH;
+    const rule = `${MIN_PASSWORD_LENGTH} to ${MAX_PASSWORD_LENGTH} characters`;
+    hint.textContent = ok ? `✓ ${rule}` : length > 0 ? `${rule} (${length} so far)` : rule;
     hint.classList.toggle('ok', ok);
 }
 
@@ -205,8 +248,9 @@ async function savePassword() {
         msg.style.display = 'block';
         return;
     }
-    if (newPass.length < MIN_PASSWORD_LENGTH) {
-        msg.textContent = `New password must be at least ${MIN_PASSWORD_LENGTH} characters`;
+    const lengthError = passwordLengthError(newPass);
+    if (lengthError) {
+        msg.textContent = lengthError;
         msg.style.display = 'block';
         return;
     }
@@ -468,8 +512,9 @@ async function handleRegister() {
         msg.style.display = 'block';
         return;
     }
-    if (password.length < MIN_PASSWORD_LENGTH) {
-        msg.textContent = `Password must be at least ${MIN_PASSWORD_LENGTH} characters.`;
+    const lengthError = passwordLengthError(password);
+    if (lengthError) {
+        msg.textContent = lengthError;
         msg.style.display = 'block';
         return;
     }
@@ -503,7 +548,11 @@ async function handleLogout() {
     const msg = document.getElementById("logout-msg");
 
     try {
-        const res = await fetch('/auth/logout', { method: 'POST' });
+        const res = await fetch('/auth/logout', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: '{}'
+        });
 
         if (!res.ok) throw new Error(`status ${res.status}`);
         window.location.reload();

@@ -36,6 +36,11 @@ a, button{
     outline-offset: 2px;
 }
 
+/* The hidden attribute always wins, even over a display value set elsewhere. */
+[hidden]{
+    display: none !important;
+}
+
 img{
     display: block;
     width: 100%;
