@@ -1,0 +1,54 @@
+/* Loading states shared by the quest and AI pages.
+   .dots-loader  three pulsing dots shown where a value is still on its way (scores)
+   .skeleton     a shimmering bar in place of text while its container has aria-busy="true"
+   .fade-in      a short reveal for a value that has just arrived */
+
+.dots-loader{
+    display: inline-flex;
+    gap: 0.25em;
+    vertical-align: middle;
+
+    span{
+        width: 0.35em;
+        height: 0.35em;
+        border-radius: 50%;
+        background-color: currentColor;
+        animation: dot-pulse 1s infinite ease-in-out;
+    }
+
+    span:nth-child(2){ animation-delay: 0.15s; }
+    span:nth-child(3){ animation-delay: 0.3s; }
+}
+
+@keyframes dot-pulse{
+    0%, 80%, 100%{ opacity: 0.3; transform: scale(0.8); }
+    40%{ opacity: 1; transform: scale(1); }
+}
+
+[aria-busy="true"] .skeleton{
+    color: transparent;
+    user-select: none;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(90deg, hsl(0 0% 100% / 20%) 25%, hsl(0 0% 100% / 45%) 50%, hsl(0 0% 100% / 20%) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.2s infinite linear;
+}
+
+@keyframes shimmer{
+    from{ background-position: 100% 0; }
+    to{ background-position: -100% 0; }
+}
+
+.fade-in{
+    animation: fade-in 0.3s ease-out;
+}
+
+@keyframes fade-in{
+    from{ opacity: 0; transform: translateY(4px); }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .dots-loader span, [aria-busy="true"] .skeleton, .fade-in{
+        animation: none;
+    }
+}

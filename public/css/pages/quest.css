@@ -1,6 +1,4 @@
 .Game-Intro{
-    display: none;
-
     .explanation-container{
         grid-column: 2;
         background-color: hsl(180 100% 30%);
@@ -52,6 +50,17 @@
 
         a:hover, button:hover{
             background-color: hsl(180, 53%, 85%);
+        }
+
+        &[aria-busy="true"] #intro-title{
+            min-width: min(320px, 70%);
+            text-align: center;
+        }
+
+        button:disabled{
+            opacity: 0.5;
+            cursor: not-allowed;
+            background-color: hsl(180, 53%, 90%);
         }
 
     }

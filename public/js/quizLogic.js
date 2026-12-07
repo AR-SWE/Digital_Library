@@ -8,7 +8,9 @@ const resultScene = document.getElementById('result-scene');
 
 let currentQuestions = [];
 let currentIndex = 0;
-let userAnswers = []; 
+let userAnswers = [];
+
+const DOTS_LOADER = '<span class="dots-loader" role="status" aria-label="Loading score"><span></span><span></span><span></span></span>';
 
 async function init() {
 
@@ -23,19 +25,19 @@ async function init() {
 
         document.getElementById('intro-title').textContent = data.mission.title;
         document.getElementById('intro-text').textContent = data.mission.briefing;
-        
-        currentQuestions = data.questions; 
-        
+
+        currentQuestions = data.questions;
+
         const startBtn = document.getElementById('start-btn');
-        startBtn.style.display = 'inline-block';
+        startBtn.disabled = false;
         startBtn.onclick = startQuiz;
-        
-        showScene('intro');
+
+        finishIntroLoading();
 
     } catch (err) {
         console.error(err);
-        
-        showScene('intro');
+
+        finishIntroLoading();
         const title = document.getElementById('intro-title');
         const text = document.getElementById('intro-text');
         const startBtn = document.getElementById('start-btn');
@@ -48,6 +50,15 @@ async function init() {
         
         startBtn.style.display = 'none';
     }
+}
+
+// The intro is visible from the first paint as a skeleton; this swaps in the real text.
+function finishIntroLoading() {
+    introScene.querySelector('.explanation-container').setAttribute('aria-busy', 'false');
+    introScene.querySelectorAll('.skeleton').forEach(el => {
+        el.classList.remove('skeleton');
+        el.classList.add('fade-in');
+    });
 }
 
 function showScene(sceneName) {
@@ -134,8 +145,8 @@ async function finishQuiz() {
     
     finalResult.textContent = "Processing...";
     msg.textContent = "Checking Final Score...";
-    document.getElementById('final-score').textContent = "?"; 
-    
+    document.getElementById('final-score').innerHTML = DOTS_LOADER;
+
     await saveProgress();
 }
 
@@ -156,7 +167,9 @@ async function saveProgress() {
         const finalResult = document.getElementById('final-result');
 
         if (data.success) {
-            document.getElementById('final-score').textContent = `${data.serverScore}/${userAnswers.length}`;
+            const finalScore = document.getElementById('final-score');
+            finalScore.textContent = `${data.serverScore}/${userAnswers.length}`;
+            finalScore.classList.add('fade-in');
             const passed = data.serverScore / userAnswers.length >= 0.5;
 
             if (data.leveledUp) {
@@ -182,11 +195,13 @@ async function saveProgress() {
                 msg.textContent += `\nYou've finished every level in ${subjectName}!`;
             }
         } else {
+            document.getElementById('score-line').hidden = true;
             msg.textContent = "Error: " + data.message;
         }
 
     } catch (err) {
         console.error("Save Error:", err);
+        document.getElementById('score-line').hidden = true;
         document.getElementById('final-result').textContent = "CONNECTION ERROR";
         document.getElementById('result-message').textContent = "Could not save progress. Please check your internet connection.";
     }

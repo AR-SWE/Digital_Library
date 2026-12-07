@@ -13,7 +13,7 @@ const userData = (req, res) => {
         const safeUser = {
             username: req.user.username,
             email: req.user.email,
-            picture: toAllowedPicture(req.user.picture) || '/img/default-avatar.png',
+            picture: toAllowedPicture(req.user.picture) || '/img/default-avatar.webp',
             level: req.user.level,
             xp: req.user.xp,
             subjects: req.user.subjects,

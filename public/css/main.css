@@ -1,4 +1,4 @@
-@layer Fonts, Color, Typography, Spacing, Global, Layout, Navbar, Home, Learning, Quest, Profile, AI, Not-Found, Footer, Scroll-Button, Guest-Banner, Touch-Targets;
+@layer Fonts, Color, Typography, Spacing, Global, Layout, Navbar, Home, Learning, Quest, Profile, AI, Not-Found, Footer, Scroll-Button, Guest-Banner, Loader, Touch-Targets;
 
 @import url("base/fonts.css") layer(Fonts);
 @import url("base/colors.css") layer(Color);
@@ -16,4 +16,5 @@
 @import url("layout/footer.css") layer(Footer);
 @import url("components/scroll-button.css") layer(Scroll-Button);
 @import url("components/guest-banner.css") layer(Guest-Banner);
+@import url("components/loader.css") layer(Loader);
 @import url("components/touch-targets.css") layer(Touch-Targets);

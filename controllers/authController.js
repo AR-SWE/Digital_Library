@@ -186,7 +186,7 @@ const deleteAccount = async (req, res) => {
 const getUserAvatar = (req, res) => {
     res.set('Cache-Control', 'no-store');
     // Only ever redirect to one of the site's own avatars, even if an old bad value is stored.
-    res.redirect(toAllowedPicture(req.user?.picture) || '/img/default-avatar.png');
+    res.redirect(toAllowedPicture(req.user?.picture) || '/img/default-avatar.webp');
 };
 
 module.exports = {

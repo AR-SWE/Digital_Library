@@ -5,16 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/css/main.css">
     <link rel="preload" href="/fonts/OpenSans-VariableFont_wdth,wght.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="icon" href="./img/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/img/favicon.ico" type="image/x-icon">
 
-    <script src="js/quizLogic.js" defer></script>
+    <script src="/js/quizLogic.js" defer></script>
     <title>Quest | Digital Library</title>
     </head>
 <body class="page">
 
     <nav>
         <section class="nav-container learning-nav">
-            <a href="/" class="nav-logo-link"><img src="./img/Library-logo.png" alt="Digital Library home" class="logo-placeholder"></a>
+            <a href="/" class="nav-logo-link"><img src="/img/Library-logo.png" alt="Digital Library home" class="logo-placeholder"></a>
 
             <h1>Digital Library</h1>
 
@@ -24,13 +24,13 @@
 
     <main>
        <section id="intro-scene" class="Wrapper Game-Intro">
-            <div class="explanation-container">
-                <h2 id="intro-title">Loading Mission...</h2>
+            <div class="explanation-container" aria-busy="true">
+                <h2 id="intro-title" class="skeleton">Loading mission...</h2>
                 <p class="subject-text">CLASSIFIED INTEL</p>
-                <p id="intro-text" class="explanation-text">Accessing database...</p>
+                <p id="intro-text" class="explanation-text skeleton">Accessing database...</p>
                 <div class="intro-choices">
                     <a href="/learning">All Levels</a>
-                    <button id="start-btn">Start Playing</button>
+                    <button id="start-btn" disabled>Start Playing</button>
                 </div>
             </div>
        </section>
@@ -54,7 +54,7 @@
        <section id="result-scene" class="Wrapper Game-result">
             <div id="result-card" class="result-container">
                 <h2 id="final-result">Loading...</h2>
-                <h3>You Scored <span id="final-score"></span></h3>
+                <h3 id="score-line">You Scored <span id="final-score"></span></h3>
                 <p id="result-message"></p>
                 <div class="final-choices">
                     <a id="next-level-btn" href="/learning" style="display: none;">Next Level →</a>

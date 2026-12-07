@@ -156,6 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const passed = data.passed;
             ui.result.score.innerHTML = `<span id="final-score">${data.score}</span>/${TOTAL_QUESTIONS}`;
+            ui.result.score.classList.add('fade-in');
             ui.result.header.textContent = passed ? "MISSION ACCOMPLISHED" : "MISSION FAILED";
             ui.result.header.style.color = passed ? "hsl(120, 100%, 50%)" : "hsl(0, 100%, 50%)";
             ui.result.msg.innerHTML = passed 
@@ -164,6 +165,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 
         } catch (err) {
             console.error(err);
+            ui.result.score.hidden = true;
+            document.getElementById('score-title').hidden = true;
             ui.result.header.textContent = "RESULTS UNAVAILABLE";
             ui.result.header.style.color = "hsl(0, 100%, 50%)";
             ui.result.msg.textContent = "We couldn't reach the server to grade your answers. Please try again.";
