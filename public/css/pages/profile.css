@@ -74,7 +74,6 @@
                 box-shadow: 3px 1px 3px 3px rgba(0, 0, 0, 0.2);
                 width: 80%;
                 border: none;
-                font-family: Arial, Helvetica, sans-serif;
                 font-weight: 300;
                 text-align: start;
             }
@@ -134,35 +133,6 @@
             }
         }
 
-        @media(max-width: calc(705 / 16 * 1rem)){
-
-            .user-pfp{
-                width: min(200px, 45vw);
-            }
-
-            .user-achivements{
-                width: 90%;
-            }
-
-            .achievemnts-card{
-                padding-inline: 7px;
-                font-size: var(--fs-small);
-            }
-
-            span{
-                margin-block-start: 7px;
-            }
-
-            .user-details{
-                width: 100%;
-
-                button{
-                    padding: 15px 12px;
-                    font-size: var(--fs-lead);
-                }
-
-            }
-        }
     }
 }
 
@@ -363,68 +333,137 @@
         color: hsl(0, 0%, 100%); 
     }
 
-    @media(max-width: calc(705 / 16 * 1rem)){
+}
 
-        .popup-window {
-            padding: 30px 15px;
-            width: min(86%, 700px);
-            height: 65%;
+@media(max-width: calc(1024 / 16 * 1rem)){
+    .user-profile .profile-container{
+        margin-block-start: var(--space-5);
+
+        .user-pfp{
+            width: 160px;
         }
 
-        .close-icon {
-            top: 10px; 
-            right: 15px;
-            font-size: var(--fs-lead);
+        #user-name{
+            margin-block: var(--space-3) var(--space-5);
+            padding: var(--space-1) var(--space-5);
+            font-size: var(--fs-h3);
+            font-weight: 600;
         }
 
-        .popup-content {
-            padding: 10px 16px;
-            height: 100%;
-            row-gap: 30px;
+        .user-achivements{
+            width: 100%;
+            max-width: 560px;
+            height: auto;
+            overflow: hidden;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-card);
+        }
+
+        .achievemnts-card{
+            padding: var(--space-3) var(--space-2);
+            font-size: var(--fs-small);
+            line-height: 1.3;
+
+            span{
+                margin-block-start: var(--space-1);
+                font-size: var(--fs-h4);
+                font-weight: 700;
+            }
+        }
+
+        .user-details{
+            max-width: 560px;
+            row-gap: var(--space-3);
+            margin-block: var(--space-5) var(--space-6);
+
+            button{
+                width: 100%;
+                padding: var(--space-4);
+                font-size: var(--fs-body);
+                border-radius: var(--radius-md);
+                box-shadow: var(--shadow-card);
+            }
+        }
+    }
+
+    .user-settings{
+        .popup-window{
+            width: min(560px, calc(100% - 2 * var(--gutter)));
+            height: auto;
+            max-height: 85dvh;
+            padding: var(--space-6) var(--space-5) var(--space-5);
+            border-radius: var(--radius-md);
+        }
+
+        .close-icon{
+            top: var(--space-1);
+            right: var(--space-1);
+        }
+
+        .popup-content{
+            height: auto;
+            row-gap: var(--space-4);
+            padding: 0;
 
             h3{
-                font-size: var(--fs-h2);
+                padding-inline: var(--space-6);
+                font-size: var(--fs-h3);
             }
 
             p{
                 font-size: var(--fs-body);
+                line-height: 1.5;
+            }
+
+            .field{
+                width: 100%;
             }
 
             input{
-                font-size: var(--fs-body);
-                padding: 7px 5px;
-                width: 40vw;
+                width: 100%;
+                padding: var(--space-3);
+                font-size: 16px;
+                border: 1px solid hsl(0, 0%, 70%);
+                border-radius: var(--radius-sm);
             }
 
             button{
-                font-size: var(--fs-small);
-                padding: 8px 10px;
-                width: fit-content;
+                width: 100%;
+                padding: var(--space-3) var(--space-4);
+                font-size: var(--fs-body);
+                font-weight: 600;
+                border-radius: var(--radius-sm);
             }
-
         }
 
         .pfp-grid{
-            width: 100%;
-            grid-template-columns: 1fr 1fr 1fr;
-            height: 100%;
-            row-gap: 10px;
-            margin-block-end: -40px;
-
-            column-gap: 10px;
+            height: auto;
+            gap: var(--space-3);
+            margin: 0;
 
             .pfp-option{
-                width: min(75px, 100%);
-            }
+                width: 100%;
+                max-width: 96px;
 
-        }
-
-        #content-login{
-
-            p{
-                font-size: var(--fs-caption);
-                margin-top: 10px;
+                img{
+                    border-radius: var(--radius-sm);
+                }
             }
         }
+
+        #content-login p{
+            margin-top: 0;
+            font-size: var(--fs-small);
+        }
+    }
+}
+
+@media(max-width: calc(705 / 16 * 1rem)){
+    .user-profile .profile-container .user-pfp{
+        width: 120px;
+    }
+
+    .user-settings .popup-window{
+        padding: var(--space-6) var(--space-4) var(--space-5);
     }
 }

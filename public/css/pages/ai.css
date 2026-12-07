@@ -70,32 +70,6 @@
         animation-delay: 0.4s;
     }
 
-    @media(max-width: calc(705 / 16 * 1rem)){
-
-        .ai-intro-container{
-            width: 95%;
-            height: 82%;
-            align-self: center;
-        }
-
-        h2{
-            font-size: var(--fs-h1);
-        }
-
-        p{
-            font-size: var(--fs-lead);
-        }
-
-        button{
-            font-size: var(--fs-body);
-            padding: 10px 20px;
-        }
-
-        .loading-animation span {
-            width: 12px;
-            height: 12px;
-        }
-    }
 }
 
 @keyframes bounce {
@@ -208,47 +182,6 @@
         font-style: italic;
     }
 
-    @media(max-width: calc(705 / 16 * 1rem)){
-        .quiz-container{
-            width: 95%;
-            height: 82%;
-            align-self: center;
-        }
-
-        .quiz-nav{
-            width: 100%;
-            justify-content: space-between;
-            padding-inline: 30px;
-        }
-
-        a{
-            font-size: var(--fs-body);
-        }
-
-        h2{
-            font-size: var(--fs-h3);
-            padding-inline: 18px;
-            text-align: start;
-        }
-
-        .mic-icon{
-            font-size: min(40px, 10vw);
-        }
-
-        #status-text{
-            font-size: var(--fs-body);
-        }
-
-        .answer-choices{
-            width: 78%;
-            row-gap: 12px;
-        }
-
-        .choice-card{
-            padding: 7px 15px;
-            font-size: var(--fs-h4);
-        }
-    }
 }
 
 .ai-result{
@@ -302,38 +235,82 @@
         background-color: hsl(9, 100%, 59%);
     }
 
-    @media(max-width: calc(705 / 16 * 1rem)){
+}
 
-        .result-container{
-            justify-content: space-evenly;
-            padding-block-end: 55px;
-            margin-block: 5%;
-            justify-self: center;
-            width: 95%;
-            height: 82%;
-            align-self: center;
-        }
+@media(max-width: calc(1024 / 16 * 1rem)){
+    .ai-intro .ai-intro-container,
+    .ai-quiz .quiz-container,
+    .ai-result .result-container{
+        width: 100%;
+        max-width: 640px;
+        height: auto;
+        align-self: center;
+        row-gap: var(--space-5);
+        margin-block: var(--space-5);
+        padding: var(--space-6) var(--space-4);
+        border-radius: var(--radius-md);
+        box-shadow: 0 0 12px hsl(180 100% 27% / 60%);
+    }
 
+    .ai-intro{
         h2{
-            font-size: var(--fs-h1);
+            font-size: var(--fs-h2);
             text-align: center;
         }
 
-        h3{
-            font-size: var(--fs-h3);
-        }
-
-        .score-display{
-            font-size: var(--fs-h1);
-        }
-
-        #score-confirm{
+        p{
+            padding-inline: 0;
             font-size: var(--fs-body);
+            line-height: 1.6;
+        }
+
+        button{
+            padding: var(--space-3) var(--space-6);
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+        }
+    }
+
+    .ai-quiz{
+        .quiz-nav{
+            align-items: center;
+            padding-inline: 0;
+        }
+
+        h2{
+            padding-inline: 0;
+            font-size: var(--fs-h3);
+            line-height: 1.35;
+            text-align: center;
+        }
+
+        .answer-choices{
+            width: 100%;
+            row-gap: var(--space-3);
+        }
+
+        .choice-card{
+            padding: var(--space-3) var(--space-4);
+            font-size: var(--fs-body);
+            border-radius: var(--radius-sm);
+        }
+
+        #status-text{
+            padding-inline: 0;
+        }
+    }
+
+    .ai-result{
+        h2{
+            font-size: var(--fs-h2);
+            text-align: center;
         }
 
         a{
-            font-size: var(--fs-body);
-            padding: 7px 30px;
+            padding: var(--space-3) var(--space-6);
+            border-radius: var(--radius-sm);
+            font-weight: 600;
         }
     }
 }
+

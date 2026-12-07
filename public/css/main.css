@@ -1,8 +1,9 @@
-@layer Fonts, Color, Typography, Global, Layout, Navbar, Home, Learning, Quest, Profile, AI, Not-Found, Footer, Scroll-Button, Guest-Banner, Touch-Targets;
+@layer Fonts, Color, Typography, Spacing, Global, Layout, Navbar, Home, Learning, Quest, Profile, AI, Not-Found, Footer, Scroll-Button, Guest-Banner, Touch-Targets;
 
 @import url("base/fonts.css") layer(Fonts);
 @import url("base/colors.css") layer(Color);
 @import url("base/typography.css") layer(Typography);
+@import url("base/spacing.css") layer(Spacing);
 @import url("base/global.css") layer(Global);
 @import url("layout/layout.css") layer(Layout);
 @import url("layout/navbar.css") layer(Navbar);

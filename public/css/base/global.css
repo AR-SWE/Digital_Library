@@ -23,6 +23,10 @@ button{
     cursor: pointer;
 }
 
+button, input{
+    font-family: inherit;
+}
+
 a, button{
     -webkit-tap-highlight-color: transparent;
 }

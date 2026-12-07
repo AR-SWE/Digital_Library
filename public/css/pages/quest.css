@@ -54,32 +54,6 @@
             background-color: hsl(180, 53%, 85%);
         }
 
-        @media(max-width: calc(705 / 16 * 1rem)){
-            margin-block: 20px;
-            height: 75%;
-
-            h2{
-                font-size: var(--fs-h3);
-            }
-
-            .explanation-text{
-                height: auto;
-                padding: 18px 18px;
-                width: 88%;
-                font-size: var(--fs-small);
-                line-height: 1.6;
-            }
-
-            .subject-text{
-                font-size: var(--fs-caption);
-            }
-
-            a, button{
-                font-size: var(--fs-small);
-                width: auto;
-                padding-inline: 16px;
-            }
-        }
     }
 }
 
@@ -175,58 +149,6 @@
         }
     }
 
-    @media(max-width: calc(705 / 16 * 1rem)){
-            margin-block: 20px;
-            height: 75%;
-
-            .quiz-container{
-                display: flex;
-                flex-direction: column;
-                margin-block-start: 3%;
-                padding: 10px 40px;
-                justify-content: space-evenly;
-
-                .quiz-info{
-                    color: hsl(0, 0%, 90%);
-                    font-size: var(--fs-caption);
-                }
-
-                h2{
-                    padding: max(35px, 5vw) 10px;
-                    border-radius: 10px;
-                    font-size: var(--fs-h4);
-                }
-
-                h3{
-                    margin-inline-start: 5%;
-                }
-
-                .question-choices{
-                    display: flex;
-                    flex-direction: column;
-                    row-gap: 10px;
-                }
-
-                button:not(#next-btn, #back-btn){
-                    padding: 15px 12px;
-                    font-size: var(--fs-body);
-                    width: 90%;
-                }
-
-                .action-links{
-                    display: flex;
-                    column-gap: 6px;
-                }
-
-                #next-btn, #back-btn{
-                    padding: 10px 12px;
-                    min-width: 0;
-                    margin-inline: 0;
-                    font-size: var(--fs-small);
-                }
-
-            }
-    }
 }
 
 .Game-result{
@@ -309,21 +231,130 @@
         }
     }
 
-    @media(max-width: calc(705 / 16 * 1rem)){
-        margin-block: 20px;
-        height: 75%;
+}
+
+@media(max-width: calc(1024 / 16 * 1rem)){
+    .Game-Intro .explanation-container{
+        align-self: start;
+        justify-content: flex-start;
+        align-items: stretch;
+        row-gap: var(--space-4);
+        margin-block: var(--space-5);
+        padding: var(--space-5) var(--space-4);
+        border-radius: var(--radius-md);
+
+        h2{
+            font-size: var(--fs-h3);
+            line-height: 1.3;
+        }
+
+        .subject-text{
+            margin: 0;
+            font-size: var(--fs-caption);
+            letter-spacing: 0.08em;
+        }
+
+        .explanation-text{
+            width: 100%;
+            height: auto;
+            padding: var(--space-4);
+            font-size: var(--fs-body);
+            line-height: 1.6;
+        }
+
+        .intro-choices{
+            display: flex;
+            gap: var(--space-3);
+        }
+
+        a, button{
+            flex: 1;
+            width: auto;
+            margin: 0;
+            padding: var(--space-3) var(--space-4);
+            border-radius: var(--radius-sm);
+            font-size: var(--fs-body);
+            font-weight: 600;
+        }
+    }
+
+    .Game-quiz{
+        height: auto;
+        margin-block: var(--space-5);
+
+        .quiz-container{
+            justify-content: flex-start;
+            row-gap: var(--space-4);
+            margin-block-start: 0;
+            padding: var(--space-4);
+            border-radius: var(--radius-md);
+
+            .quiz-info{
+                font-size: var(--fs-caption);
+                letter-spacing: 0.05em;
+            }
+
+            h3{
+                margin: 0;
+                font-size: var(--fs-small);
+                color: hsl(0, 0%, 90%);
+            }
+
+            h2{
+                padding: var(--space-5) var(--space-4);
+                font-size: var(--fs-h4);
+                line-height: 1.35;
+                border-radius: var(--radius-md);
+            }
+
+            .question-choices{
+                align-items: stretch;
+                row-gap: var(--space-3);
+            }
+
+            button:not(#next-btn, #back-btn){
+                width: 100%;
+                min-height: 48px;
+                padding: var(--space-3) var(--space-4);
+                font-size: var(--fs-body);
+                border-radius: var(--radius-sm);
+                box-shadow: 0 1px 3px hsl(0 0% 0% / 20%);
+            }
+
+            .action-links{
+                display: flex;
+                justify-content: center;
+                gap: var(--space-3);
+                align-self: stretch;
+            }
+
+            #next-btn, #back-btn{
+                flex: 1;
+                max-width: 200px;
+                margin: 0;
+                padding: var(--space-3) var(--space-4);
+                border-radius: var(--radius-sm);
+                font-size: var(--fs-body);
+                font-weight: 600;
+            }
+        }
+    }
+
+    .Game-result{
+        height: auto;
+        margin-block: var(--space-5);
 
         .result-container{
-            margin-block-start: 3%;
-            padding: 10px 20px;
-            justify-content: space-around;
-            margin-inline: 0;
+            row-gap: var(--space-4);
+            margin: 0;
+            padding: var(--space-6) var(--space-4);
+            border-width: 6px;
+            border-radius: var(--radius-md);
             text-align: center;
 
             h2{
+                padding: var(--space-2) var(--space-4);
                 font-size: var(--fs-h2);
-                padding: 10px 20px;
-                text-align: center;
             }
 
             h3{
@@ -332,29 +363,23 @@
 
             p{
                 font-size: var(--fs-body);
-                text-align: center;
+                line-height: 1.5;
             }
 
             .final-choices{
                 display: flex;
                 flex-direction: column;
-                row-gap: 7px;
+                row-gap: var(--space-3);
+                width: 100%;
+                max-width: 320px;
             }
 
-            a{
-                font-size: var(--fs-body);
-                padding: 10px 20px;
-                width: 140px;
-                align-self: center;
+            a, button{
+                width: 100%;
+                padding: var(--space-3) var(--space-4);
+                border-radius: var(--radius-sm);
+                font-weight: 600;
             }
-
-            button{
-                font-size: var(--fs-body);
-                padding: 10px 20px;
-                width: 140px;
-                align-self: center;
-            }
-
         }
     }
 }

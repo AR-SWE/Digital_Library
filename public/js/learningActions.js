@@ -10,10 +10,10 @@ async function loadGamificationStats() {
         const isNewPlayer = !data.xp && Object.values(data.subjectLevel || {}).every(level => !level);
         if (welcome) welcome.textContent = `${isNewPlayer ? 'Welcome' : 'Welcome Back'}, ${data.username}!`;
 
-        document.getElementById('stat-level').textContent = `👑${data.level}`;
-        document.getElementById('stat-xp').textContent = `🎽${data.xp}`;
-        document.getElementById('stat-streak').textContent = `🔥${data.streak}`;
-        document.getElementById('stat-achievements').textContent = `🏆${data.achievementCount}`;
+        document.getElementById('stat-level').textContent = `👑 ${data.level}`;
+        document.getElementById('stat-xp').textContent = `🎽 ${data.xp}`;
+        document.getElementById('stat-streak').textContent = `🔥 ${data.streak}`;
+        document.getElementById('stat-achievements').textContent = `🏆 ${data.achievementCount}`;
 
         
         const userSubjects = data.subjectLevel || {};
