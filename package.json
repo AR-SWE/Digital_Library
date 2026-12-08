@@ -15,7 +15,8 @@
     "url": "git+https://github.com/AR-SWE/Digital_Library.git"
   },
   "author": "AR-SWE",
-  "license": "MIT",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "private": true,
   "dependencies": {
     "bcrypt": "^6.0.0",
     "connect-mongo": "^6.0.0",

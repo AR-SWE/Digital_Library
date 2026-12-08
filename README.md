@@ -99,4 +99,10 @@ server.js      app entry point
 
 ## License
 
-[MIT](LICENSE)
+[PolyForm Noncommercial 1.0.0](LICENSE). You may use, study and change this code for personal,
+educational and other non-commercial purposes. Commercial use is not allowed without written permission.
+
+## Third-party content
+
+Book cover images in `public/img/*-covers/` belong to their respective publishers and authors.
+They are shown only to identify each book and are not covered by this project's license.
