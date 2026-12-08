@@ -99,4 +99,4 @@ server.js      app entry point
 
 ## License
 
-ISC
+[MIT](LICENSE)
