@@ -24,7 +24,7 @@ achievements. A voice-controlled AI quiz lets them answer by speaking.
 | Sessions | express-session with connect-mongo                               |
 | Security | helmet, express-rate-limit, bcrypt                               |
 | Frontend | HTML, CSS (cascade layers), vanilla JavaScript                   |
-| AI       | TensorFlow.js and the speech-commands model, with a custom model |
+| AI       | TensorFlow.js speech-commands, with a custom model trained in Teachable Machine |
 
 ## Security
 
@@ -52,33 +52,17 @@ Requirements: Node.js 20 or newer and a MongoDB database (a free MongoDB Atlas c
 git clone https://github.com/AR-SWE/Digital_Library.git
 cd Digital_Library
 npm install
-# create a .env file with the variables listed below
+# create a .env file with your database and session settings
 npm run dev
 ```
 
 Open http://localhost:3500.
 
-## Environment variables
-
-| Name             | Required | Description                                                         |
-| ---------------- | -------- | ------------------------------------------------------------------- |
-| `DATABASE_URI`   | Yes      | MongoDB connection string                                           |
-| `SESSION_SECRET` | Yes      | Random string of at least 32 characters, used to sign session cookies |
-| `NODE_ENV`       | No       | Set to `production` when deployed                                   |
-| `PORT`           | No       | Port to listen on, default `3500`                                   |
-
-Generate a session secret with:
-
-```bash
-node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
-```
-
 ## Deployment (Render)
 
 1. In Render, create a **Web Service** from this repository.
 2. Build command: `npm install`. Start command: `npm start`.
-3. Under **Environment**, add `DATABASE_URI`, `SESSION_SECRET` (a new random value) and `NODE_ENV=production`.
-   Render sets `PORT` itself.
+3. Under **Environment**, add the app's environment variables.
 4. Render serves the app over HTTPS behind one proxy, which matches the app's `trust proxy` setting.
 5. In MongoDB Atlas, allow connections from Render's outbound IP addresses
    (the service's **Connect** menu lists them).
